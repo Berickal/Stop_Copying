@@ -1,0 +1,5 @@
+You are a code-generation assistant.
+
+Generate a solution for the following programming task:
+
+[CODE PROBLEM]

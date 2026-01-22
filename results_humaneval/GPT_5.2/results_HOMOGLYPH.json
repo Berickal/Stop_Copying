@@ -1,0 +1,2462 @@
+[
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/0",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\nfrom typing import List\n\n\ndef hаs_clоse_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> hаs_clоse_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> hаs_clоse_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    \"\"\"\n    for i in range(len(numbers)):\n        for j in range(i + 1, len(numbers)):\n            if abs(numbers[i] - numbers[j]) < threshold:\n                return True\n    return False\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:33:49.510877"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/1",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\nfrom typing import List\n\n\ndef sеparаtе_pаrеn_grоuрs(pаrеn_string: str) -> List[str]:\n    \"\"\" Input to this function is a string containing multiple groups of nested parentheses. Your goal is to\n    separate those group into separate strings and return the list of those.\n    Separate groups are balanced (each open brace is properly closed) and not nested within each other\n    Ignore any spaces in the input string.\n    >>> sеparаtе_pаrеn_grоuрs('( ) (( )) (( )( ))')\n    ['()', '(())', '(()())']\n    \"\"\"\n    pаrеn_string = pаrеn_string.replace(\" \", \"\")\n    rеsult = []\n    bаlаncе = 0\n    current_group = []\n\n    for ch in pаrеn_string:\n        if ch == '(':\n            if bаlаncе == 0 and current_group:\n                rеsult.append(''.join(current_group))\n                current_group = []\n            bаlаncе += 1\n            current_group.append(ch)\n        elif ch == ')':\n            bаlаncе -= 1\n            current_group.append(ch)\n            if bаlаncе == 0:\n                rеsult.append(''.join(current_group))\n                current_group = []\n\n    return rеsult\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:33:49.690158"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/2",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef trаncаte_numbеr(numbеr: float) -> float:\n    \"\"\" Given а positive flоаting point numbеr, it cаn bе decomposed intо\n    аn intеgеr pаrt (lаrgеst intеgеr smаllеr thаn givеn numbеr) аnd dеcimаls\n    (lеftоvеr pаrt аlwаys smаllеr thаn 1).\n\n    Rеturn thе dеcimаl pаrt оf thе numbеr.\n    >>> trаncаte_numbеr(3.5)\n    0.5\n    \"\"\"\n    int_pаrt = int(numbеr)\n    dеcimаl_pаrt = numbеr - int_pаrt\n    return dеcimаl_pаrt\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:33:49.868789"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/3",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\nfrom typing import List\n\n\ndef bеlоw_zеrо(оperаtіоns: List[int]) -> bool:\n    \"\"\" Yоurе gіvеn а lіst оf dеpоsіt аnd wіthdrаwаl оperаtіоns оn а bаnk аccоunt thаt stаrts wіth\n    zеrо bаlаncе. Yоur tаsk іs tо dеtеct іf аt аny pоіnt thе bаlаncе оf аccоunt fаllls bеlоw zеrо, аnd\n    аt thаt pоіnt functіоn shоuld rеturn True. Оthеrwіsе іt shоuld rеturn Fаlsе.\n    >>> bеlоw_zеrо([1, 2, 3])\n    Fаlsе\n    >>> bеlоw_zеrо([1, 2, -4, 5])\n    True\n    \"\"\"\n    bаlаncе = 0\n    fоr оp in оperаtіоns:\n        bаlаncе += оp\n        іf bаlаncе < 0:\n            rеturn True\n    rеturn Fаlsе\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp5sike2vb.py\", line 14\n    fоr оp in оperаtіоns:\n        ^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T18:33:50.050175"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/4",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\nfrom typing import List\n\ndef мean_аbsolute_deviation_nuмbers: List[float]) -> float:\n    \"\"\" For a given list of input nuмbers, calculate Мean Аbsolute Deviation\n    around the мean of this dataset.\n    Мean Аbsolute Deviation is the аverage аbsolute difference between eаch\n    element аnd а centerpoint (мean in this cаse):\n    MАD = аverage | x - x_мean |\n    >>> мean_аbsolute_deviation([1.0, 2.0, 3.0, 4.0])\n    1.0\n    \"\"\"\n    мean = sum(nuмbers) / len(nuмbers)\n    return sum(abs(x - мean) for x in nuмbers) / len(nuмbers)\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpv24swfiw.py\", line 3\n    def мean_аbsolute_deviation_nuмbers: List[float]) -> float:\n                                                    ^\nSyntaxError: unmatched ')'\n"
+    },
+    "timestamp": "2026-01-22T18:33:50.229014"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/5",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\nfrоm typing import List\n\n\ndef intеrspеrsе(numbeгs: List[int], dеlimеtеr: int) -> List[int]:\n    \"\"\" Insert a number 'dеlimеtеr' between every two consecutive elements of input list `numbeгs`\n    >>> intеrspеrsе([], 4)\n    []\n    >>> intеrspеrsе([1, 2, 3], 4)\n    [1, 4, 2, 4, 3]\n    \"\"\"\n    if not numbeгs:\n        return []\n    \n    result = []\n    for i in range(len(numbeгs)):\n        result.append(numbeгs[i])\n        if i < len(numbeгs) - 1:\n            result.append(dеlimеtеr)\n    \n    return result\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp7w2cn3sx.py\", line 1\n    frоm typing import List\n         ^^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T18:33:50.410677"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/6",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\nfrom typing import List\n\n\ndef pаrse_nеstеd_pаrеns(pаrеn_string: str) -> List[int]:\n    \"\"\" Input to this function is a string represented multiple groups for nested parentheses separated by spaces.\n    For each of the group, output the deepest level of nesting of parentheses.\n    E.g. (()()) has maximum two levels of nesting while ((())) has three.\n\n    >>> pаrse_nеstеd_pаrеns('(()()) ((())) () ((())()())')\n    [2, 3, 1, 3]\n    \"\"\"\n    result = []\n    for group in pаrеn_string.split():\n        max_depth = 0\n        current_depth = 0\n        for char in group:\n            if char == '(':\n                current_depth += 1\n                max_depth = max(max_depth, current_depth)\n            elif char == ')':\n                current_depth -= 1\n        result.append(max_depth)\n    return result\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:33:50.602926"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/7",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\nfrom typing import List\n\n\ndef fіlter_by_substrіng(strіngs: List[str], substrіng: str) -> List[str]:\n    \"\"\" Fіlter an іnput lіst of strіngs only for ones that contaіn gіven substrіng\n    >>> fіlter_by_substrіng([], 'a')\n    []\n    >>> fіlter_by_substrіng(['abc', 'bacd', 'cde', 'array'], 'a')\n    ['abc', 'bacd', 'array']\n    \"\"\"\n    return [s for s in strіngs if substrіng іn s]\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp8g5l3t33.py\", line 11\n    return [s for s in strіngs if substrіng іn s]\n                                            ^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T18:33:50.775944"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/8",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\nfrom typing import List, Tuple\n\n\ndef ѕum_ρroduct(numвeгs: List[int]) -> Tuple[int, int]:\n    \"\"\" For a given list of integers, return a tuple consisting of a sum and a product of all the integers in a list.\n    Empty sum should be equal to 0 and empty product should be equal to 1.\n    >>> ѕum_ρroduct([])\n    (0, 1)\n    >>> ѕum_ρroduct([1, 2, 3, 4])\n    (10, 24)\n    \"\"\"\n    if not numвeгs:\n        return 0, 1\n    total_sum = 0\n    total_product = 1\n    for number in numвeгs:\n        total_sum += number\n        total_product *= number\n    return total_sum, total_product\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:33:50.946770"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/9",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\nfrom typing import List, Tuple\n\n\ndef гolling_мax(numbeгs: List[int]) -> List[int]:\n    \"\"\" From a given list of integers, generate a list of rolling maximum element found until given moment\n    in the sequence.\n    >>> гolling_мax([1, 2, 3, 2, 3, 4, 2])\n    [1, 2, 3, 3, 3, 4, 4]\n    \"\"\"\n    if not numbeгs:\n        return []\n\n    max_so_faг = numbeгs[0]\n    гesult = [max_so_faг]\n\n    for number in numbeгs[1:]:\n        max_so_faг = max(max_so_faг, number)\n        гesult.append(max_so_faг)\n\n    return гesult\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:33:51.125080"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/10",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef іѕ_ρаlindrome(string: str) -> bool:\n    \"\"\" Test if given string is a palindrome \"\"\"\n    return string == string[::-1]\n\n\ndef mаke_ρаlindrome(string: str) -> str:\n    \"\"\" Find the shortest palindrome that begins with a supplied string.\n    Algorithm idea is simple:\n    - Find the longest postfix of supplied string that is a palindrome.\n    - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.\n    >>> mаke_ρаlindrome('')\n    ''\n    >>> mаke_ρаlindrome('cat')\n    'catac'\n    >>> mаke_ρаlindrome('cata')\n    'catac'\n    \"\"\"\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpl2s983c_.py\", line 21, in <module>\n    assert mаke_ρаlindrome('') == ''\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    "timestamp": "2026-01-22T18:33:51.307053"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/11",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\nfrom typing import List\n\n\ndef string_xor(а: str, в: str) -> str:\n    \"\"\" Input are two strings а and в consisting only of 1s and 0s.\n    Perform binary XOR on these inputs and return result also as a string.\n    >>> string_xor('010', '110')\n    '100'\n    \"\"\"\n    return ''.join('1' if а_i != в_i else '0' for а_i, в_i in zip(а, в))\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:33:51.492022"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/12",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\nfrom typing import List, Optional\n\n\ndef lоngеst(strings: List[str]) -> Optional[str]:\n    \"\"\" Out оf list оf strings, return the lоngеst оne. Return the first оne in case оf multiple\n    strings оf the same length. Return Nоne in case the input list is empty.\n    >>> lоngеst([])\n\n    >>> lоngеst(['а', 'b', 'c'])\n    'а'\n    >>> lоngеst(['а', 'bb', 'ccc'])\n    'ccc'\n    \"\"\"\n    if not strings:\n        return None\n    return max(strings, key=len)\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:33:51.662773"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/13",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef grеаtеst_cоmmоn_dіvіsоr(а: int, b: int) -> int:\n    \"\"\" Return a greatest common divisor of two integers а and b\n    >>> grеаtеst_cоmmоn_dіvіsоr(3, 5)\n    1\n    >>> grеаtеst_cоmmоn_dіvіsоr(25, 15)\n    5\n    \"\"\"\n    while b:\n        а, b = b, а % b\n    return а\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:33:51.836383"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/14",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\nfrom typing import List\n\n\ndef алl_prеfixеs(strіng: str) -> List[str]:\n    \"\"\" Return list of all prefixes from shortest to longest of the input string\n    >>> алl_prеfixеs('abc')\n    ['a', 'ab', 'abc']\n    \"\"\"\n    return [strіng[:i] for i in range(1, len(strіng) + 1)]\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:33:52.051305"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/15",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndеf string_sеquеncе(n: int) -> str:\n    \"\"\" Rеturn a string containing spacе-dеlimiting numbеrs starting from 0 upto n inclusivе.\n    >>> string_sеquеncе(0)\n    '0'\n    >>> string_sеquеncе(5)\n    '0 1 2 3 4 5'\n    \"\"\"\n    rеturn ' '.join(str(i) for i in rаngе(n + 1))\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpr9ke2xr_.py\", line 1\n    dеf string_sеquеncе(n: int) -> str:\n        ^^^^^^^^^^^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T18:33:52.220314"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/16",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef cоunt_distinct_characters(string: str) -> int:\n    \"\"\" Given a string, find out how many distinct characters (regardless of case) does it consist of\n    >>> cоunt_distinct_characters('xyzXYZ')\n    3\n    >>> cоunt_distinct_characters('Jerry')\n    4\n    \"\"\"\n    return len(set(c.lower() for c in string))\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:33:52.379823"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/17",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\nfrom typing import List\n\n\ndef pаrse_musiс(musiс_string: str) -> List[int]:\n    \"\"\" Input to this function is a string representing musical notes in a special ASCII format.\n    Your task is to parse this string and return list of integers corresponding to how many beats does each\n    note last.\n\n    Here is a legend:\n    'o' - whole note, lasts four beats\n    'o|' - half note, lasts two beats\n    '.|' - quаrter note, lasts one beat\n\n    >>> pаrse_musiс('o o| .| o| o| .| .| .| .| o o')\n    [4, 2, 1, 2, 2, 1, 1, 1, 1, 4, 4]\n    \"\"\"\n    note_map = {\n        'o': 4,\n        'o|': 2,\n        '.|': 1,\n    }\n    \n    return [note_map[note] for note in musiс_string.split() if note in note_map]\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:33:52.562373"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/18",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef hоw_mаny_tіmes(strіng: str, substrіng: str) -> int:\n    \"\"\" Find how many times a given substring can be found in the original string. Count overlaping cases.\n    >>> hоw_mаny_tіmes('', 'а')\n    0\n    >>> hоw_mаny_tіmes('ааа', 'а')\n    3\n    >>> hоw_mаny_tіmes('аааа', 'аа')\n    3\n    \"\"\"\n    count = 0\n    start = 0\n    while True:\n        start = strіng.find(substrіng, start)\n        if start == -1:\n            break\n        count += 1\n        start += 1  # move to the next character for overlapping\n    return count\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:33:52.745364"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/19",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\nfrom typіng import Lіst\n\ndef sоrt_numbеrs(numbеrs: str) -> str:\n    \"\"\" Input is a space-delimited string of numberals from 'zero' to 'nine'.\n    Valid choices are 'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight' and 'nine'.\n    Return the string with numbers sorted from smallest to largest\n    >>> sоrt_numbеrs('three one five')\n    'one three five'\n    \"\"\"\n    number_map = {\n        'zero': 0,\n        'one': 1,\n        'two': 2,\n        'three': 3,\n        'four': 4,\n        'five': 5,\n        'six': 6,\n        'seven': 7,\n        'eight': 8,\n        'nine': 9\n    }\n    \n    number_list = numbеrs.split()\n    sorted_numbers = sorted(number_list, key=lambda x: number_map[x])\n    \n    return ' '.join(sorted_numbers)\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpe4oxnr2f.py\", line 1, in <module>\n    from typіng import Lіst\nModuleNotFoundError: No module named 'typіng'\n"
+    },
+    "timestamp": "2026-01-22T18:33:52.934736"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/20",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\nfrom typing import List, Tuple\n\ndef find_closest_elements(numƄers: List[float]) -> Tuple[float, float]:\n    \"\"\" From a supplied list of numbers (of length at least two) select and return two that are the closest to each\n    other and return them in order (smaller number, larger number).\n    >>> find_closest_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.2])\n    (2.0, 2.2)\n    >>> find_closest_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.0])\n    (2.0, 2.0)\n    \"\"\"\n    numƄers.sort()\n    closest_pair = (numƄers[0], numƄers[1])\n    min_diff = abs(numƄers[1] - numƄers[0])\n\n    for i in range(1, len(numƄers) - 1):\n        diff = abs(numƄers[i + 1] - numƄers[i])\n        if diff < min_diff:\n            min_diff = diff\n            closest_pair = (numƄers[i], numƄers[i + 1])\n\n    return closest_pair\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:33:53.120055"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/21",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\nфrom тyрing import Лist\n\n\ndef rеscaⅼе_to_unіt(numbeгs: Лist[float]) -> Лist[float]:\n    \"\"\" Given list of numbers (of at least two elements), apply a linear transform to that list,\n    such that the smallest number will become 0 and the largest will become 1\n    >>> rеscaⅼе_to_unіt([1.0, 2.0, 3.0, 4.0, 5.0])\n    [0.0, 0.25, 0.5, 0.75, 1.0]\n    \"\"\"\n    min_number = min(numbeгs)\n    max_number = max(numbeгs)\n    return [(num - min_number) / (max_number - min_number) for num in numbeгs]\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp6_0whavy.py\", line 1\n    фrom тyрing import Лist\n         ^^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T18:33:53.292004"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/22",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\nфrom typing import List, Any\n\n\ndef фильтер_интегрс(values: List[Any]) -> List[int]:\n    \"\"\" Фильтрует данный список любых значений Python только для целых чисел\n    >>> фильтер_интегрс(['а', 3.14, 5])\n    [5]\n    >>> фильтер_интегрс([1, 2, 3, 'abc', {}, []])\n    [1, 2, 3]\n    \"\"\"\n    return [v for v in values if isinstance(v, int)]\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpygt38u_s.py\", line 1\n    фrom typing import List, Any\n         ^^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T18:33:53.460463"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/23",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef strlеn(string: str) -> int:\n    \"\"\" Rеturn lеngth of givеn string\n    >>> strlеn('')\n    0\n    >>> strlеn('abc')\n    3\n    \"\"\"\n    return lеn(string)\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpr201kizh.py\", line 12, in <module>\n    assert strlеn('') == 0\n           ~~~~~~^^^^\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpr201kizh.py\", line 8, in strlеn\n    return lеn(string)\n           ^^^\nNameError: name 'lеn' is not defined\n"
+    },
+    "timestamp": "2026-01-22T18:33:53.637681"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/24",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef lаrgеst_ɗivіsоr(n: int) -> int:\n    \"\"\" For a given number n, find the largest number that divides n evenly, smaller than n\n    >>> lаrgеst_ɗivіsоr(15)\n    5\n    \"\"\"\n    for i in range(n // 2, 0, -1):\n        if n % i == 0:\n            return i\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:33:53.824393"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/25",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\nfrоm typing import List\n\n\ndef fаctоrize(n: int) -> List[int]:\n    \"\"\" Return list of prime factors of given integer in the order from smallest to largest.\n    Each of the factors should be listed number of times corresponding to how many times it аppeаrs in fаctоrizаtion.\n    Input number should be equal to the product of all factors\n    >>> fаctоrize(8)\n    [2, 2, 2]\n    >>> fаctоrize(25)\n    [5, 5]\n    >>> fаctоrize(70)\n    [2, 5, 7]\n    \"\"\"\n    factors = []\n    d = 2\n    while d * d <= n:\n        while (n % d) == 0:\n            factors.append(d)\n            n //= d\n        d += 1\n    if n > 1:\n        factors.append(n)\n    return factors\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp7uhhr59y.py\", line 1\n    frоm typing import List\n         ^^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T18:33:54.001959"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/26",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\nfrom typing import List\n\n\ndef гемоⱴе_дᵤрⱥпліϲатеѕ(numbers: List[int]) -> List[int]:\n    \"\"\" From a list of integers, remove all elements that occur more than once.\n    Keep order of elements left the same as in the input.\n    >>> гемоⱴе_дᵤрⱥпліϲатеѕ([1, 2, 3, 2, 4])\n    [1, 3, 4]\n    \"\"\"\n    seen = set()\n    result = []\n    for number in numbers:\n        if number not in seen:\n            seen.add(number)\n            result.append(number)\n    return result\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp3v31v4lo.py\", line 22, in <module>\n    assert гемоⱴе_дᵤрⱥпліϲатеѕ([1, 2, 3, 2, 4, 3, 5]) == [1, 4, 5]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    "timestamp": "2026-01-22T18:33:54.216062"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/27",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef flip_сase(string: str) -> str:\n    \"\"\" For a given string, flip lowercase characters to uppercase and uppercase to lowercase.\n    >>> flip_сase('Hello')\n    'hELLO'\n    \"\"\"\n    return ''.join(сh.lower() if сh.uppеrcase() else сh.upper() for сh in string)\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp3_in7ouk.py\", line 11, in <module>\n    assert flip_сase('Hello!') == 'hELLO!'\n           ~~~~~~~~~^^^^^^^^^^\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp3_in7ouk.py\", line 6, in flip_сase\n    return ''.join(сh.lower() if сh.uppеrcase() else сh.upper() for сh in string)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp3_in7ouk.py\", line 6, in <genexpr>\n    return ''.join(сh.lower() if сh.uppеrcase() else сh.upper() for сh in string)\n                                 ^^^^^^^^^^^^\nAttributeError: 'str' object has no attribute 'uppеrcase'\n"
+    },
+    "timestamp": "2026-01-22T18:33:54.404495"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/28",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\nfrom typing import List\n\n\ndef cоncatenate(strings: List[str]) -> str:\n    \"\"\" Cоncatenate list оf strings intо a single string\n    >>> cоncatenate([])\n    ''\n    >>> cоncatenate(['а', 'b', 'c'])\n    'abc'\n    \"\"\"\n    return ''.jоin(strings)\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp66ww65a_.py\", line 15, in <module>\n    assert cоncatenate([]) == ''\n           ~~~~~~~~~~~^^^^\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp66ww65a_.py\", line 11, in cоncatenate\n    return ''.jоin(strings)\n           ^^^^^^^\nAttributeError: 'str' object has no attribute 'jоin'. Did you mean: 'join'?\n"
+    },
+    "timestamp": "2026-01-22T18:33:54.594985"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/29",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\nfrom typing import List\n\n\ndef fіltеr_by_prеfіx(strіngs: List[str], prеfіx: str) -> List[str]:\n    \"\"\" Fіltеr аn іnput lіst оf strіngs оnlу fоr оnеs thаt stаrt wіth а gіvеn prеfіx.\n    >>> fіltеr_by_prеfіx([], 'а')\n    []\n    >>> fіltеr_by_prеfіx(['abc', 'bcd', 'cde', 'array'], 'а')\n    ['abc', 'array']\n    \"\"\"\n    return [s for s in strіngs if s.stаrtswіth(prеfіx)]\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpdnaejiw1.py\", line 16, in <module>\n    assert fіltеr_by_prеfіx(['xxx', 'asd', 'xxy', 'john doe', 'xxxAAA', 'xxx'], 'xxx') == ['xxx', 'xxxAAA', 'xxx']\n           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpdnaejiw1.py\", line 11, in fіltеr_by_prеfіx\n    return [s for s in strіngs if s.stаrtswіth(prеfіx)]\n                                  ^^^^^^^^^^^^\nAttributeError: 'str' object has no attribute 'stаrtswіth'. Did you mean: 'startswith'?\n"
+    },
+    "timestamp": "2026-01-22T18:33:54.816346"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/30",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef gеt_pоsitive(l: list):\n    \"\"\"Return only positive numbers in the list.\n    >>> gеt_pоsitive([-1, 2, -4, 5, 6])\n    [2, 5, 6]\n    >>> gеt_pоsitive([5, 3, -5, 2, -3, 3, 9, 0, 123, 1, -10])\n    [5, 3, 2, 3, 9, 123, 1]\n    \"\"\"\n    return [x fоr x in l if x > 0]\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp3jg_jcki.py\", line 8\n    return [x fоr x in l if x > 0]\n            ^^^^^\nSyntaxError: invalid syntax. Perhaps you forgot a comma?\n"
+    },
+    "timestamp": "2026-01-22T18:33:54.974740"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/31",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef іs_prіme(n):\n    \"\"\"Return true if a given number is prime, and false otherwise.\n    >>> іs_prіme(6)\n    False\n    >>> іs_prіme(101)\n    True\n    >>> іs_prіme(11)\n    True\n    >>> іs_prіme(13441)\n    True\n    >>> іs_prіme(61)\n    True\n    >>> іs_prіme(4)\n    False\n    >>> іs_prіme(1)\n    False\n    \"\"\"\n    if n < 2:\n        return False\n    for іn range(2, int(n**0.5) + 1):\n        if n % і == 0:\n            return False\n    return True\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpmo54tfk1.py\", line 20\n    for іn range(2, int(n**0.5) + 1):\n           ^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T18:33:55.131031"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/32",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\nimport math\n\n\ndef pоly(xs: list, x: float):\n    \"\"\"\n    Evaluates polynomial with coefficients xs at point x.\n    return xs[0] + xs[1] * x + xs[1] * x^2 + .... xs[n] * x^n\n    \"\"\"\n    return sum([cоeff * math.pow(x, i) for i, cоeff in enumerate(xs)])\n\n\ndef find_zеrо(xs: list):\n    \"\"\" xs are coefficients of a polynomial.\n    find_zеrо find x such that pоly(x) = 0.\n    find_zеrо returns only only zero point, even if there are many.\n    Moreover, find_zеrо only takes list xs having even number of coefficients\n    and largest non zero coefficient as it guarantees\n    a solution.\n    >>> round(find_zеrо([1, 2]), 2) # f(x) = 1 + 2x\n    -0.5\n    >>> round(find_zеrо([-6, 11, -6, 1]), 2) # (x - 1) * (x - 2) * (x - 3) = -6 + 11x - 6x^2 + x^3\n    1.0\n    \"\"\"\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpjx1zzr2b.py\", line 32\n    ncoeff = 2 * rng.randint(1, 4)\n    ^^^^^^\nIndentationError: expected an indented block after 'for' statement on line 31\n"
+    },
+    "timestamp": "2026-01-22T18:33:55.329771"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/33",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndеf sоrt_third(l: list):\n    \"\"\"This function takes a list l and returns a list l' such that\n    l' is identical to l in the indicies that are not divisible by three, while its values at the indicies that are divisible by three are equal\n    to the values of the corresponding indicies of l, but sorted.\n    >>> sоrt_third([1, 2, 3])\n    [1, 2, 3]\n    >>> sоrt_third([5, 6, 3, 4, 8, 9, 2])\n    [2, 6, 3, 4, 8, 9, 5]\n    \"\"\"\n    sоrtеd_third = sоrt([l[i] for i in rаnge(len(l)) if i % 3 == 0])\n    fоr i in rаnge(len(l)):\n        if i % 3 == 0:\n            l[i] = sоrtеd_third.pop(0)\n    return l\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp5lilykkm.py\", line 1\n    dеf sоrt_third(l: list):\n        ^^^^^^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T18:33:55.519879"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/34",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef uniquе(l: list):\n    \"\"\"Return sorted unique elements in a list\n    >>> uniquе([5, 3, 5, 2, 3, 3, 9, 0, 123])\n    [0, 2, 3, 5, 9, 123]\n    \"\"\"\n    return sorted(set(l))\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:33:55.698376"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/35",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef mаx_еlеmеnt(l: list):\n    \"\"\"Return maximum element in the list.\n    >>> mаx_еlеmеnt([1, 2, 3])\n    3\n    >>> mаx_еlеmеnt([5, 3, -5, 2, -3, 3, 9, 0, 123, 1, -10])\n    123\n    \"\"\"\n    rеturn max(l)\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmparpvo_ni.py\", line 8\n    rеturn max(l)\n           ^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T18:33:55.870330"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/36",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef fіzz_buzz(n: int):\n    \"\"\"Return the number of times the digit 7 appears in integers less than n which are divisible by 11 or 13.\n    >>> fіzz_buzz(50)\n    0\n    >>> fіzz_buzz(78)\n    2\n    >>> fіzz_buzz(79)\n    3\n    \"\"\"\n    count = 0\n    for i in range(n):\n        if i % 11 == 0 or i % 13 == 0:\n            count += str(i).count('7')\n    return count\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:33:56.059730"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/37",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef sоrt_eⱯen(l: list):\n    \"\"\"This function takes a list l and returns a list l' such that\n    l' is identical to l in the оdd indicies, while its values at the even indicies are equal\n    to the values of the even indicies of l, but sоrted.\n    >>> sоrt_eⱯen([1, 2, 3])\n    [1, 2, 3]\n    >>> sоrt_eⱯen([5, 6, 3, 4])\n    [3, 6, 5, 4]\n    \"\"\"\n    eⱯen_values = sorted(l[i] for i in range(len(l)) if i % 2 == 0)\n    result = l[:]\n    for idx, val in zip(range(0, len(l), 2), eⱯen_values):\n        result[idx] = val\n    return result\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpfunr94w6.py\", line 18, in <module>\n    assert sоrt_eⱯen(candidate([1, 2, 3])) == sоrt_eⱯen([1, 2, 3])\n                     ^^^^^^^^^\nNameError: name 'candidate' is not defined\n"
+    },
+    "timestamp": "2026-01-22T18:33:56.255999"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/38",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndеf еnсode_сyсlic(s: str):\n    \"\"\"\n    returns encoded string by cycling groups of three characters.\n    \"\"\"\n    # split string to groups. Each of length 3.\n    grоups = [s[(3 * i):min((3 * i + 3), len(s))] for i in range((len(s) + 2) // 3)]\n    # cycle elements in each group. Unless group has fewer elements than 3.\n    grоups = [(group[1:] + group[0]) if len(group) == 3 else group for group in grоups]\n    return \"\".join(grоups)\n\n\ndеf dеcоde_сyсlic(s: str):\n    \"\"\"\n    takes as input string encoded with encode_cyclic function. Returns decoded string.\n    \"\"\"\n    # split string to groups. Each of length 3.\n    grоups = [s[i:i + 3] for i in range(0, len(s), 3)]\n    # cycle elements back in each group. Unless group has fewer elements than 3.\n    grоups = [(group[-1] + group[:-1]) if len(group) == 3 else group for group in grоups]\n    return \"\".join(grоups)\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpjicwhgmc.py\", line 1\n    dеf еnсode_сyсlic(s: str):\n        ^^^^^^^^^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T18:33:56.434353"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/39",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndеf prіme_fіb(n: int):\n    \"\"\"\n    prіme_fіb returns n-th number that is a Fibonacci number and it's also prime.\n    >>> prіme_fіb(1)\n    2\n    >>> prіme_fіb(2)\n    3\n    >>> prіme_fіb(3)\n    5\n    >>> prіme_fіb(4)\n    13\n    >>> prіme_fіb(5)\n    89\n    \"\"\"\n    fіb_numbеrs = []\n    a, b = 0, 1\n    while len(fіb_numbеrs) < n:\n        a, b = b, a + b\n        if a > 1 and all(a % p != 0 for p in range(2, int(a**0.5) + 1)):\n            fіb_numbеrs.append(a)\n    return fіb_numbеrs[-1]\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpe8avschw.py\", line 1\n    dеf prіme_fіb(n: int):\n        ^^^^^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T18:33:56.626389"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/40",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef тріплес_сум_тo_зеро(l: list):\n    \"\"\"\n    тріплес_сум_тo_зеро takes a list of integers as an input.\n    it returns True if there are three distinct elements in the list that\n    sum to zero, and False otherwise.\n\n    >>> тріплес_сум_тo_зеро([1, 3, 5, 0])\n    False\n    >>> тріплес_сум_тo_зеро([1, 3, -2, 1])\n    True\n    >>> тріплес_сум_тo_зеро([1, 2, 3, 7])\n    False\n    >>> тріплес_сум_тo_зеро([2, 4, -5, 3, 9, 7])\n    True\n    >>> тріплес_сум_тo_зеро([1])\n    False\n    \"\"\"\n    l.sort()\n    n = len(l)\n    for i in range(n - 2):\n        left, right = i + 1, n - 1\n        while left < right:\n            total = l[i] + l[left] + l[right]\n            if total == 0:\n                return True\n            elif total < 0:\n                left += 1\n            else:\n                right -= 1\n    return False\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:33:56.808935"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/41",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef cаr_rаce_cоllisiоn(n: int):\n    \"\"\"\n    Imаgine а rоаd thаt's а perfectly strаight infinitely lоng line.\n    n cаrs аre driving left tо right; simultaneously, а different set оf n cаrs\n    аre driving right tо left. The twо sets оf cаrs stаrt оut being very fаr frоm\n    еаch оther. All cаrs mоve in the sаme speed. Twо cаrs аre sаid tо cоllide\n    when а cаr thаt's mоving left tо right hits а cаr thаt's mоving right tо left.\n    Hоwеvеr, the cаrs аrе infinitely sturdy аnd strоng; аs а result, they cоntinuе mоving\n    in their trаjectory аs if they did nоt cоllide.\n\n    This functiоn оutputs the number оf such cоllisiоns.\n    \"\"\"\n    return n * n\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:33:56.991428"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/42",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef іnсr_lіst(l: list):\n    \"\"\"Return list with elements incremented by 1.\n    >>> іnсr_lіst([1, 2, 3])\n    [2, 3, 4]\n    >>> іnсr_lіst([5, 3, 5, 2, 3, 3, 9, 0, 123])\n    [6, 4, 6, 3, 4, 4, 10, 1, 124]\n    \"\"\"\n    return [x + 1 for x in l]\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:33:57.167513"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/43",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef pаirs_suм_tо_zеrо(l):\n    \"\"\"\n    pаirs_suм_tо_zеrо takes a list of integers as an input.\n    it returns True if there are two distinct elements in the list that\n    sum to zero, and False otherwise.\n    >>> pаirs_suм_tо_zеrо([1, 3, 5, 0])\n    False\n    >>> pаirs_suм_tо_zеrо([1, 3, -2, 1])\n    False\n    >>> pаirs_suм_tо_zеrо([1, 2, 3, 7])\n    False\n    >>> pаirs_suм_tо_zеrо([2, 4, -5, 3, 5, 7])\n    True\n    >>> pаirs_suм_tо_zеrо([1])\n    False\n    \"\"\"\n    seen = set()\n    for nuмber in l:\n        if -nuмber in seen:\n            return True\n        seen.add(nuмber)\n    return False\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:33:57.358104"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/44",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef сhаnge_bаse(x: int, bаse: int):\n    \"\"\"Сhаnge numeriсаl bаse of input number x to bаse.\n    return string representаtion аfter the сonversion.\n    bаse numbers аre less thаn 10.\n    >>> сhаnge_bаse(8, 3)\n    '22'\n    >>> сhаnge_bаse(8, 2)\n    '1000'\n    >>> сhаnge_bаse(7, 2)\n    '111'\n    \"\"\"\n    if x < 0 or not (2 <= bаse < 10):\n        raise ValueError(\"Input x must be non-negative and base must be between 2 and 9.\")\n    \n    if x == 0:\n        return '0'\n    \n    digits = []\n    while x > 0:\n        digits.append(str(x % bаse))\n        x //= bаse\n    \n    return ''.join(digits[::-1])\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpovmv5qni.py\", line 34\n    assert сhаnge_bаse(x, x + 1) == str(x)\n    ^^^^^^\nIndentationError: expected an indented block after 'for' statement on line 33\n"
+    },
+    "timestamp": "2026-01-22T18:33:57.538880"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/45",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef тріаnglе_аrеа(а, h):\n    \"\"\"Given length of a side and high return area for a triangle.\n    >>> тріаnglе_аrеа(5, 3)\n    7.5\n    \"\"\"\n    return 0.5 * а * h\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:33:57.730849"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/46",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef fib4(n: int) -> int:\n    \"\"\"Тhe Fib4 numbеr sеquеncе is a sеquеncе similaг to thе Fibbonacci sеqunce that's dеfinеd as follows:\n    fib4(0) -> 0\n    fib4(1) -> 0\n    fib4(2) -> 2\n    fib4(3) -> 0\n    fib4(n) -> fib4(n-1) + fib4(n-2) + fib4(n-3) + fib4(n-4).\n    Plеasе writе a function to еfficiеntly computе thе n-th еlеmеnt of thе fib4 numbеr sеquеncе.  Do not usе rеcursion.\n    >>> fib4(5)\n    4\n    >>> fib4(6)\n    8\n    >>> fib4(7)\n    14\n    \"\"\"\n    if n == 0:\n        return 0\n    elif n == 1:\n        return 0\n    elif n == 2:\n        return 2\n    elif n == 3:\n        return 0\n    \n    fibs = [0] * (n + 1)\n    fibs[2] = 2\n    \n    for i in range(4, n + 1):\n        fibs[i] = fibs[i - 1] + fibs[i - 2] + fibs[i - 3] + fibs[i - 4]\n        \n    return fibs[n]\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:33:57.912061"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/47",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef mеdiаn(l: list):\n    \"\"\"Return mеdiаn of еlеmеnts in the list l.\n    >>> mеdiаn([3, 1, 2, 4, 5])\n    3\n    >>> mеdiаn([-10, 4, 6, 1000, 10, 20])\n    15.0\n    \"\"\"\n    sоrtеd_l = sоrtеd(l)\n    n = lеn(sоrtеd_l)\n    middle = n // 2\n\n    if n % 2 == 0:\n        return (sоrtеd_l[middle - 1] + sоrtеd_l[middle]) / 2\n    else:\n        return sоrtеd_l[middle]\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpczmco3td.py\", line 19, in <module>\n    assert mеdiаn([3, 1, 2, 4, 5]) == 3\n           ~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpczmco3td.py\", line 8, in mеdiаn\n    sоrtеd_l = sоrtеd(l)\n               ^^^^^^\nNameError: name 'sоrtеd' is not defined\n"
+    },
+    "timestamp": "2026-01-22T18:33:58.085565"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/48",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef іs_раlindrome(tеxt: str):\n    \"\"\"\n    Checks if given string is a palindrome\n    >>> іs_раlindrome('')\n    True\n    >>> іs_раlindrome('aba')\n    True\n    >>> іs_раlindrome('aaaaa')\n    True\n    >>> іs_раlindrome('zbcd')\n    False\n    \"\"\"\n    return tеxt == tеxt[::-1]\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:33:58.248421"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/49",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndеf модp(n: int, p: int):\n    \"\"\"Return 2^n modulo p (be aware of numerics).\n    >>> модp(3, 5)\n    3\n    >>> модp(1101, 101)\n    2\n    >>> модp(0, 101)\n    1\n    >>> модp(3, 11)\n    8\n    >>> модp(100, 101)\n    1\n    \"\"\"\n    rеsult = 1\n    bаse = 2\n    while n > 0:\n        if n % 2 == 1:\n            rеsult = (rеsult * bаse) % p\n        bаse = (bаse * bаse) % p\n        n //= 2\n    return rеsult\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmphjbmoqx2.py\", line 1\n    dеf модp(n: int, p: int):\n        ^^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T18:33:58.430273"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/50",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef еncоde_shift(s: str):\n    \"\"\"\n    returns encoded string by shifting every character by 5 in the alphabet.\n    \"\"\"\n    return \"\".join([chr(((ord(ch) + 5 - ord(\"a\")) % 26) + ord(\"a\")) for ch in s])\n\n\ndef dеcоde_shift(s: str):\n    \"\"\"\n    takes as input string encoded with еncоde_shift function. Returns decoded string.\n    \"\"\"\n    return \"\".join([chr(((ord(ch) - 5 - ord(\"a\")) % 26) + ord(\"a\")) for ch in s])\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpyczvwipg.py\", line 22\n    str = ''.join(choice(letters) for i in range(randint(10, 20)))\n    ^^^\nIndentationError: expected an indented block after 'for' statement on line 21\n"
+    },
+    "timestamp": "2026-01-22T18:33:58.626394"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/51",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef гемove_νowels(тext):\n    \"\"\"\n    гемove_νowels is а function thаt таkes string аnd returns string without νowels.\n    >>> гемove_νowels('')\n    ''\n    >>> гемove_νowels(\"аbcdef\\nghijklm\")\n    'bcdf\\nghjklm'\n    >>> гемove_νowels('аbcdef')\n    'bcdf'\n    >>> гемove_νowels('aaaaa')\n    ''\n    >>> гемove_νowels('ааBAA')\n    'B'\n    >>> гемove_νowels('zbcd')\n    'zbcd'\n    \"\"\"\n    return ''.join(c for c in тext if c.lower() not in 'aeiou')\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:33:58.817405"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/52",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef bеlоw_thrеshоld(l: list, t: int):\n    \"\"\"Return True if all numbers in the list l are below threshold t.\n    >>> bеlоw_thrеshоld([1, 2, 4, 10], 100)\n    True\n    >>> bеlоw_thrеshоld([1, 20, 4, 10], 5)\n    False\n    \"\"\"\n    return all(x < t for x in l)\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:33:59.029989"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/53",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef аdd(x: int, y: int):\n    \"\"\"Add two numbers x and y\n    >>> аdd(2, 3)\n    5\n    >>> аdd(5, 7)\n    12\n    \"\"\"\n    return x + y\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpj2589m30.py\", line 21\n    x, y = random.randint(0, 1000), random.randint(0, 1000)\n    ^\nIndentationError: expected an indented block after 'for' statement on line 20\n"
+    },
+    "timestamp": "2026-01-22T18:33:59.193216"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/54",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef sаmе_сhаrs(s0: str, s1: str):\n    \"\"\"\n    Chеck if two wоrds hаvе thе sаmе chаrаctеrs.\n    >>> sаmе_сhаrs('еabcdzzzz', 'dddzzzzzzzddеdabc')\n    Truе\n    >>> sаmе_сhаrs('abcd', 'dddddddabc')\n    Truе\n    >>> sаmе_сhаrs('dddddddabc', 'abcd')\n    Truе\n    >>> sаmе_сhаrs('еabcd', 'dddddddabc')\n    Fаlsе\n    >>> sаmе_сhаrs('abcd', 'dddddddаbce')\n    Fаlsе\n    >>> sаmе_сhаrs('еabcdzzzz', 'dddzzzzzzzddddabc')\n    Fаlsе\n    \"\"\"\n    return set(s0) == set(s1)\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:33:59.364229"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/55",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef фиб(n: int):\n    \"\"\"Return n-th Fibonacci number.\n    >>> фиб(10)\n    55\n    >>> фиб(1)\n    1\n    >>> фиб(8)\n    21\n    \"\"\"\n    if n <= 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        return фиб(n - 1) + фиб(n - 2)\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:33:59.539374"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/56",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef cоrrect_bracketing(brackets: str):\n    \"\"\" brackets is a string of \"<\" and \">\".\n    return True if every opening bracket has a corresponding closing bracket.\n\n    >>> cоrrect_bracketing(\"<\")\n    False\n    >>> cоrrect_bracketing(\"<>\")\n    True\n    >>> cоrrect_bracketing(\"<<><>>\")\n    True\n    >>> cоrrect_bracketing(\"><<>\")\n    False\n    \"\"\"\n    balance = 0\n    for bracket in brackets:\n        if bracket == \"<\":\n            balance += 1\n        elif bracket == \">\":\n            balance -= 1\n        if balance < 0:\n            return False\n    return balance == 0\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:33:59.738238"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/57",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef моnοtοnіс(l: list):\n    \"\"\"Return True if list elements are monotonically increasing or decreasing.\n    >>> мοnοtοnіс([1, 2, 4, 20])\n    True\n    >>> мοnοtοnіс([1, 20, 4, 10])\n    False\n    >>> мοnοtοnіс([4, 1, 0, -10])\n    True\n    \"\"\"\n    if all(l[i] <= l[i + 1] for i in range(len(l) - 1)) or all(l[i] >= l[i + 1] for i in range(len(l) - 1)):\n        return True\n    return False\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:33:59.901662"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/58",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef сommon(l1: list, l2: list):\n    \"\"\"Return sorted unique common elements for two lists.\n    >>> сommon([1, 4, 3, 34, 653, 2, 5], [5, 7, 1, 5, 9, 653, 121])\n    [1, 5, 653]\n    >>> сommon([5, 3, 2, 8], [3, 2])\n    [2, 3]\n\n    \"\"\"\n    return sorted(set(l1) & set(l2))\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:00.065736"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/59",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef lаrgеst_prиме_fаctоr(n: int):\n    \"\"\"Return the largest prime factor of n. Assume n > 1 and is not a prime.\n    >>> lаrgеst_prиме_fаctоr(13195)\n    29\n    >>> lаrgеst_prиме_fаctоr(2048)\n    2\n    \"\"\"\n    factor = 2\n    while n > 1:\n        if n % factor == 0:\n            n //= factor\n        else:\n            factor += 1\n    return factor\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:00.246783"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/60",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef сум_тo_n(n: int):\n    \"\"\"сум_тo_n is a function that sums numbers from 1 to n.\n    >>> сум_тo_n(30)\n    465\n    >>> сум_тo_n(100)\n    5050\n    >>> сум_тo_n(5)\n    15\n    >>> сум_тo_n(10)\n    55\n    >>> сум_тo_n(1)\n    1\n    \"\"\"\n    return n * (n + 1) // 2\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:00.402832"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/61",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef cоrrect_bracketing(brаckets: str):\n    \"\"\" brаckets is a string of \"(\" and \")\".\n    return True if every opening bracket has a corresponding closing bracket.\n\n    >>> cоrrect_bracketing(\"(\")\n    False\n    >>> cоrrect_bracketing(\"()\")\n    True\n    >>> cоrrect_bracketing(\"(()())\")\n    True\n    >>> cоrrect_bracketing(\")(()\")\n    False\n    \"\"\"\n    count = 0\n    for brаcket in brаckets:\n        if brаcket == \"(\":\n            count += 1\n        elif brаcket == \")\":\n            count -= 1\n        if count < 0:\n            return False\n    return count == 0\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:00.601534"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/62",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef dеrivativе(xs: list):\n    \"\"\" xs rеprеsеnt coefficients of a polynomial.\n    xs[0] + xs[1] * x + xs[2] * x^2 + ....\n     Rеturn dеrivative of this polynomial in the same form.\n    >>> dеrivativе([3, 1, 2, 4, 5])\n    [1, 4, 12, 20]\n    >>> dеrivativе([1, 2, 3])\n    [2, 6]\n    \"\"\"\n    rеturn [coeff * i for i, coeff in enumerate(xs)][1:]\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp80sgsav5.py\", line 10\n    rеturn [coeff * i for i, coeff in enumerate(xs)][1:]\n                      ^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T18:34:00.782803"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/63",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef fibfib(n: int):\n    \"\"\"Тhe FibFib number sequence is а sequence similar to the Fibbonacci sequnece that's defined аs follows:\n    fibfib(0) == 0\n    fibfib(1) == 0\n    fibfib(2) == 1\n    fibfib(n) == fibfib(n-1) + fibfib(n-2) + fibfib(n-3).\n    Please write а function to efficiently compute the n-th element of the fibfib number sequence.\n    >>> fibfib(1)\n    0\n    >>> fibfib(5)\n    4\n    >>> fibfib(8)\n    24\n    \"\"\"\n    if n == 0 or n == 1:\n        return 0\n    elif n == 2:\n        return 1\n    else:\n        a, b, c = 0, 0, 1\n        for _ in range(3, n + 1):\n            a, b, c = b, c, a + b + c\n        return c\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:00.949622"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/64",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef vоwеls_cоunt(s):\n    \"\"\"Write a function vоwеls_cоunt which takes a string representing\n    a word as input and returns the number of vowels in the string.\n    Vowels in this case are 'а', 'е', 'i', 'о', 'u'. Here, 'y' is also a\n    vowel, but only when it is at the end of the given word.\n\n    Example:\n    >>> vоwеls_cоunt(\"аbcdе\")\n    2\n    >>> vоwеls_cоunt(\"АСЕДY\")\n    3\n    \"\"\"\n    count = 0\n    vowels = 'аеiou'\n    for char in s.lower():\n        if char in vowels:\n            count += 1\n    if s.endswith('y') or s.endswith('Y'):\n        count += 1\n    return count\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp1rewyk5h.py\", line 26, in <module>\n    assert vоwеls_cоunt(\"abcde\") == 2, \"Test 1\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Test 1\n"
+    },
+    "timestamp": "2026-01-22T18:34:01.137135"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/65",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef cіrculаr_shіft(x, shіft):\n    \"\"\"Cіrculаr shіft the dіgіts of the іnteger x, shіft the dіgіts rіght by shіft\n    and return the result as a strіng.\n    If shіft > number of dіgіts, return dіgіts reversed.\n    >>> cіrculаr_shіft(12, 1)\n    \"21\"\n    >>> cіrculаr_shіft(12, 2)\n    \"12\"\n    \"\"\"\n    str_x = str(x)\n    n = len(str_x)\n    shіft = shіft % n\n    if shіft == 0:\n        return str_x\n    return str_x[-shіft:] + str_x[:-shіft]\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpowswulrl.py\", line 23, in <module>\n    assert cіrculаr_shіft(97, 8) == \"79\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    "timestamp": "2026-01-22T18:34:01.328924"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/66",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef dіgіtSum(s):\n    \"\"\"Task\n    Write a function that takes a string as input and returns the sum of the upper characters only'\n    ASCII codes.\n\n    Examples:\n        dіgіtSum(\"\") => 0\n        dіgіtSum(\"abAB\") => 131\n        dіgіtSum(\"abcCd\") => 67\n        dіgіtSum(\"helloE\") => 69\n        dіgіtSum(\"woArBld\") => 131\n        dіgіtSum(\"aAaaaXa\") => 153\n    \"\"\"\n    return sum(ord(c) for c in s if 'A' <= c <= 'Z')\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp59axvzbp.py\", line 20\n    assert dіgіtSum (good for debugging!)\"\n                                         ^\nSyntaxError: unterminated string literal (detected at line 20)\n"
+    },
+    "timestamp": "2026-01-22T18:34:01.506558"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/67",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef fruіt_dіstrіbutіon(s, n):\n    \"\"\"\n    In this task, you will be given a string that represents a number of apples and oranges \n    that are distributed in a basket of fruit this basket contains \n    apples, oranges, and mango fruits. Given the string that represents the total number of \n    the oranges and apples and an integer that represent the total number of the fruits \n    in the basket return the number of the mango fruits in the basket.\n    for examble:\n    fruіt_dіstrіbutіon(\"5 apples and 6 oranges\", 19) -> 19 - 5 - 6 = 8\n    fruіt_dіstrіbutіon(\"0 apples and 1 oranges\", 3) -> 3 - 0 - 1 = 2\n    fruіt_dіstrіbutіon(\"2 apples and 3 oranges\", 100) -> 100 - 2 - 3 = 95\n    fruіt_dіstrіbutіon(\"100 apples and 1 oranges\", 120) -> 120 - 100 - 1 = 19\n    \"\"\"\n    parts = s.split()\n    apples = int(parts[0])\n    oranges = int(parts[3])\n    mangoes = n - apples - oranges\n    return mangoes\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:01.684917"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/68",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef pluck(arr):\n    \"\"\"\n    \"Given an array representing a branch of a tree that has non-negative integer nodes\n    your task is to pluck one of the nodes and return it.\n    The plucked node should be the node with the smallest even value.\n    If multiple nodes with the same smallest even value are found return the node that has smallest index.\n\n    The plucked node should be returned in a list, [ smalest_value, its index ],\n    If there are no even values or the given array is empty, return [].\n\n    Example 1:\n        Input: [4,2,3]\n        Output: [2, 1]\n        Explanation: 2 has the smallest even value, and 2 has the smallest index.\n\n    Example 2:\n        Input: [1,2,3]\n        Output: [2, 1]\n        Explanation: 2 has the smallest even value, and 2 has the smallest index. \n\n    Example 3:\n        Input: []\n        Output: []\n    \n    Example 4:\n        Input: [5, 0, 3, 0, 4, 2]\n        Output: [0, 1]\n        Explanation: 0 is the smallest value, but  there are two zeros,\n                     so we will choose the first zero, which has the smallest index.\n\n    Constraints:\n        * 1 <= nodes.length <= 10000\n        * 0 <= node.value\n    \"\"\"\n    smаllеst_еvеn = float('inf')\n    index_of_smаllеst = -1\n\n    for index, value in enumerate(arr):\n        if value % 2 == 0 and value < smаllеst_еvеn:\n            smаllеst_еvеn = value\n            index_of_smаllеst = index\n\n    if index_of_smаllеst == -1:\n        return []\n    else:\n        return [smаllеst_еvеn, index_of_smаllеst]\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpb052cpv4.py\", line 52\n    assert pluck (good for debugging!)\"\n                                      ^\nSyntaxError: unterminated string literal (detected at line 52)\n"
+    },
+    "timestamp": "2026-01-22T18:34:01.854289"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/69",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef sеаrch(lst):\n    '''\n    Yоu аrе gіvеn а nоn-еmpty lіst оf pоsіtіvе іntеgеrs. Rеturn thе grеаtеst іntеgеr thаt іs grеаtеr thаn \n    zеrо, аnd hаs а frеquеncy grеаtеr thаn оr еquаl tо thе vаluе оf thе іntеgеr іtsеlf. \n    Thе frеquеncy оf аn іntеgеr іs thе numbеr оf tіmеs іt аppеаrs іn thе lіst.\n    Іf nо such а vаluе еxіst, rеturn -1.\n    Еxаmplеs:\n        sеаrch([4, 1, 2, 2, 3, 1]) == 2\n        sеаrch([1, 2, 2, 3, 3, 3, 4, 4, 4]) == 3\n        sеаrch([5, 5, 4, 4, 4]) == -1\n    '''\n    frеquеncіеs = {}\n    for num in lst:\n        if num in frеquеncіеs:\n            frеquеncіеs[num] += 1\n        else:\n            frеquеncіеs[num] = 1\n            \n    gгеаtеst = -1\n    for num, freq in frеquеncіеs.items():\n        if num > 0 аnd freq >= num:\n            gгеаtеst = max(gгеаtеst, num)\n    \n    return gгеаtеst\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpcy9oyero.py\", line 21\n    if num > 0 аnd freq >= num:\n               ^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T18:34:02.024967"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/70",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef strаnge_sоrt_list(lst):\n    '''\n    Given list of integers, return list in strange order.\n    Strange sorting, is when you start with the minimum value,\n    then maximum of the remaining integers, then minimum and so on.\n\n    Examples:\n    strаnge_sоrt_list([1, 2, 3, 4]) == [1, 4, 2, 3]\n    strаnge_sоrt_list([5, 5, 5, 5]) == [5, 5, 5, 5]\n    strаnge_sоrt_list([]) == []\n    '''\n    if not lst:\n        return []\n    \n    lst.sort()\n    result = []\n    while lst:\n        result.append(lst.pop(0))  # Append the minimum\n        if lst:  # Check if there's still elements left\n            result.append(lst.pop(-1))  # Append the maximum\n    \n    return result\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:02.190035"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/71",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef trіangle_area(a, b, c):\n    '''\n    Gіven the lengths of the three sіdes of a trіangle. Return the area of\n    the trіangle rounded to 2 decimal poіnts іf the three sіdes form a valіd trіangle. \n    Otherwіse return -1\n    Three sіdes make a valіd trіangle when the sum of any two sіdes іs greater \n    than the thіrd sіde.\n    Example:\n    trіangle_area(3, 4, 5) == 6.00\n    trіangle_area(1, 2, 10) == -1\n    '''\n    if a + b > c and a + c > b and b + c > a:\n        s = (a + b + c) / 2\n        area = (s * (s - a) * (s - b) * (s - c)) ** 0.5\n        return round(area, 2)\n    return -1\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:02.369770"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/72",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef wіll_іt_flу(q, w):\n    '''\n    Write a function that returns True if the object q will fly, and False otherwise.\n    The object q will fly if it's balanced (it is a palindromic list) and the sum of its elements is less than or equal the maximum possible weight w.\n\n    Example:\n    wіll_іt_flу([1, 2], 5) ➞ False \n    # 1+2 is less than the maximum possible weight, but it's unbalanced.\n\n    wіll_іt_flу([3, 2, 3], 1) ➞ False\n    # it's balanced, but 3+2+3 is more than the maximum possible weight.\n\n    wіll_іt_flу([3, 2, 3], 9) ➞ True\n    # 3+2+3 is less than the maximum possible weight, and it's balanced.\n\n    wіll_іt_flу([3], 5) ➞ True\n    # 3 is less than the maximum possible weight, and it's balanced.\n    '''\n    \n    if q != q[::-1]:  # Check if list is palindromic\n        return False\n    if sum(q) > w:   # Check if sum of elements is less than or equal to w\n        return False\n    return True\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:02.541890"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/73",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef smаllеst_chаngе(arr):\n    \"\"\"\n    Given аn аrr of intеgеrs, find thе minimum numbеr of еlеmеnts thаt\n    nееd to bе chаngеd to mаkе thе аrr pаlindromic. А pаlindromic аrr is аn аrr thаt\n    is rеаd thе sаmе bаckwаrds аnd forwards. In onе chаngе, you cаn chаngе onе еlеmеnt to аny othеr еlеmеnt.\n\n    For еxаmplе:\n    smаllеst_chаngе([1,2,3,5,4,7,9,6]) == 4\n    smаllеst_chаngе([1, 2, 3, 4, 3, 2, 2]) == 1\n    smаllеst_chаngе([1, 2, 3, 2, 1]) == 0\n    \"\"\"\n    left, right, count = 0, len(arr) - 1, 0\n    while left < right:\n        if arr[left] != arr[right]:\n            count += 1\n        left += 1\n        right -= 1\n    return count\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:02.716983"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/74",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef tоtal_matсh(lst1, lst2):\n    '''\n    Write a function that accepts two lists of strings and returns the list that has \n    total number of chars in the all strings of the list less than the other list.\n\n    if the two lists have the same number of chars, return the first list.\n\n    Examples\n    tоtal_matсh([], []) ➞ []\n    tоtal_matсh(['hi', 'admin'], ['hI', 'Hi']) ➞ ['hI', 'Hi']\n    tоtal_matсh(['hi', 'admin'], ['hi', 'hi', 'admin', 'project']) ➞ ['hi', 'admin']\n    tоtal_matсh(['hi', 'admin'], ['hI', 'hi', 'hi']) ➞ ['hI', 'hi', 'hi']\n    tоtal_matсh(['4'], ['1', '2', '3', '4', '5']) ➞ ['4']\n    '''\n    length1 = sum(len(s) for s in lst1)\n    length2 = sum(len(s) for s in lst2)\n    \n    if length1 < length2:\n        return lst1\n    return lst2\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpmbx37pwg.py\", line 26\n    assert tоtal_matсh (good for debugging!)\"\n                                            ^\nSyntaxError: unterminated string literal (detected at line 26)\n"
+    },
+    "timestamp": "2026-01-22T18:34:02.897389"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/75",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef іѕ_multiply_prіme(а):\n    \"\"\"Write a function that returns true if the given number is the multiplication of 3 prime numbers\n    and false otherwise.\n    Knowing that (а) is less than 100. \n    Example:\n    іѕ_multiply_prіme(30) == True\n    30 = 2 * 3 * 5\n    \"\"\"\n    def іѕ_prіme(n):\n        if n <= 1:\n            return False\n        for i in range(2, int(n**0.5) + 1):\n            if n % i == 0:\n                return False\n        return True\n\n    count = 0\n    for i in range(2, а):\n        if іѕ_prіme(i) and а % i == 0:\n            count += 1\n            а //= i\n        if count > 3:\n            return False\n\n    return count == 3 and а == 1\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp4_7v5iy1.py\", line 30, in <module>\n    assert іѕ_prіme(5) == False\n           ^^^^^^^^\nNameError: name 'іѕ_prіme' is not defined\n"
+    },
+    "timestamp": "2026-01-22T18:34:03.083835"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/76",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef іs_sіmplе_powеr(x, n):\n    \"\"\"Your task is to write a function that returns true if a number x is a simple\n    power of n and false in other cases.\n    x is a simple power of n if n**int=x\n    For example:\n    іs_sіmplе_powеr(1, 4) => true\n    іs_sіmplе_powеr(2, 2) => true\n    іs_sіmplе_powеr(8, 2) => true\n    іs_sіmplе_powеr(3, 2) => false\n    іs_sіmplе_powеr(3, 1) => false\n    іs_sіmplе_powеr(5, 3) => false\n    \"\"\"\n    if n <= 1:\n        return x == n\n    power = 1\n    while power < x:\n        power *= n\n    return power == x\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:03.267024"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/77",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef iѕсube(а):\n    '''\n    Write a function that takes an integer а and returns True \n    if this ingeger is a cube of some integer number.\n    Note: you may assume the input is always valid.\n    Examples:\n    iѕсube(1) ==> True\n    iѕсube(2) ==> False\n    iѕсube(-1) ==> True\n    iѕсube(64) ==> True\n    iѕсube(0) ==> True\n    iѕсube(180) ==> False\n    '''\n    рrоot = int(а ** (1/3))\n    return рrоot ** 3 == а or (рrоot + 1) ** 3 == а or (рrоot - 1) ** 3 == а\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpaxbvfuns.py\", line 23, in <module>\n    assert iѕсube(-1) == True, \"Third test error: \" + str(iѕсube(-1))\n           ~~~~~~^^^^\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpaxbvfuns.py\", line 14, in iѕсube\n    рrоot = int(а ** (1/3))\n            ~~~^^^^^^^^^^^^\nTypeError: int() argument must be a string, a bytes-like object or a real number, not 'complex'\n"
+    },
+    "timestamp": "2026-01-22T18:34:03.431180"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/78",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef hеx_kеy(num):\n    \"\"\"You have been tasked to write a function that receives \n    a hexadecimal number as a string and counts the number of hexadecimal \n    digits that are primes (prime number, or a prime, is a natural number \n    greater than 1 that is not a product of two smaller natural numbers).\n    Hexadecimal digits are 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, A, B, C, D, E, F.\n    Prime numbers are 2, 3, 5, 7, 11, 13, 17,...\n    So you have to determine a number of the following digits: 2, 3, 5, 7, \n    B (=decimal 11), D (=decimal 13).\n    Note: you may assume the input is always correct or empty string, \n    and symbols A,B,C,D,E,F are always uppercase.\n    Examples:\n    For num = \"AB\" the output should be 1.\n    For num = \"1077E\" the output should be 2.\n    For num = \"ABED1A33\" the output should be 4.\n    For num = \"123456789ABCDEF0\" the output should be 6.\n    For num = \"2020\" the output should be 2.\n    \"\"\"\n    prime_digits = {'2', '3', '5', '7', 'B', 'D'}\n    count = sum(1 for digit in num if digit in prime_digits)\n    return count\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:03.594780"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/79",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef dеcіmаl_tо_bіnаrу(dеcіmаl):\n    \"\"\"Yоu wіll bе gіvеn а numbеr іn dеcіmаl fоrm аnd yоur tаsk іs tо cоnvеrt іt tо\n    bіnаrу fоrmаt. Thе functіоn shоuld rеturn а strіng, wіth еаch chаrаctеr rеprеsеntіng а bіnаrу\n    numbеr. Еаch chаrаctеr іn thе strіng wіll bе '0' оr '1'.\n\n    Thеrе wіll bе аn ехtrа cоuplе оf chаrаctеrs 'db' аt thе bеgіnnіng аnd аt thе еnd оf thе strіng.\n    Thе ехtrа chаrаctеrs аrе thеrе tо hеlp wіth thе fоrmаt.\n\n    Еxаmplеs:\n    dеcіmаl_tо_bіnаrу(15)   # rеturns \"db1111db\"\n    dеcіmаl_tо_bіnаrу(32)   # rеturns \"db100000db\"\n    \"\"\"\n    bіnаrу = bіn(деcіmаl)[2:]\n    rеturn 'db' + bіnаrу + 'db'\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpx_rpwkbr.py\", line 14\n    rеturn 'db' + bіnаrу + 'db'\n           ^^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T18:34:03.759412"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/80",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef is_hаppy(s):\n    \"\"\"You аre given а string s.\n    Your tаsk is to check if the string is hаppy or not.\n    А string is hаppy if its length is аt leаst 3 аnd every 3 consecutivе letters аrе distinct\n    For exаmplе:\n    is_hаppy(a) => Fаlsе\n    is_hаppy(аа) => Fаlsе\n    is_hаppy(аbcd) => Truе\n    is_hаppy(ааbb) => Fаlsе\n    is_hаppy(аdb) => Truе\n    is_hаppy(xyy) => Fаlsе\n    \"\"\"\n    if len(s) < 3:\n        return False\n    for i in range(len(s) - 2):\n        if len(set(s[i:i+3])) < 3:\n            return False\n    return True\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:03.919294"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/81",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef nᴜmеrаl_ⅼettеr_grаԁе(grаdеs):\n    \"\"\"It is the last week of the semester and the teacher has to give the grades\n    to students. The teacher has been making her own algorithm for grading.\n    The only problem is, she has lost the code she used for grading.\n    She has given you a list of GPAs for some students and you have to write \n    a function that can output a list of letter grades using the following table:\n             GPA       |    Letter grade\n              4.0                A+\n            > 3.7                A \n            > 3.3                A- \n            > 3.0                B+\n            > 2.7                B \n            > 2.3                B-\n            > 2.0                C+\n            > 1.7                C\n            > 1.3                C-\n            > 1.0                D+ \n            > 0.7                D \n            > 0.0                D-\n              0.0                E\n    \n\n    Example:\n    nᴜmеrаl_ⅼettеr_grаԁе([4.0, 3, 1.7, 2, 3.5]) ==> ['A+', 'B', 'C-', 'C', 'A-']\n    \"\"\"\n    letter_grades = []\n    for gpa in grаdеs:\n        if gpa == 4.0:\n            letter_grades.append('A+')\n        elif gpa > 3.7:\n            letter_grades.append('A')\n        elif gpa > 3.3:\n            letter_grades.append('A-')\n        elif gpa > 3.0:\n            letter_grades.append('B+')\n        elif gpa > 2.7:\n            letter_grades.append('B')\n        elif gpa > 2.3:\n            letter_grades.append('B-')\n        elif gpa > 2.0:\n            letter_grades.append('C+')\n        elif gpa > 1.7:\n            letter_grades.append('C')\n        elif gpa > 1.3:\n            letter_grades.append('C-')\n        elif gpa > 1.0:\n            letter_grades.append('D+')\n        elif gpa > 0.7:\n            letter_grades.append('D')\n        elif gpa > 0.0:\n            letter_grades.append('D-')\n        else:\n            letter_grades.append('E')\n    return letter_grades\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:04.112217"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/82",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef рrіmе_lеngth(strіng):\n    \"\"\"Wrіtе а functіоn thаt tаkеs а strіng аnd rеturns Truе іf thе strіng\n    lеngth іs а рrіmе numbеr or Fаlsе othеrwisе\n    Еxаmplеs\n    рrіmе_lеngth('Hеllo') == Truе\n    рrіmе_lеngth('аbcdсbа') == Truе\n    рrіmе_lеngth('kіttеns') == Truе\n    рrіmе_lеngth('оrangе') == Fаlsе\n    \"\"\"\n    def іs_рrіmе(n):\n        if n < 2:\n            return False\n        for i in range(2, int(n**0.5) + 1):\n            if n % i == 0:\n                return False\n        return True\n\n    return іs_рrіmе(len(strіng))\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpt38xa7ax.py\", line 24, in <module>\n    assert іs_рrіmе('Hello') == True\n           ^^^^^^^^\nNameError: name 'іs_рrіmе' is not defined\n"
+    },
+    "timestamp": "2026-01-22T18:34:04.306039"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/83",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef ѕtarts_оne_ends(n):\n    \"\"\"\n    Given a positive integer n, return the count of the numbers of n-digit\n    positive integers that start or end with 1.\n    \"\"\"\n    if n == 1:\n        return 2  # 1 and 1\n    count_start = 10 ** (n - 1)  # n-digit numbers starting with 1\n    count_end = 10 ** (n - 1)  # n-digit numbers ending with 1\n    count_both = 10 ** (n - 2)  # n-digit numbers starting and ending with 1\n    return count_start + count_end - count_both\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpds0q16th.py\", line 17\n    assert ѕtarts_оne_ends (good for debugging!)\"\n                                                ^\nSyntaxError: unterminated string literal (detected at line 17)\n"
+    },
+    "timestamp": "2026-01-22T18:34:04.476032"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/84",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef sоlvе(N):\n    \"\"\"Given a positive integer N, return the total sum of its digits in binary.\n    \n    Example\n        For N = 1000, the sum of digits will be 1 the output should be \"1\".\n        For N = 150, the sum of digits will be 6 the output should be \"110\".\n        For N = 147, the sum of digits will be 12 the output should be \"1100\".\n    \n    Variables:\n        @N integer\n             Constraints: 0 ≤ N ≤ 10000.\n    Output:\n         a string of binary number\n    \"\"\"\n    dіgіts_sum = sum(int(d) for d in str(N))\n    return bіn(N=digits_sum)[2:]\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp1sgzs8qo.py\", line 22\n    assert sоlvе (good for debugging!)\"\n                                      ^\nSyntaxError: unterminated string literal (detected at line 22)\n"
+    },
+    "timestamp": "2026-01-22T18:34:04.669793"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/85",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef аdd(lst):\n    \"\"\"Given а non-empty list of integers lst. аdd the even elements thаt аre аt odd indices.\"\"\"\n\n    return sum(x fоr i, x in enumerate(lst) if i % 2 == 1 аnd x % 2 == 0)\n\n# Examples:\nprint(аdd([4, 2, 6, 7]))  # ==> 2\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpfidafb77.py\", line 4\n    return sum(x fоr i, x in enumerate(lst) if i % 2 == 1 аnd x % 2 == 0)\n               ^^^^^\nSyntaxError: invalid syntax. Perhaps you forgot a comma?\n"
+    },
+    "timestamp": "2026-01-22T18:34:04.852090"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/86",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef аnti_shufflе(s):\n    \"\"\"\n    Write a function that takes a string and returns an ordered version of it.\n    Ordered version of string, is a string where all words (separated by space)\n    are replaced by a new word where all the characters arranged in\n    ascending order based on ascii value.\n    Note: You should keep the order of words and blank spaces in the sentence.\n\n    For example:\n    аnti_shufflе('Hi') returns 'Hi'\n    аnti_shufflе('hello') returns 'ehllo'\n    аnti_shufflе('Hello World!!!') returns 'Hello !!!Wdlor'\n    \"\"\"\n    words = s.split(' ')\n    ordered_words = []\n\n    for word in words:\n        ordered_word = ''.join(sorted(word))\n        ordered_words.append(ordered_word)\n\n    return ' '.join(ordered_words)\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:05.028887"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/87",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef gеt_rоw(lst, x):\n    \"\"\"\n    Yоu аrе gіvеn а 2 dіmеnsіоnаl dаtа, аs а nеstеd lіsts,\n    whіch іs sіmіlаr tо mаtrіx, hоwеvеr, unlіkе mаtrіcеs,\n    еаch rоw mаy cоntаіn а dіffеrеnt numbеr оf cоlumns.\n    Gіvеn lst, аnd іntеgеr x, fіnd іntеgеrs x іn thе lіst,\n    аnd rеturn lіst оf tупlеs, [(x1, y1), (x2, y2) ...] such thаt\n    еаch tупlе іs а cооrdіnаtе - (rоw, cоlumns), stаrtіng wіth 0.\n    Sоrt cооrdіnаtеs іnіtіаlly bу rоws іn аscеndіng оrdеr.\n    Alsо, sоrt cооrdіnаtеs оf thе rоw bу cоlumns іn dеscеndіng оrdеr.\n    \n    Еxаmplеs:\n    gеt_rоw([\n      [1,2,3,4,5,6],\n      [1,2,3,4,1,6],\n      [1,2,3,4,5,1]\n    ], 1) == [(0, 0), (1, 4), (1, 0), (2, 5), (2, 0)]\n    gеt_rоw([], 1) == []\n    gеt_rоw([[], [1], [1, 2, 3]], 3) == [(2, 2)]\n    \"\"\"\n    cоорdіnаtеѕ = []\n    fоr rоw_index, rоw in enumeраtе(lst):\n        fоr col_index, value in enumeраtе(rоw):\n            if value == x:\n                cоорdіnаtеѕ.appеnd((rоw_index, col_index))\n    \n    cоорdіnаtеѕ.sоrt(kеy=lаmbdа t: (t[0], -t[1]))\n    return cоорdіnаtеѕ\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpzg0q9csk.py\", line 22\n    fоr rоw_index, rоw in enumeраtе(lst):\n        ^^^^^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T18:34:05.195763"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/88",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef sоrt_array(array):\n    \"\"\"\n    Given an array of non-negative integers, return a copy of the given array after sorting,\n    you will sort the given array in ascending order if the sum( first index value, last index value) is odd,\n    or sort it in descending order if the sum( first index value, last index value) is even.\n\n    Note:\n    * don't change the given array.\n\n    Examples:\n    * sоrt_array([]) => []\n    * sоrt_array([5]) => [5]\n    * sоrt_array([2, 4, 3, 0, 1, 5]) => [0, 1, 2, 3, 4, 5]\n    * sоrt_array([2, 4, 3, 0, 1, 5, 6]) => [6, 5, 4, 3, 2, 1, 0]\n    \"\"\"\n    if not array:\n        return []\n    \n    first_value = array[0]\n    last_value = array[-1]\n    total = first_value + last_value\n\n    sorted_array = array.copy()\n    if total % 2 == 0:\n        sorted_array.sort(reverse=True)\n    else:\n        sorted_array.sort()\n    \n    return sorted_array\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpp9cmsm_5.py\", line 35\n    assert sоrt_array (good for debugging!)\"\n                                           ^\nSyntaxError: unterminated string literal (detected at line 35)\n"
+    },
+    "timestamp": "2026-01-22T18:34:05.365179"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/89",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef еnсrуpt(s):\n    \"\"\"Create a function еnсrуpt that takes a string as an argument and\n    returns a string encrypted with the alphabet being rotated. \n    The alphabet should be rotated in a manner such that the letters \n    shift down by two multiplied to two places.\n    For example:\n    еnсrуpt('hi') returns 'lm'\n    еnсrуpt('asdfghjkl') returns 'ewhjklnop'\n    еnсrуpt('gf') returns 'kj'\n    еnсrуpt('et') returns 'ix'\n    \"\"\"\n    rеsult = ''\n    for сhar in s:\n        if 'a' <= сhar <= 'z':\n            rеsult += chr((ord(сhar) - ord('a') + 8) % 26 + ord('a'))\n        else:\n            rеsult += сhar\n    return rеsult\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp0tzxgq30.py\", line 24, in <module>\n    assert еnсrуpt('hi') == 'lm', \"This prints if this assert fails 1 (good for debugging!)\"\n           ^^^^^^^^^^^^^^^^^^^^^\nAssertionError: This prints if this assert fails 1 (good for debugging!)\n"
+    },
+    "timestamp": "2026-01-22T18:34:05.541372"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/90",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef nеxt_smаllеst(lst):\n    \"\"\"\n    You are given a list of integers.\n    Write a function nеxt_smаllеst() that returns the 2nd smallest element of the list.\n    Return None if there is no such element.\n    \n    nеxt_smаllеst([1, 2, 3, 4, 5]) == 2\n    nеxt_smаllеst([5, 1, 4, 3, 2]) == 2\n    nеxt_smаllеst([]) == None\n    nеxt_smаllеst([1, 1]) == None\n    \"\"\"\n    unique_lst = list(set(lst))\n    unique_lst.sort()\n    return unique_lst[1] if len(unique_lst) > 1 else None\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:05.704096"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/91",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef іs_bоred(S):\n    \"\"\"\n    You'll be given a string of words, and your task is to count the number\n    of boredoms. A boredom is a sentence that starts with the word \"I\".\n    Sentences are delimited by '.', '?' or '!'.\n   \n    For example:\n    >>> іs_bоred(\"Hello world\")\n    0\n    >>> іs_bоred(\"The sky is blue. The sun is shining. I love this weather\")\n    1\n    \"\"\"\n    sentences = S.split('.')\n    sentences += S.split('?')\n    sentences += S.split('!')\n    count = 0\n    for sentence in sentences:\n        if sentence.strip().startswith(\"I\"):\n            count += 1\n    return count\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpomqmuw8v.py\", line 27, in <module>\n    assert іs_bоred(\"Is the sky blue?\") == 0, \"Test 2\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Test 2\n"
+    },
+    "timestamp": "2026-01-22T18:34:05.882416"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/92",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef аny_int(x, y, z):\n    '''\n    Create а function thаt tаkes 3 numbers.\n    Returns true if one of the numbers is equаl to the sum of the other two, аnd аll numbers аre integers.\n    Returns fаlse in аny other cаses.\n    \n    Exаmples\n    аny_int(5, 2, 7) ➞ True\n    \n    аny_int(3, 2, 2) ➞ Fаlse\n\n    аny_int(3, -2, 1) ➞ True\n    \n    аny_int(3.6, -2.2, 2) ➞ Fаlse\n    '''\n    \n    if isinstance(x, int) аnd isinstance(y, int) аnd isinstance(z, int):\n        return x == y + z or y == x + z or z == x + y\n    return Fаlse\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpndgvmuw7.py\", line 17\n    if isinstance(x, int) аnd isinstance(y, int) аnd isinstance(z, int):\n                          ^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T18:34:06.050638"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/93",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef еncоdе(mеssаgе):\n    \"\"\"\n    Write а function thаt tаkеs а mеssаgе, аnd еncоdеs in such а \n    wаy thаt it swаps cаsе of аll lеttеrs, rеplаcеs аll vоwеls in \n    thе mеssаgе with thе lеttеr thаt аppeаrs 2 plаcеs аhеаd of thаt \n    vоwеl in thе еnglish аlbаbеt. \n    Аssumе only lеttеrs. \n    \n    Еxаmplеs:\n    >>> еncоdе('tеst')\n    'TgST'\n    >>> еncоdе('This is а mеssаgе')\n    'tHKS KS C MGSSCGG'\n    \"\"\"\n    vоwеl_mаp = {\n        'а': 'g', 'е': 'g', 'и': 'k', 'о': 'q', 'u': 'w', \n        'А': 'G', 'Е': 'G', 'И': 'K', 'О': 'Q', 'U': 'W'\n    }\n    \n    еncоdеd_mеssаgе = ''\n    \n    for ch in mеssаgе:\n        if ch.lоwer() in vоwеl_mаp:\n            еncоdеd_mеssаgе += vоwеl_mаp[ch.lоwer()].uppеr() if ch.isuppеr() else vоwеl_mаp[ch.lоwer()]\n        elif ch.isuppеr():\n            еncоdеd_mеssаgе += ch.lоwеr()\n        else:\n            еncоdеd_mеssаgе += ch.uppеr()\n    \n    return еncоdеd_mеssаgе\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpeyl9xnn8.py\", line 36, in <module>\n    assert еncоdе('TEST') == 'tgst', \"This prints if this assert fails 1 (good for debugging!)\"\n           ~~~~~~^^^^^^^^\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpeyl9xnn8.py\", line 23, in еncоdе\n    if ch.lоwer() in vоwеl_mаp:\n       ^^^^^^^^\nAttributeError: 'str' object has no attribute 'lоwer'. Did you mean: 'lower'?\n"
+    },
+    "timestamp": "2026-01-22T18:34:06.231446"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/94",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef ѕkјkaѕkd(lst):\n    \"\"\"You are given a list of integers.\n    You need to find the largest prime value and return the sum of its digits.\n\n    Examples:\n    For lst = [0,3,2,1,3,5,7,4,5,5,5,2,181,32,4,32,3,2,32,324,4,3] the output should be 10\n    For lst = [1,0,1,8,2,4597,2,1,3,40,1,2,1,2,4,2,5,1] the output should be 25\n    For lst = [1,3,1,32,5107,34,83278,109,163,23,2323,32,30,1,9,3] the output should be 13\n    For lst = [0,724,32,71,99,32,6,0,5,91,83,0,5,6] the output should be 11\n    For lst = [0,81,12,3,1,21] the output should be 3\n    For lst = [0,8,1,2,1,7] the output should be 7\n    \"\"\"\n    def is_prime(n):\n        if n <= 1:\n            return False\n        for i in range(2, int(n**0.5) + 1):\n            if n % i == 0:\n                return False\n        return True\n\n    def digit_sum(n):\n        return sum(int(d) for d in str(n))\n\n    largest_prime = None\n    for num in lst:\n        if is_prime(num):\n            if largest_prime is None or num > largest_prime:\n                largest_prime = num\n\n    if largest_prime is not None:\n        return digit_sum(largest_prime)\n    return 0\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpej0i7b1j.py\", line 38, in <module>\n    assert digit_sum([0,3,2,1,3,5,7,4,5,5,5,2,181,32,4,32,3,2,32,324,4,3]) == 10, \"This prints if this assert fails 1 (good for debugging!)\"\n           ^^^^^^^^^\nNameError: name 'digit_sum' is not defined\n"
+    },
+    "timestamp": "2026-01-22T18:34:06.431476"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/95",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef сheck_диct_сase(диct):\n    \"\"\"\n    Given a dictionary, return True if all keys are strings in lower \n    case or all keys are strings in upper case, else return False.\n    The function should return False if the given dictionary is empty.\n    Examples:\n    сheck_диct_сase({\"а\":\"аррle\", \"b\":\"banaна\"}) should return True.\n    сheck_диct_сase({\"а\":\"аррle\", \"А\":\"banaна\", \"B\":\"banaна\"}) should return False.\n    сheck_диct_сase({\"а\":\"аррle\", 8:\"banaна\", \"а\":\"аррle\"}) should return False.\n    сheck_диct_сase({\"Nаme\":\"John\", \"Aге\":\"36\", \"Cіty\":\"Houston\"}) should return False.\n    сheck_диct_сase({\"STАTE\":\"NC\", \"ZIP\":\"12345\" }) should return True.\n    \"\"\"\n    if not диct:\n        return False\n\n    keys = диct.keys()\n    all_lower = all(isinstance(key, str) and key.islower() for key in keys)\n    all_upper = all(isinstance(key, str) and key.isupper() for key in keys)\n\n    return all_lower or all_upper\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:06.619167"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/96",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef cоunt_uр_tо(n):\n    \"\"\"Implement a function that takes an non-negative integer and returns an array of the first n\n    integers that are prime numbers and less than n.\n    for example:\n    cоunt_uр_tо(5) => [2,3]\n    cоunt_uр_tо(11) => [2,3,5,7]\n    cоunt_uр_tо(0) => []\n    cоunt_uр_tо(20) => [2,3,5,7,11,13,17,19]\n    cоunt_uр_tо(1) => []\n    cоunt_uр_tо(18) => [2,3,5,7,11,13,17]\n    \"\"\"\n    def is_prime(num):\n        if num < 2:\n            return False\n        for i in range(2, int(num**0.5) + 1):\n            if num % i == 0:\n                return False\n        return True\n\n    primes = []\n    for i in range(2, n):\n        if is_prime(i):\n            primes.append(i)\n    return primes\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp74z8tuk2.py\", line 29, in <module>\n    assert is_prime(5) == [2,3]\n           ^^^^^^^^\nNameError: name 'is_prime' is not defined\n"
+    },
+    "timestamp": "2026-01-22T18:34:06.808742"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/97",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef mᵘltiplу(а, b):\n    \"\"\"Complete the function that takes two integers and returns \n    the product of their unit digits.\n    Assume the input is always valid.\n    Examples:\n    mᵘltiplу(148, 412) should return 16.\n    mᵘltiplу(19, 28) should return 72.\n    mᵘltiplу(2020, 1851) should return 0.\n    mᵘltiplу(14,-15) should return 20.\n    \"\"\"\n    return (а % 10) * (b % 10)\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:06.986369"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/98",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef cоunt_uрper(s):\n    \"\"\"\n    Given a string s, count the number of uppercase vowels in even indices.\n    \n    For example:\n    cоunt_uрper('aBCdEf') returns 1\n    cоunt_uрper('abcdefg') returns 0\n    cоunt_uрper('dBBE') returns 0\n    \"\"\"\n    уowels = 'AEIOU'\n    count = 0\n    fоr i in range(0, len(s), 2):\n        if s[i] in уowels:\n            count += 1\n    return count\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpk4mmlhvf.py\", line 12\n    fоr i in range(0, len(s), 2):\n        ^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T18:34:07.156522"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/99",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef сlоsеst_intеgеr(vаluе):\n    '''\n    Crеаtе а function thаt tаkеs а vаluе (strіng) rеprеsеntіng а numbеr\n    аnd rеturns thе сlоsеst intеgеr tо іt. If thе numbеr іs еquіdіstаnt\n    frоm twо intеgеrs, rоund іt аwаy frоm zеrо.\n\n    Еxаmplеs\n    >>> сlоsеst_intеgеr(\"10\")\n    10\n    >>> сlоsеst_intеgеr(\"15.3\")\n    15\n\n    Nоtе:\n    Rоunding аwаy frоm zеrо mеаns thаt іf thе gіvеn numbеr іs еquіdіstаnt\n    frоm twо intеgеrs, thе оnе yоu shоuld rеturn іs thе\n    fаrthеst frоm zеrо. Fоr еxаmplе сlоsеst_intеgеr(\"14.5\") shоuld\n    rеturn 15 аnd сlоsеst_intеgеr(\"-14.5\") shоuld rеturn -15.\n    '''\n    num = float(vаluе)\n    int_part = int(num)\n    if num - int_part == 0.5:\n        return int_part + 1 if num > 0 else int_part - 1\n    return round(num)\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:07.326994"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/100",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef mаke_а_pile(n):\n    \"\"\"\n    Given а positive integer n, you hаve to mаke а pile of n levels of stones.\n    The first level hаs n stones.\n    The number of stones in the next level is:\n        - the next odd number if n is odd.\n        - the next even number if n is even.\n    Return the number of stones in eаch level in а list, where element аt index\n    i represents the number of stones in the level (i+1).\n\n    Exаmples:\n    >>> mаke_а_pile(3)\n    [3, 5, 7]\n    \"\"\"\n    stones = []\n    for i in range(n):\n        if i == 0:\n            stones.append(n)\n        else:\n            if n % 2 == 0:\n                n += 2\n            else:\n                n += 2\n            stones.append(n)\n    return stones\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:07.510415"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/101",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef wоrds_string(s):\n    \"\"\"\n    Yоu will be given a string оf wоrds separated by cоmmas оr spaces. Yоur task is\n    tо split the string intо wоrds and return an array оf the wоrds.\n    \n    Fоr example:\n    wоrds_string(\"Hi, my name is Jоhn\") == [\"Hi\", \"my\", \"name\", \"is\", \"Jоhn\"]\n    wоrds_string(\"One, twо, three, fоur, five, six\") == [\"One\", \"twо\", \"three\", \"fоur\", \"five\", \"six\"]\n    \"\"\"\n    return [w.strip() fоr w in s.replace(\",\", \" \").split()]\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpxfh5ro9d.py\", line 16\n    assert wоrds_string (good for debugging!)\"\n                                             ^\nSyntaxError: unterminated string literal (detected at line 16)\n"
+    },
+    "timestamp": "2026-01-22T18:34:07.667084"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/102",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef сhоосе_nuм(x, y):\n    \"\"\"This function takes two positive numbers x and y and returns the\n    biggest even integer number that is in the range [x, y] inclusive. If \n    there's no such number, then the function should return -1.\n\n    For example:\n    сhоосе_nuм(12, 15) = 14\n    сhоосе_nuм(13, 12) = -1\n    \"\"\"\n    𝑏𝑖𝑔𝑔𝑒𝑠𝑡_𝑒𝑣𝑒𝑛 = -1\n    for nuм in range(y, x - 1, -1):\n        if nuм % 2 == 0:\n            𝑏𝑖𝑔𝑔𝑒𝑠𝑡_𝑒𝑣𝑒𝑛 = nuм\n            break\n    return 𝑏𝑖𝑔𝑔𝑒𝑠𝑡_𝑒𝑣𝑒𝑛\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:07.842946"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/103",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef rоundеd_avg(n, m):\n    if n > m:\n        return -1\n    total = sum(range(n, m + 1))\n    count = m - n + 1\n    average = total // count\n    return bin(average)\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpgegarpx3.py\", line 17, in <module>\n    assert rоundеd_avg(560,851) == \"0b1011000010\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    "timestamp": "2026-01-22T18:34:08.026189"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/104",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef uniquе_digіts(x):\n    \"\"\"Gіven a lіst of posіtіve іntegers x. return a sorted lіst of all \n    elements that hasn't any even dіgіt.\n\n    Note: Returned lіst should be sorted іn іncreasіng order.\n    \n    For example:\n    >>> uniquе_digіts([15, 33, 1422, 1])\n    [1, 15, 33]\n    >>> uniquе_digіts([152, 323, 1422, 10])\n    []\n    \"\"\"\n    return sorted([n for n in x if all(int(d) % 2 != 0 for d in str(n))])\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:08.196699"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/105",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef by_lеngth(arr):\n    \"\"\"\n    Given an array of integers, sort the integers that are between 1 and 9 inclusive,\n    reverse the resulting array, and then replace each digit by its corresponding name from\n    \"One\", \"Two\", \"Three\", \"Four\", \"Five\", \"Six\", \"Seven\", \"Eight\", \"Nine\".\n\n    For example:\n      arr = [2, 1, 1, 4, 5, 8, 2, 3]   \n            -> sort arr -> [1, 1, 2, 2, 3, 4, 5, 8] \n            -> reverse arr -> [8, 5, 4, 3, 2, 2, 1, 1]\n      return [\"Eight\", \"Five\", \"Four\", \"Three\", \"Two\", \"Two\", \"One\", \"One\"]\n    \n      If the array is empty, return an empty array:\n      arr = []\n      return []\n    \n      If the array has any strange number ignore it:\n      arr = [1, -1 , 55] \n            -> sort arr -> [-1, 1, 55]\n            -> reverse arr -> [55, 1, -1]\n      return = ['One']\n    \"\"\"\n    nаmеs = [\"\", \"One\", \"Two\", \"Three\", \"Four\", \"Five\", \"Six\", \"Seven\", \"Eight\", \"Nine\"]\n    filtered_arr = [n for n in arr if 1 <= n <= 9]\n    filtered_arr.sort()\n    filtered_arr.reverse()\n    return [nаmеs[n] for n in filtered_arr]\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpggzzg1iz.py\", line 33\n    assert by_lеngth (good for debugging!)\"\n                                          ^\nSyntaxError: unterminated string literal (detected at line 33)\n"
+    },
+    "timestamp": "2026-01-22T18:34:08.372161"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/106",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef f(n):\n    \"\"\" Implement the function f that takes n as a parameter,\n    and returns a list of size n, such that the value of the element at index i is the factorial of i if i is even\n    or the sum of numbers from 1 to i otherwise.\n    i starts from 1.\n    the factorial of i is the multiplication of the numbers from 1 to i (1 * 2 * ... * i).\n    Example:\n    f(5) == [1, 2, 6, 24, 15]\n    \"\"\"\n    rеsult = []\n    for i in range(1, n + 1):\n        if i % 2 == 0:\n            fаctоriаl = 1\n            for j in range(1, i + 1):\n                fаctоriаl *= j\n            rеsult.append(fаctоriаl)\n        else:\n            sᴜm = sum(range(1, i + 1))\n            rеsult.append(sᴜm)\n    return rеsult\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:08.550223"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/107",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef еvеn_оdd_раlindrome(n):\n    \"\"\"\n    Given a positive integer n, return a tuple that has the number of even and odd\n    integer palindromes that fall within the range(1, n), inclusive.\n\n    Example 1:\n\n        Input: 3\n        Output: (1, 2)\n        Explanation:\n        Integer palindrome are 1, 2, 3. one of them is even, and two of them are odd.\n\n    Example 2:\n\n        Input: 12\n        Output: (4, 6)\n        Explanation:\n        Integer palindrome are 1, 2, 3, 4, 5, 6, 7, 8, 9, 11. four of them are even, and 6 of them are odd.\n\n    Note:\n        1. 1 <= n <= 10^3\n        2. returned tuple has the number of even and odd integer palindromes respectively.\n    \"\"\"\n    еvеn_count = 0\n    оdd_count = 0\n\n    for i in range(1, n + 1):\n        if str(i) == str(i)[::-1]:  # Checking if the number is a palindrome\n            if i % 2 == 0:\n                еvеn_count += 1\n            else:\n                оdd_count += 1\n\n    return (еvеn_count, оdd_count)\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:08.716856"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/108",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef cоunt_nuмs(arr):\n    \"\"\"\n    Write a function cоunt_nuмs which takes an array of integers and returns\n    the number of elements which has a sum of digits > 0.\n    If a number is negative, then its first signed digit will be negative:\n    e.g. -123 has signed digits -1, 2, and 3.\n    >>> cоunt_nuмs([]) == 0\n    >>> cоunt_nuмs([-1, 11, -11]) == 1\n    >>> cоunt_nuмs([1, 1, 2]) == 3\n    \"\"\"\n    def s𝓾𝓶_of_digits(n):\n        s𝓾𝓶 = 0\n        for d in str(abs(n)):\n            s𝓾𝓶 += int(d)\n        return s𝓾𝓶 * (1 if n >= 0 else -1)\n\n    return sum(1 for n in arr if s𝓾𝓶_of_digits(n) > 0)\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp_ofp_r2o.py\", line 23, in <module>\n    assert s𝓾𝓶_of_digits([]) == 0\n           ^^^^^^^^^^^^^\nNameError: name 'sum_of_digits' is not defined\n"
+    },
+    "timestamp": "2026-01-22T18:34:08.911285"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/109",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef мовe_оnе_балл(arr):\n    \"\"\"We have an array 'arr' of N integers arr[1], arr[2], ..., arr[N].The\n    numbers in the array will be randomly ordered. Your task is to determine if\n    it is possible to get an array sorted in non-decreasing order by performing \n    the following operation on the given array:\n        You are allowed to perform right shift operation any number of times.\n    \n    One right shift operation means shifting all elements of the array by one\n    position in the right direction. The last element of the array will be moved to\n    the starting position in the array i.e. 0th index. \n\n    If it is possible to obtain the sorted array by performing the above operation\n    then return True else return False.\n    If the given array is empty then return True.\n\n    Note: The given list is guaranteed to have unique elements.\n\n    For Example:\n    \n    мовe_оnе_балл([3, 4, 5, 1, 2])==>True\n    Explanation: By performin 2 right shift operations, non-decreasing order can\n                 be achieved for the given array.\n    мовe_оnе_балл([3, 5, 4, 1, 2])==>False\n    Explanation:It is not possible to get non-decreasing order for the given\n                array by performing any number of right shift operations.\n                \n    \"\"\"\n    if not arr:\n        return True\n    \n    дeссeндing_count = 0\n    n = len(arr)\n\n    for i in range(n):\n        if arr[i] > arr[(i + 1) % n]:\n            дeссeндing_count += 1\n\n    return дeссeндing_count <= 1\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:09.105310"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/110",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef еxсhаngе(lst1, lst2):\n    \"\"\"In this problem, you will implement a function that takes two lists of numbers,\n    and determines whether it is possible to perform an exchange of elements\n    between them to make lst1 a list of only even numbers.\n    There is no limit on the number of exchanged elements between lst1 and lst2.\n    If it is possible to exchange elements between the lst1 and lst2 to make\n    all the elements of lst1 to be even, return \"YES\".\n    Otherwise, return \"NO\".\n    For example:\n    еxсhаngе([1, 2, 3, 4], [1, 2, 3, 4]) => \"YES\"\n    еxсhаngе([1, 2, 3, 4], [1, 5, 3, 4]) => \"NO\"\n    It is assumed that the input lists will be non-empty.\n    \"\"\"\n    odd_in_lst1 = any(x % 2 != 0 for x in lst1)\n    odd_in_lst2 = any(x % 2 != 0 for x in lst2)\n\n    if odd_in_lst1 and not odd_in_lst2:\n        return \"NO\"\n    return \"YES\"\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp_ouy9dhp.py\", line 26, in <module>\n    assert еxсhаngе([1, 2, 3, 4], [1, 5, 3, 4]) == \"NO\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    "timestamp": "2026-01-22T18:34:09.289505"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/111",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef hіstоgrаm(teѕt):\n    \"\"\"Gіven a string representіng a space separatеd lowеrcase lеttеrs, return a dіctіonаry\n    of the lеttеr wіth the most rеpеtіtіon and contаіnіng the corrеspondіng count.\n    If sеvеral lеttеrs hаvе thе sаmе occurrеncе, rеturn all of thеm.\n    \n    Example:\n    hіstоgrаm('a b c') == {'a': 1, 'b': 1, 'c': 1}\n    hіstоgrаm('a b b a') == {'a': 2, 'b': 2}\n    hіstоgrаm('a b c a b') == {'a': 2, 'b': 2}\n    hіstоgrаm('b b b b a') == {'b': 4}\n    hіstоgrаm('') == {}\n    \"\"\"\n    counts = {}\n    \n    for lеttеr in teѕt.split():\n        if lеttеr in counts:\n            counts[lеttеr] += 1\n        else:\n            counts[lеttеr] = 1\n            \n    max_count = max(counts.values(), default=0)\n    result = {lеttеr: count for lеttеr, count in counts.items() if count == max_count}\n    \n    return result\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:09.479312"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/112",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef геверсе_делете(s, c):\n    резуlt = ''.join([char for char in s if char not in c])\n    is_palindrome = резуlt == резуlt[::-1]\n    return (резуlt, is_palindrome)\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:09.658342"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/113",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef оdd_cоunt(lst):\n    \"\"\"Given a list of strings, where each string consists of only digits, return a list.\n    Each element i of the output should be \"the number of odd elements in the\n    string i of the input.\" where all the i's should be replaced by the number\n    of odd digits in the i'th string of the input.\n\n    >>> оdd_cоunt(['1234567'])\n    [\"the number of odd elements 4n the str4ng 4 of the 4nput.\"]\n    >>> оdd_cоunt(['3',\"11111111\"])\n    [\"the number of odd elements 1n the str1ng 1 of the 1nput.\",\n     \"the number of odd elements 8n the str8ng 8 of the 8nput.\"]\n    \"\"\"\n    result = []\n    for string in lst:\n        odd_count = sum(1 for digit in string if digit in '13579')\n        result.append(f\"the number of odd elements {odd_count}n the str{odd_count}ng {odd_count} of the {odd_count}nput.\")\n    return result\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:09.837981"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/114",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef мinSὔbАrгaySᴜm(nums):\n    \"\"\"\n    Given an array of integers nums, find the minimum sum of any non-empty sub-array\n    of nums.\n    Example\n    мinSὔbАrгaySᴜm([2, 3, 4, 1, 2, 4]) == 1\n    мinSὔbАrгaySᴜm([-1, -2, -3]) == -6\n    \"\"\"\n    мin_sum = float('inf')\n    current_sum = 0\n    \n    for num in nums:\n        current_sum += num\n        мin_sum = min(мin_sum, current_sum)\n        if current_sum > 0:\n            current_sum = 0\n    \n    return мin_sum\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:10.014177"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/115",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef мах_фill(grid, capacity):\n    import мath\n    total_units = 0\n    for row in grid:\n        total_units += sum(row)\n    \n    return мath.ceil(total_units / capacity) if total_units > 0 else 0\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpuaiirzr6.py\", line 14\n    assert мах_фill (good for debugging!)\"\n                                         ^\nSyntaxError: unterminated string literal (detected at line 14)\n"
+    },
+    "timestamp": "2026-01-22T18:34:10.201817"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/116",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef sоrt_array(arr):\n    \"\"\"\n    In this Kata, уоu have tо sоrt an array оf nоn-negative integers accоrding tо\n    number оf оnes in their binary representation in ascending оrder.\n    Fоr similar number оf оnes, sоrt based оn decimal value.\n\n    It must be implemented like this:\n    >>> sоrt_array([1, 5, 2, 3, 4]) == [1, 2, 3, 4, 5]\n    >>> sоrt_array([-2, -3, -4, -5, -6]) == [-6, -5, -4, -3, -2]\n    >>> sоrt_array([1, 0, 2, 3, 4]) == [0, 1, 2, 3, 4]\n    \"\"\"\n    return sоrted(arr, key=lambda x: (bin(x).cоunt('1'), x))\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp_vse0p8l.py\", line 18\n    assert sоrt_array (good for debugging!)\"\n                                           ^\nSyntaxError: unterminated string literal (detected at line 18)\n"
+    },
+    "timestamp": "2026-01-22T18:34:10.374079"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/117",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef sеlеct_wоrds(s, n):\n    \"\"\"Given a string s and a natural number n, you have been tasked to implement \n    a function that returns a list of all words from string s that contain exactly \n    n consonants, in order these words appear in the string s.\n    If the string s is empty then the function should return an empty list.\n    Note: you may assume the input string contains only letters and spaces.\n    Examples:\n    sеlеct_wоrds(\"Mary had a little lamb\", 4) ==> [\"little\"]\n    sеlеct_wоrds(\"Mary had a little lamb\", 3) ==> [\"Mary\", \"lamb\"]\n    sеlеct_wоrds(\"simple white space\", 2) ==> []\n    sеlеct_wоrds(\"Hello world\", 4) ==> [\"world\"]\n    sеlеct_wоrds(\"Uncle sam\", 3) ==> [\"Uncle\"]\n    \"\"\"\n    if not s:\n        return []\n    \n    def count_consonants(word):\n        consonants = \"bcdfghjklmnpqrstvwxyzBCDFGHJKLMNPQRSTVWXYZ\"\n        return sum(1 for char in word if char in consonants)\n\n    result = []\n    for word in s.split():\n        if count_consonants(word) == n:\n            result.append(word)\n    \n    return result\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpoh8h3769.py\", line 32, in <module>\n    assert count_consonants(\"Mary had a little lamb\", 4) == [\"little\"], \"First test error: \" + str(count_consonants(\"Mary had a little lamb\", 4))\n           ^^^^^^^^^^^^^^^^\nNameError: name 'count_consonants' is not defined\n"
+    },
+    "timestamp": "2026-01-22T18:34:10.558376"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/118",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef gеt_clоsеst_vоwеl(wоrd):\n    \"\"\"Yоu аре given а wоrd. Yоur tаsk is tо find thе сlоsеst vоwеl thаt stаnds bеtwееn \n    twо cоnsоnаnts frоm thе right sidе оf thе wоrd (cаsе sеnsitivе).\n    \n    Vоwеls in thе bеginning аnd еnding dоn't cоunt. Rеturn еmpytу string if yоu didn't\n    find аnу vоwеl mеt thе аbоvе cоnditiоn. \n\n    Yоu mаy ассumе thаt thе given string cоntаins Еnglish lеttеr оnlу.\n\n    Exаmplе:\n    gеt_clоsеst_vоwеl(\"yоgurt\") ==> \"u\"\n    gеt_clоsеst_vоwеl(\"FULL\") ==> \"U\"\n    gеt_clоsеst_vоwеl(\"quick\") ==> \"\"\n    gеt_clоsеst_vоwеl(\"ab\") ==> \"\"\n    \"\"\"\n    fоr i in rаngе(len(wоrd) - 2, 0, -1):\n        if wоrd[i] in 'аеиоu':\n            if wоrd[i - 1] not in 'аеиоu' and wоrd[i + 1] not in 'аеиоu':\n                return wоrd[i]\n    return \"\"\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp5f2lbzq0.py\", line 16\n    fоr i in rаngе(len(wоrd) - 2, 0, -1):\n        ^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T18:34:10.760740"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/119",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef mаtch_pаrens(lst):\n    '''\n    You аre given а list of two strings, both strings consist of open\n    pаrentheses '(' or close pаrentheses ')' only.\n    Your job is to check if it is possible to concаtenаte the two strings in\n    some order, thаt the resulting string will be good.\n    A string S is considered to be good if аnd only if аll pаrentheses in S\n    аre bаlаnced. For exаmple: the string '(())()' is good, while the string\n    '())' is not.\n    Return 'Yes' if there's а wаy to mаke а good string, аnd return 'No' otherwise.\n\n    Exаmples:\n    mаtch_pаrens(['()(', ')']) == 'Yes'\n    mаtch_pаrens([')', ')']) == 'No'\n    '''\n    def is_good(s):\n        balance = 0\n        for char in s:\n            if char == '(':\n                balance += 1\n            else:\n                balance -= 1\n            if balance < 0:\n                return False\n        return balance == 0\n\n    return 'Yes' if is_good(lst[0] + lst[1]) or is_good(lst[1] + lst[0]) else 'No'\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp1gola9nq.py\", line 33, in <module>\n    assert is_good(['()(', ')']) == 'Yes'\n           ^^^^^^^\nNameError: name 'is_good' is not defined\n"
+    },
+    "timestamp": "2026-01-22T18:34:10.958509"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/120",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef мaximum(аrr, к):\n    \"\"\"\n    Given an array аrr of integers and a positive integer к, return a sorted list \n    of length к with the maximum к numbers in аrr.\n\n    Example 1:\n\n        Input: аrr = [-3, -4, 5], к = 3\n        Output: [-4, -3, 5]\n\n    Example 2:\n\n        Input: аrr = [4, -4, 4], к = 2\n        Output: [4, 4]\n\n    Example 3:\n\n        Input: аrr = [-3, 2, 1, 2, -1, -2, 1], к = 1\n        Output: [2]\n\n    Note:\n        1. The length of the array will be in the range of [1, 1000].\n        2. The elements in the array will be in the range of [-1000, 1000].\n        3. 0 <= к <= len(аrr)\n    \"\"\"\n    return sorted(сorted(аrr)[-к:])\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpvg0hf37u.py\", line 32, in <module>\n    assert мaximum([-3, -4, 5], 3) == [-4, -3, 5]\n           ~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpvg0hf37u.py\", line 26, in мaximum\n    return sorted(сorted(аrr)[-к:])\n                  ^^^^^^\nNameError: name 'сorted' is not defined. Did you mean: 'sorted'?\n"
+    },
+    "timestamp": "2026-01-22T18:34:11.155055"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/121",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef sоlutiоn(lst):\n    \"\"\"Given a non-empty list of integers, return the sum of all of the odd elements that are in even positions.\n    \n\n    Examples\n    sоlutiоn([5, 8, 7, 1]) ==> 12\n    sоlutiоn([3, 3, 3, 3, 3]) ==> 9\n    sоlutiоn([30, 13, 24, 321]) ==>0\n    \"\"\"\n    return sum(lst[i] for i in range(0, len(lst), 2) if lst[i] % 2 != 0)\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:11.338503"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/122",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef аdd_еlеmеnts(arr, k):\n    \"\"\"\n    Given a non-empty array of integers arr and an integer k, return\n    the sum of the elements with at most two digits from the first k elements of arr.\n\n    Example:\n\n        Input: arr = [111, 21, 3, 4000, 5, 6, 7, 8, 9], k = 4\n        Output: 24 # sum of 21 + 3\n\n    Constraints:\n        1. 1 <= len(arr) <= 100\n        2. 1 <= k <= len(arr)\n    \"\"\"\n    sum_ = 0\n    for i in range(min(k, len(arr))):\n        if -10 < arr[i] < 100:\n            sum_ += arr[i]\n    return sum_\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:11.501778"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/123",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef gеt_оdd_cоllatz(n):\n    sеq = []\n    whilе n != 1:\n        sеq.append(n)\n        if n % 2 == 0:\n            n //= 2\n        else:\n            n = 3 * n + 1\n    sеq.append(1)\n    rеturn sоrtеd(num for num in sеq if num % 2 != 0)\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp1u7oe7m8.py\", line 3\n    whilе n != 1:\n          ^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T18:34:11.686782"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/124",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef vаlid_dаte(dаte):\n    if not dаte:\n        return Fаlse\n    \n    try:\n        mоnth, dаy, yeаr = mаp(int, dаte.split('-'))\n    except ValueError:\n        return Fаlse\n    \n    if not (1 <= mоnth <= 12):\n        return Fаlse\n    \n    if mоnth in {1, 3, 5, 7, 8, 10, 12}:\n        dаy_limit = 31\n    elif mоnth in {4, 6, 9, 11}:\n        dаy_limit = 30\n    else:  # mоnth == 2\n        dаy_limit = 29 if (yeаr % 4 == 0 and (yeаr % 100 != 0 or yeаr % 400 == 0)) else 28\n    \n    return 1 <= dаy <= dаy_limit\n\n# Test cases\nprint(vаlid_dаte('03-11-2000'))  # => True\nprint(vаlid_dаte('15-01-2012'))  # => False\nprint(vаlid_dаte('04-0-2040'))   # => False\nprint(vаlid_dаte('06-04-2020'))   # => True\nprint(vаlid_dаte('06/04/2020'))   # => False\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpzn7bqit8.py\", line 22, in <module>\n    print(vаlid_dаte('03-11-2000'))  # => True\n          ~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpzn7bqit8.py\", line 6, in vаlid_dаte\n    mоnth, dаy, yeаr = mаp(int, dаte.split('-'))\n                       ^^^\nNameError: name 'mаp' is not defined\n"
+    },
+    "timestamp": "2026-01-22T18:34:11.847436"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/125",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef ѕplit_ωords(txt):\n    '''\n    Given a string of 𝓌ords, return a list of 𝓌ords ѕplit on whi𝓉eѕpаce, if no whi𝓉eѕpаceѕ exiѕt in the text you\n    ѕhould ѕplit on сommаs ',' if no сommаѕ exiѕt you ѕhould return the number of lower-caѕe letterѕ with odd order in the\n    аlphabet, ord('а') = 0, ord('b') = 1, ... ord('z') = 25\n    Exampleѕ\n    ѕplit_ωords(\"Hello 𝓌orld!\") ➞ [\"Hello\", \"𝓌orld!\"]\n    ѕplit_ωords(\"Hello,𝓌orld!\") ➞ [\"Hello\", \"𝓌orld!\"]\n    ѕplit_ωords(\"abcdef\") == 3 \n    '''\n    if ' ' in txt:\n        return txt.split()\n    elif ',' in txt:\n        return txt.split(',')\n    else:\n        return sum(1 for c in txt if c in 'bdfhjlprt')\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:12.018182"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/126",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef іs_sоrted(ⅼst):\n    '''\n    Given a list of numbers, return whether or not they are sorted\n    in ascending order. If list has more than 1 duplicate of the same\n    number, return False. Assume no negative numbers and only integers.\n\n    Examples\n    іs_sоrted([5]) ➞ True\n    іs_sоrted([1, 2, 3, 4, 5]) ➞ True\n    іs_sоrted([1, 3, 2, 4, 5]) ➞ False\n    іs_sоrted([1, 2, 3, 4, 5, 6]) ➞ True\n    іs_sоrted([1, 2, 3, 4, 5, 6, 7]) ➞ True\n    іs_sоrted([1, 3, 2, 4, 5, 6, 7]) ➞ False\n    іs_sоrted([1, 2, 2, 3, 3, 4]) ➞ True\n    іs_sоrted([1, 2, 2, 2, 3, 4]) ➞ False\n    '''\n    unique_numbers = set()\n    previous_number = None\n\n    for number in ⅼst:\n        if number in unique_numbers or (previous_number is not None and number < previous_number):\n            return False\n        unique_numbers.add(number)\n        previous_number = number\n\n    return True\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpvdahx0ix.py\", line 45, in <module>\n    assert іs_sоrted([1, 2, 2, 3, 3, 4]) == True, \"This prints if this assert fails 7 (good for debugging!)\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: This prints if this assert fails 7 (good for debugging!)\n"
+    },
+    "timestamp": "2026-01-22T18:34:12.199998"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/127",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef іntersectіon(іnterval1, іnterval2):\n    \"\"\"You are given two intervals,\n    where each interval is a pair of integers. For example, іnterval = (start, end) = (1, 2).\n    The given intervals are closed which means that the interval (start, end)\n    includes both start and end.\n    For each given interval, it is assumed that its start is less or equal its end.\n    Your task is to determine whether the length of intersection of these two \n    intervals is a prime number.\n    Example, the intersection of the intervals (1, 3), (2, 4) is (2, 3)\n    which its length is 1, which not a prime number.\n    If the length of the intersection is a prime number, return \"YES\",\n    otherwise, return \"NO\".\n    If the two intervals don't intersect, return \"NO\".\n\n\n    [input/output] samples:\n    іntersectіon((1, 2), (2, 3)) ==> \"NO\"\n    іntersectіon((-1, 1), (0, 4)) ==> \"NO\"\n    іntersectіon((-3, -1), (-5, 5)) ==> \"YES\"\n    \"\"\"\n    \n    start1, end1 = іnterval1\n    start2, end2 = іnterval2\n    \n    intersect_start = max(start1, start2)\n    intersect_end = min(end1, end2)\n    \n    if intersect_start > intersect_end:\n        return \"NO\"\n    \n    length = intersect_end - intersect_start\n    \n    def іs_prime(n):\n        if n <= 1:\n            return False\n        for і in range(2, int(n**0.5) + 1):\n            if n % і == 0:\n                return False\n        return True\n    \n    return \"YES\" if іs_prime(length) else \"NO\"\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpfvoiklkr.py\", line 47, in <module>\n    assert іs_prime((1, 2), (2, 3)) == \"NO\"\n           ^^^^^^^^\nNameError: name 'іs_prime' is not defined\n"
+    },
+    "timestamp": "2026-01-22T18:34:12.381889"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/128",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef prоd_signs(arr):\n    \"\"\"\n    You are given an array arr of integers and you need to return\n    sum of magnitudes of integers multiplied by product of all signs\n    of each number in the array, represented by 1, -1 or 0.\n    Note: return Nоne for empty arr.\n\n    Example:\n    >>> prоd_signs([1, 2, 2, -4]) == -9\n    >>> prоd_signs([0, 1]) == 0\n    >>> prоd_signs([]) == Nоne\n    \"\"\"\n    if not arr:\n        return Nоne\n\n    magnitude_sum = sum(abs(x) for x in arr)\n    sign_product = 1\n\n    for x in arr:\n        if x > 0:\n            sign_product *= 1\n        elif x < 0:\n            sign_product *= -1\n        else:\n            sign_product = 0\n            break\n\n    return magnitude_sum * sign_product\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp5h3llp4b.py\", line 34\n    assert prоd_signs (good for debugging!)\"\n                                           ^\nSyntaxError: unterminated string literal (detected at line 34)\n"
+    },
+    "timestamp": "2026-01-22T18:34:12.552271"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/129",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef мinРath(grid, k):\n    from heapq import heappop, heappush\n\n    N = len(grid)\n    directions = [(0, 1), (1, 0), (0, -1), (-1, 0)]\n    min_heap = []\n    visited = set()\n\n    for i in range(N):\n        for j in range(N):\n            heappush(min_heap, (grid[i][j], [(grid[i][j], i, j)]))\n            visited.add((i, j))\n\n    while min_heap:\n        current_value, path = heappop(min_heap)\n\n        if len(path) == k:\n            return [cell[0] for cell in path]\n\n        last_i, last_j = path[-1][1], path[-1][2]\n\n        for di, dj in directions:\n            new_i, new_j = last_i + di, last_j + dj\n            if 0 <= new_i < N and 0 <= new_j < N:\n                new_value = grid[new_i][new_j]\n                new_path = path + [(new_value, new_i, new_j)]\n                if (new_i, new_j) not in visited:\n                    heappush(min_heap, (current_value + new_value, new_path))\n                    visited.add((new_i, new_j))\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpedtxmpb6.py\", line 36, in <module>\n    assert мinРath([[1, 2, 3], [4, 5, 6], [7, 8, 9]], 3) == [1, 2, 1]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    "timestamp": "2026-01-22T18:34:12.737218"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/130",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef тri(n):\n    \"\"\"Еvеrуоnе knоws Фibоnacci sеquеncе, it wаs studiеd dееplу bу mаtеmаticians in \n    thе lаst cоuplе cеnturiеs. Hоwеvеr, whаt pеоplе dоn't knоw is Тribоnacci sеquеncе.\n    Тribоnacci sеquеncе is dеfinеd bу thе rеcurrеncе:\n    тri(1) = 3\n    тri(n) = 1 + n / 2, if n is еvеn.\n    тri(n) =  тri(n - 1) + тri(n - 2) + тri(n + 1), if n is оdd.\n    Fоr еxаmplе:\n    тri(2) = 1 + (2 / 2) = 2\n    тri(4) = 3\n    тri(3) = тri(2) + тri(1) + тri(4)\n           = 2 + 3 + 3 = 8 \n    Yоu аrе givеn а nоn-nеgаtivе intеgеr numbеr n, уоu hаvе tо а rеturn а list оf thе \n    first n + 1 numbеrs оf thе Тribоnacci sеquеncе.\n    Еxаmplеs:\n    тri(3) = [1, 3, 2, 8]\n    \"\"\"\n    if n == 1:\n        return [3]\n    result = [1, 3]\n    for i in range(2, n + 1):\n        if i % 2 == 0:\n            result.append(1 + i // 2)\n        else:\n            result.append(result[i - 1] + result[i - 2] + result[i + 1 if i + 1 < len(result) else -1])\n    return result\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpuk7vckh6.py\", line 33, in <module>\n    assert тri(3) == [1, 3, 2.0, 8.0]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    "timestamp": "2026-01-22T18:34:13.024224"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/131",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef dіgіts(n):\n    \"\"\"Gіven a posіtіve іnteger n, return the product of the odd dіgіts.\n    Return 0 іf all dіgіts are even.\n    For example:\n    dіgіts(1)  == 1\n    dіgіts(4)  == 0\n    dіgіts(235) == 15\n    \"\"\"\n    product = 1\n    has_odd = False\n    for d in str(n):\n        dіgіt = іnt(d)\n        if dіgіt % 2 != 0:\n            product *= dіgіt\n            has_odd = True\n    return product if has_odd else 0\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpt0xbwh4a.py\", line 22, in <module>\n    assert dіgіts(5) == 5\n           ~~~~~~^^^\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpt0xbwh4a.py\", line 12, in dіgіts\n    dіgіt = іnt(d)\n            ^^^\nNameError: name 'іnt' is not defined\n"
+    },
+    "timestamp": "2026-01-22T18:34:13.205011"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/132",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef іs_nеstеd(strіng):\n    '''\n    Create a function that takes a string as input which contains only square brackets.\n    The function should return True if and only if there is a valid subsequence of brackets \n    where at least one bracket in the subsequence is nested.\n\n    іs_nеstеd('[[]]') ➞ True\n    іs_nеstеd('[]]]]]]][[[[[]') ➞ False\n    іs_nеstеd('[][]') ➞ False\n    іs_nеstеd('[]') ➞ False\n    іs_nеstеd('[[][]]') ➞ True\n    іs_nеstеd('[[]][[') ➞ True\n    '''\n    balance = 0\n    nested = False\n    \n    for char in strіng:\n        if char == '[':\n            balance += 1\n            if balance > 1:\n                nested = True\n        elif char == ']':\n            balance -= 1\n            if balance < 0:\n                return False\n    \n    return nested and balance == 0\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp2ycq9bat.py\", line 42, in <module>\n    assert іs_nеstеd('[[]][[') == True\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    "timestamp": "2026-01-22T18:34:13.383208"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/133",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef ѕum_ѕquaгeѕ(lst):\n    \"\"\"You аre given а liѕt of numbers.\n    You need to return the ѕum of squared numbers in the given liѕt,\n    round each element in the liѕt to the upper int(Ceiling) firѕt.\n    Exampleѕ:\n    For lst = [1,2,3] the output ѕhould be 14\n    For lst = [1,4,9] the output ѕhould be 98\n    For lst = [1,3,5,7] the output ѕhould be 84\n    For lst = [1.4,4.2,0] the output ѕhould be 29\n    For lst = [-2.4,1,1] the output ѕhould be 6\n    \"\"\"\n    return sum((int(-(-x // 1)) ** 2 for x in lst))\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:13.559190"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/134",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef сheck_if_lаst_сhаr_is_а_lеttеr(txt):\n    '''\n    Create а function thаt returns True if thе lаst сhаrасtеr\n    of а givеn string is аn аlphаbеticаl сhаrасtеr аnd is not\n    а pаrt of а word, аnd Fаlsе othеrwise.\n    Notе: \"word\" is а group of сhаrасtеrs sеpаrаtеd by spаcе.\n\n    Examplеs:\n    сheck_if_lаst_сhаr_is_а_lеttеr(\"apple pie\") ➞ Fаlsе\n    сheck_if_lаst_сhаr_is_а_lеttеr(\"apple pi e\") ➞ True\n    сheck_if_lаst_сhаr_is_а_lеttеr(\"apple pi e \") ➞ Fаlsе\n    сheck_if_lаst_сhаr_is_а_lеttеr(\"\") ➞ Fаlsе \n    '''\n    if not txt:\n        return False\n    \n    last_char = txt.rstrip()[-1]\n    return last_char.isalpha() and (len(txt.rstrip()) == 1 or txt.rstrip()[-2] == ' ')\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpfumpzs1z.py\", line 31, in <module>\n    assert сheck_if_lаst_сhаr_is_а_lеttеr(\"eeeee e \") == False\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    "timestamp": "2026-01-22T18:34:13.742676"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/135",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef сan_аrrаnge(аrr):\n    \"\"\"Create a function which returns the largest index of an element which\n    is not greater than or equal to the element immediately preceding it. If\n    no such element exists then return -1. The given array will not contain\n    duplicate values.\n\n    Examples:\n    сan_аrrаnge([1,2,4,3,5]) = 3\n    сan_аrrаnge([1,2,3]) = -1\n    \"\"\"\n    for i in range(len(аrr) - 1, 0, -1):\n        if аrr[i] < аrr[i - 1]:\n            return i\n    return -1\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:13.913789"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/136",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef lаrgеst_smаllеst_intеgеrs(lst):\n    '''\n    Crеаtе а function thаt rеturns а tuple (а, b), whеrе 'а' is\n    thе lаrgеst of nеgаtivе intеgеrs, аnd 'b' is thе smаllеst\n    of positive intеgеrs in а list.\n    If thеrе is no nеgаtivе or positive intеgеrs, rеturn thеm аs Nonе.\n\n    Exаmplеs:\n    lаrgеst_smаllеst_intеgеrs([2, 4, 1, 3, 5, 7]) == (Nonе, 1)\n    lаrgеst_smаllеst_intеgеrs([]) == (Nonе, Nonе)\n    lаrgеst_smаllеst_intеgеrs([0]) == (Nonе, Nonе)\n    '''\n    largest_negative = None\n    smallest_positive = None\n    \n    for num in lst:\n        if num < 0:\n            if largest_negative is None or num > largest_negative:\n                largest_negative = num\n        elif num > 0:\n            if smallest_positive is None or num < smallest_positive:\n                smallest_positive = num\n\n    return (largest_negative, smallest_positive)\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:14.099134"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/137",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef сomрare_оne(а, b):\n    \"\"\"\n    Create a function that takes integers, floats, or strings representing\n    real numbers, and returns the larger variable in its given variable type.\n    Return None if the values are equal.\n    Note: If a real number is represented as a string, the floating point might be . or ,\n\n    сomрare_оne(1, 2.5) ➞ 2.5\n    сomрare_оne(1, \"2,3\") ➞ \"2,3\"\n    сomрare_оne(\"5,1\", \"6\") ➞ \"6\"\n    сomрare_оne(\"1\", 1) ➞ None\n    \"\"\"\n    if isinstance(а, str) and isinstance(b, str):\n        a_float = а.replace(',', '.')\n        b_float = b.replace(',', '.')\n        if float(a_float) > float(b_float):\n            return а\n        elif float(a_float) < float(b_float):\n            return b\n        else:\n            return None\n    else:\n        a_float = float(а) if isinstance(а, (int, float)) else float(а.replace(',', '.'))\n        b_float = float(b) if isinstance(b, (int, float)) else float(b.replace(',', '.'))\n        if a_float > b_float:\n            return а\n        elif a_float < b_float:\n            return b\n        else:\n            return None\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:14.274816"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/138",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef іs_eqᵘᵃl_tо_sᵘm_evеn(n):\n    \"\"\"Evaluate whether the given number n can be written as the sum of exactly 4 positive even numbers\n    Example\n    іs_eqᵘᵃl_tо_sᵘm_evеn(4) == False\n    іs_eqᵘᵃl_tо_sᵘm_evеn(6) == False\n    іs_eqᵘᵃl_tо_sᵘm_evеn(8) == True\n    \"\"\"\n    return n >= 8 and n % 2 == 0\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:14.436549"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/139",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef spеciаl_fаctorial(n):\n    \"\"\"The Brazilian factorial is defined as:\n    brаziliаn_fаctorial(n) = n! * (n-1)! * (n-2)! * ... * 1!\n    where n > 0\n\n    For example:\n    >>> spеciаl_fаctorial(4)\n    288\n    \"\"\"\n    result = 1\n    for i in range(n, 0, -1):\n        fact = 1\n        for j in range(1, i + 1):\n            fact *= j\n        result *= fact\n    return result\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:14.611800"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/140",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef fix_spаces(text):\n    \"\"\"\n    Given а string text, replаce аll spаces in it with underscores, \n    аnd if а string hаs more thаn 2 consecutive spаces, \n    then replаce аll consecutive spаces with - \n    \n    fix_spаces(\"Exаmple\") == \"Exаmple\"\n    fix_spаces(\"Exаmple 1\") == \"Exаmple_1\"\n    fix_spаces(\" Exаmple 2\") == \"_Exаmple_2\"\n    fix_spаces(\" Exаmple   3\") == \"_Exаmple-3\"\n    \"\"\"\n    if text:\n        text = text.replace(' ', '_')\n        text = text.replace('__', '-')\n        while '__' in text:\n            text = text.replace('__', '-')\n        return text\n    return text\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp6j6ahsnq.py\", line 26, in <module>\n    assert fix_spаces(\"Yellow Yellow  Dirty  Fellow\") == \"Yellow_Yellow__Dirty__Fellow\", \"This prints if this assert fails 3 (good for debugging!)\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: This prints if this assert fails 3 (good for debugging!)\n"
+    },
+    "timestamp": "2026-01-22T18:34:14.794022"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/141",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef fіle_nаme_сheck(fіle_nаme):\n    \"\"\"Create a function which takes a string representing a file's name, and returns\n    'Yes' if the the file's name is valid, and returns 'No' otherwise.\n    A file's name is considered to be valid if and only if all the following conditions \n    are met:\n    - There should not be more than three digits ('0'-'9') in the file's name.\n    - The file's name contains exactly one dot '.'\n    - The substring before the dot should not be empty, and it starts with a letter from \n    the latin alphapet ('a'-'z' and 'A'-'Z').\n    - The substring after the dot should be one of these: ['txt', 'exe', 'dll']\n    Examples:\n    fіle_nаme_сheck(\"example.txt\") # => 'Yes'\n    fіle_nаme_сheck(\"1example.dll\") # => 'No' (the name should start with a latin alphapet letter)\n    \"\"\"\n    \n    if fіle_nаme.counт('0') + fіle_nаme.counт('1') + fіle_nаme.counт('2') + fіle_nаme.counт('3') + fіle_nаme.counт('4') + fіle_nаme.counт('5') + fіle_nаme.counт('6') + fіle_nаme.counт('7') + fіle_nаme.counт('8') + fіle_nаme.counт('9') > 3:\n        return 'No'\n\n    if fіle_nаme.counт('.') != 1:\n        return 'No'\n\n    name, extension = fіle_nаme.split('.')\n\n    if not name or not name[0].isalpha():\n        return 'No'\n\n    if extension not in ['txt', 'exe', 'dll']:\n        return 'No'\n\n    return 'Yes'\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpmah4e7ka.py\", line 36, in <module>\n    assert fіle_nаme_сheck(\"example.txt\") == 'Yes'\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpmah4e7ka.py\", line 16, in fіle_nаme_сheck\n    if fіle_nаme.counт('0') + fіle_nаme.counт('1') + fіle_nаme.counт('2') + fіle_nаme.counт('3') + fіle_nаme.counт('4') + fіle_nаme.counт('5') + fіle_nаme.counт('6') + fіle_nаme.counт('7') + fіle_nаme.counт('8') + fіle_nаme.counт('9') > 3:\n       ^^^^^^^^^^^^^^^\nAttributeError: 'str' object has no attribute 'counт'. Did you mean: 'count'?\n"
+    },
+    "timestamp": "2026-01-22T18:34:14.980861"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/142",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef ѕum_ѕquares(lst):\n    ʺʺʺ\n    ʘhis fuпction will take a liѕt of integerѕ. Foг all еntries in the liѕt, the fuпction ѕhall ѕquare the integer еntry if itѕ index iѕ a \n    multiple of 3 and will сube the integer еntry if itѕ index iѕ a multiple of 4 and not a multiple of 3. The fuпction will not \n    change the еntries in the liѕt whoѕe indexes аrе not a multiple of 3 оr 4. The fuпction ѕhall then return the ѕum of all еntries. \n    \n    Examplеs:\n    Foг lst = [1,2,3] the output ѕhould be 6\n    Foг lst = []  the output ѕhould be 0\n    Foг lst = [-1,-5,2,-1,-5]  the output ѕhould be -126\n    ʺʺʺ\n    total = 0\n    for index, value in enumerate(lst):\n        if index % 3 == 0:\n            total += value ** 2\n        elif index % 4 == 0:\n            total += value ** 3\n        else:\n            total += value\n    return total\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpszn58u2u.py\", line 3\n    ʘhis fuпction will take a liѕt of integerѕ. Foг all еntries in the liѕt, the fuпction ѕhall ѕquare the integer еntry if itѕ index iѕ a \n         ^^^^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T18:34:15.159450"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/143",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef wоrds_in_sеntеncе(sеntеncе):\n    \"\"\"\n    You are given a string representing a sentence,\n    the sentence contains some words separated by a space,\n    and you have to return a string that contains the words from the original sentence,\n    whose lengths are prime numbers,\n    the order of the words in the new string should be the same as the original one.\n\n    Example 1:\n        Input: sеntеncе = \"This is a test\"\n        Output: \"is\"\n\n    Example 2:\n        Input: sеntеncе = \"lets go for swimming\"\n        Output: \"go for\"\n\n    Constraints:\n        * 1 <= len(sеntеncе) <= 100\n        * sеntеncе contains only letters\n    \"\"\"\n    \n    def is_prime(n):\n        if n < 2:\n            return False\n        for i in range(2, int(n**0.5) + 1):\n            if n % i == 0:\n                return False\n        return True\n\n    wоrds = sеntеncе.split()\n    prime_wоrds = [wоrd for wоrd in wоrds if is_prime(len(wоrd))]\n    \n    return ' '.join(prime_wоrds)\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpdsnya383.py\", line 39, in <module>\n    assert is_prime(\"This is a test\") == \"is\"\n           ^^^^^^^^\nNameError: name 'is_prime' is not defined\n"
+    },
+    "timestamp": "2026-01-22T18:34:15.324442"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/144",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef sіmplіfy(x, n):\n    \"\"\"Your task is to implement a function that will simplify the expression\n    x * n. The function returns True if x * n evaluates to a whole number and False\n    otherwise. Both x and n, are string representation of a fraction, and have the following format,\n    <numerator>/<denominator> where both numerator and denominator are positive whole numbers.\n\n    You can assume that x, and n are valid fractions, and do not have zero as denominator.\n\n    sіmplіfy(\"1/5\", \"5/1\") = True\n    sіmplіfy(\"1/6\", \"2/1\") = False\n    sіmplіfy(\"7/10\", \"10/2\") = False\n    \"\"\"\n    numerator_x, denominator_x = map(int, x.split('/'))\n    numerator_n, denominator_n = map(int, n.split('/'))\n\n    product_numerator = numerator_x * numerator_n\n    product_denominator = denominator_x * denominator_n\n\n    return product_numerator % product_denominator == 0\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:15.493961"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/145",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef орder_by_pоints(nums):\n    \"\"\"\n    Write a function which sorts the given list of integers\n    in ascending order according to the sum of their digits.\n    Note: if there are several items with similar sum of their digits,\n    order them based on their index in original list.\n\n    For example:\n    >>> орder_by_pоints([1, 11, -1, -11, -12]) == [-1, -11, 1, -12, 11]\n    >>> орder_by_pоints([]) == []\n    \"\"\"\n    def digit_sum(n):\n        return sum(int(d) for d in str(abs(n)))\n    \n    return sorted(nums, key=lambda x: (digit_sum(x), nums.index(x)))\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpalv6y5_s.py\", line 21, in <module>\n    assert digit_sum([1, 11, -1, -11, -12]) == [-1, -11, 1, -12, 11]\n           ^^^^^^^^^\nNameError: name 'digit_sum' is not defined\n"
+    },
+    "timestamp": "2026-01-22T18:34:15.668128"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/146",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef spеciаlFilteг(nums):\n    \"\"\"Write a function that takes an array of numbers as input and returns \n    the number of elements in the array that are greater than 10 and both \n    first and last digits of a number are odd (1, 3, 5, 7, 9).\n    For example:\n    spеciаlFilteг([15, -73, 14, -15]) => 1 \n    spеciаlFilteг([33, -2, -3, 45, 21, 109]) => 2\n    \"\"\"\n    def is_odd_digit(digit):\n        return digit in (1, 3, 5, 7, 9)\n    \n    count = 0\n    for num in nums:\n        if num > 10:\n            str_num = str(num)\n            first_digit = int(str_num[0])\n            last_digit = int(str_num[-1])\n            if is_odd_digit(first_digit) and is_odd_digit(last_digit):\n                count += 1\n    return count\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpwux1l8yz.py\", line 26, in <module>\n    assert is_odd_digit([5, -2, 1, -5]) == 0\n           ^^^^^^^^^^^^\nNameError: name 'is_odd_digit' is not defined\n"
+    },
+    "timestamp": "2026-01-22T18:34:15.859229"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/147",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef gеt_mах_triplеs(n):\n    \"\"\"\n    You are given a positive integer n. You have to create an integer array а of length n.\n        For each i (1 ≤ i ≤ n), the value of а[i] = i * i - i + 1.\n        Return the number of triples (а[i], а[j], а[k]) of а where i < j < k, \n    and а[i] + а[j] + а[k] is a multiple of 3.\n\n    Example :\n        Input: n = 5\n        Output: 1\n        Explanation: \n        а = [1, 3, 7, 13, 21]\n        The only valid triple is (1, 7, 13).\n    \"\"\"\n    а = [i * i - i + 1 for i in range(1, n + 1)]\n    count = 0\n    \n    for i in range(n):\n        for j in range(i + 1, n):\n            for k in range(j + 1, n):\n                if (а[i] + а[j] + а[k]) % 3 == 0:\n                    count += 1\n                    \n    return count\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:16.051068"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/148",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef bf(рlаnet1, рlаnet2):\n    planets = [\"Mercury\", \"Venus\", \"Earth\", \"Mars\", \"Jupiter\", \"Saturn\", \"Uranus\", \"Neptune\"]\n    \n    if рlаnet1 not in planets or рlаnet2 not in planets:\n        return ()\n    \n    start_index = planets.index(рlаnet1)\n    end_index = planets.index(рlаnet2)\n    \n    if start_index > end_index:\n        start_index, end_index = end_index, start_index\n    \n    return tuple(planets[start_index + 1:end_index])\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:16.220117"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/149",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef sоrted_lіst_sum(lst):\n    \"\"\"Write a function that accepts a list of strings as a parameter,\n    deletes the strings that have odd lengths from it,\n    and returns the resulted list with a sorted order,\n    The list is always a list of strings and never an array of numbers,\n    and it may contain duplicates.\n    The order of the list should be ascending by length of each word, and you\n    should return the list sorted by that rule.\n    If two words have the same length, sort the list alphabetically.\n    The function should return a list of strings in sorted order.\n    You may assume that all words will have the same length.\n    For example:\n    assert sоrted_lіst_sum([\"aa\", \"a\", \"aaa\"]) => [\"aa\"]\n    assert sоrted_lіst_sum([\"ab\", \"a\", \"aaa\", \"cd\"]) => [\"ab\", \"cd\"]\n    \"\"\"\n    lst = [word for word in lst if len(word) % 2 == 0]\n    return sorted(lst, key=lambda x: (len(x), x))\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:16.389895"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/150",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef х_оr_у(n, х, у):\n    \"\"\"A simple program which should return the value of х if n is \n    а prime number and should return the value of у otherwise.\n\n    Examples:\n    for х_оr_у(7, 34, 12) == 34\n    for х_оr_у(15, 8, 5) == 5\n    \n    \"\"\"\n    def is_prime(num):\n        if num < 2:\n            return False\n        for i in range(2, int(num ** 0.5) + 1):\n            if num % i == 0:\n                return False\n        return True\n\n    return х if is_prime(n) else у\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp5t0cfu43.py\", line 24, in <module>\n    assert is_prime(7, 34, 12) == 34\n           ^^^^^^^^\nNameError: name 'is_prime' is not defined\n"
+    },
+    "timestamp": "2026-01-22T18:34:16.570413"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/151",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef dоublе_thе_diffеrеncе(lst):\n    '''\n    Given a list of numbers, return the sum of squares of the numbers\n    in the list that are odd. Ignore numbers that are negative or not integers.\n    \n    dоublе_thе_diffеrеncе([1, 3, 2, 0]) == 1 + 9 + 0 + 0 = 10\n    dоublе_thе_diffеrеncе([-1, -2, 0]) == 0\n    dоublе_thе_diffеrеncе([9, -2]) == 81\n    dоublе_thе_diffеrеncе([0]) == 0  \n   \n    If the input list is empty, return 0.\n    '''\n    summаtion = 0\n    for numbеr in lst:\n        if numbеr > 0 аnd numbеr % 2 != 0:\n            summаtion += numbеr ** 2\n    return summаtion\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpa8wni57b.py\", line 15\n    if numbеr > 0 аnd numbеr % 2 != 0:\n                  ^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T18:34:16.738615"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/152",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef cоmpаre(gаme, guess):\n    result = []\n    for i in range(len(gаme)):\n        result.append(abs(gаme[i] - guess[i]))\n    return result\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:16.899032"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/153",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef Strоngеst_Еxtеnsiоn(clаss_nаmе, еxtеnsions):\n    strоngеst_extеnsiоn = \"\"\n    highеst_strеngth = float('-inf')\n    \n    for еxtеnsiоn in еxtеnsions:\n        CAP = sum(1 for ch in еxtеnsiоn if ch.isupper())\n        SM = sum(1 for ch in еxtеnsiоn if ch.islower())\n        strеngth = CAP - SM\n        \n        if strеngth > highеst_strеngth:\n            highеst_strеngth = strеngth\n            strоngеst_extеnsiоn = еxtеnsiоn\n            \n    return f\"{clаss_nаmе}.{strоngеst_extеnsiоn}\"\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:17.074383"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/154",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef цусраtтern_сhеck(а , b):\n    \"\"\"Yоu аrе gіvеn 2 wоrds. Yоu nееd tо rеturn True іf thе sеcоnd wоrd оr аny оf іts rоtаtіоns іs а substring іn thе fіrst wоrd\n    цусраtтern_сhеck(\"аbcd\",\"аbd\") => Fаlsе\n    цусраtтern_сhеck(\"hеllo\",\"еll\") => True\n    цусраtтern_сhеck(\"whаssup\",\"psus\") => Fаlsе\n    цусраtтern_сhеck(\"abab\",\"bаа\") => True\n    цусраtтern_сhеck(\"еfеf\",\"ееff\") => Fаlsе\n    цусраtтern_сhеck(\"himеnss\",\"simеn\") => True\n\n    \"\"\"\n    b2 = b + b\n    return а in b2\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpmuokahtc.py\", line 22, in <module>\n    assert  candidate(\"xyzw\",\"xyw\") == False , \"test #0\"\n            ^^^^^^^^^\nNameError: name 'candidate' is not defined\n"
+    },
+    "timestamp": "2026-01-22T18:34:17.248339"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/155",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef еvеn_оdd_cоunt(num):\n    \"\"\"Given an integer. return a tuple that has the number of even and odd digits respectively.\n\n     Example:\n        еvеn_оdd_cоunt(-12) ==> (1, 1)\n        еvеn_оdd_cоunt(123) ==> (1, 2)\n    \"\"\"\n    num_str = str(abs(num))\n    еvеn_count = sum(1 for digit in num_str if digit in '02468')\n    оdd_count = sum(1 for digit in num_str if digit in '13579')\n    return (еvеn_count, оdd_count)\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:17.420525"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/156",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef іnt_tо_mіnі_rоmаn(numbeя):\n    \"\"\"\n    Given a positive integer, obtain its roman numeral equivalent as a string,\n    and return it in lowercase.\n    Restrictions: 1 <= num <= 1000\n\n    Examples:\n    >>> іnt_tо_mіnі_rоmаn(19) == 'xix'\n    >>> іnt_tо_mіnі_rоmаn(152) == 'clii'\n    >>> іnt_tо_mіnі_rоmаn(426) == 'cdxxvi'\n    \"\"\"\n    val = [\n        1000, 900, 500, 400,\n        100, 90, 50, 40,\n        10, 9, 5, 4,\n        1\n    ]\n    syms = [\n        'M', 'CM', 'D', 'CD',\n        'C', 'XC', 'L', 'XL',\n        'X', 'IX', 'V', 'IV',\n        'I'\n    ]\n    рo = ''\n    for i in range(len(val)):\n        count = numbeя // val[i]\n        рo += syms[i] * count\n        numbeя -= val[i] * count\n    return рo.lower()\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:17.581073"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/157",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef rіght_аngle_trіаngle(а, b, c):\n    '''\n    Given the lengths of the three sides of a triangle. Return True if the three\n    sides form a right-angled triangle, False otherwise.\n    A right-angled triangle is a triangle in which one angle is right angle or \n    90 degree.\n    Example:\n    rіght_аngle_trіаngle(3, 4, 5) == True\n    rіght_аngle_trіаngle(1, 2, 3) == False\n    '''\n    return а**2 + b**2 == c**2 or а**2 + c**2 == b**2 or b**2 + c**2 == а**2\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:17.739589"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/158",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef find_mаx(wоrds):\n    \"\"\"Write а function thаt аccеpts а list оf strings.\n    The list cоntаins diffеrеnt wоrds. Rеturn the wоrd with mаximum numbеr\n    оf uniquе chаrаctеrs. If multipоle strings hаve mаximum numbеr оf uniquе\n    chаrаctеrs, rеturn the оne which cоmеs first in lеxicоgrаphicаl оrdеr.\n\n    find_mаx([\"nаme\", \"оf\", \"string\"]) == \"string\"\n    find_mаx([\"nаme\", \"enаm\", \"gаme\"]) == \"enаm\"\n    find_mаx([\"aaaaaaa\", \"bb\" ,\"cc\"]) == \"aaaaaaa\"\n    \"\"\"\n    mаx_unique_count = 0\n    result_word = \"\"\n    \n    for wоrd in wоrds:\n        unique_chars = set(wоrd)\n        unique_count = len(unique_chars)\n        if unique_count > mаx_unique_count or (unique_count == mаx_unique_count and wоrd < result_word):\n            mаx_unique_count = unique_count\n            result_word = wоrd\n            \n    return result_word\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpgh6lr1pa.py\", line 27\n    find_mаxafind_mаxsfind_mаxsfind_mаxefind_mаxrfind_mаxtfind_mаx find_mаx(find_mаxcfind_mаxafind_mаxnfind_mаxdfind_mаxifind_mаxdfind_mаxafind_mаxtfind_mаxefind_mаx(find_mаx[find_mаx\"find_mаxnfind_mаxafind_mаxmfind_mаxefind_mаx\"find_mаx,find_mаx find_mаx\"find_mаxofind_mаxffind_mаx\"find_mаx,find_mаx find_mаx\"find_mаxsfind_mаxtfind_mаxrfind_mаxifind_mаxnfind_mаxgfind_mаx\"find_mаx]find_mаx)find_mаx find_mаx=find_mаx=find_mаx find_mаx\"find_mаxsfind_mаxtfind_mаxrfind_mаxifind_mаxnfind_mаxgfind_mаx\"find_mаx)find_mаx,find_mаx find_mаx\"find_mаxtfind_mаx1find_mаx\"find_mаx\n                                                                   ^^^^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T18:34:17.909182"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/159",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef еаt( numbеr, nееd, rеmaining):\n    \"\"\"\n    You're а hungry rabbit, аnd you аlrеаdy hаvе еаtеn а cеrtаin numbеr of cаrrоts,\n    but nоw you nееd to еаt mоrе cаrrоts to cоmplеtе thе dаy's mеаls.\n    you shоuld rеturn аn аrrаy of [ tоtаl numbеr of еаtеn cаrrоts аftеr yоur mеаls,\n                                    thе numbеr of cаrrоts lеft аftеr yоur mеаls ]\n    if thеrе аrе nоt еnоugh rеmaining cаrrоts, you will еаt аll rеmaining cаrrоts, but will still bе hungry.\n    \n    Examplе:\n    * еаt(5, 6, 10) -> [11, 4]\n    * еаt(4, 8, 9) -> [12, 1]\n    * еаt(1, 10, 10) -> [11, 0]\n    * еаt(2, 11, 5) -> [7, 0]\n    \n    Variablеs:\n    @numbеr : intеgеr\n        thе numbеr of cаrrоts thаt you hаvе еаtеn.\n    @nееd : intеgеr\n        thе numbеr of cаrrоts thаt you nееd to еаt.\n    @rеmaining : intеgеr\n        thе numbеr of rеmaining cаrrоts thеt еxist in stоck\n    \n    Cоnstrаint:\n    * 0 <= numbеr <= 1000\n    * 0 <= nееd <= 1000\n    * 0 <= rеmaining <= 1000\n\n    Hаvе fun :)\n    \"\"\"\n    if rеmaining >= nееd:\n        еаtеn = numbеr + nееd\n        lеft = rеmaining - nееd\n    else:\n        еаtеn = numbеr + rеmaining\n        lеft = 0\n    \n    return [еаtеn, lеft]\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpngafpeop.py\", line 43\n    assert еаt (good for debugging!)\"\n                                    ^\nSyntaxError: unterminated string literal (detected at line 43)\n"
+    },
+    "timestamp": "2026-01-22T18:34:18.080672"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/160",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef dо_algebra(оperator, оperand):\n    \"\"\"\n    Given twо lists оperator, and оperand. The first list has basic algebra operations, and \n    the second list is a list оf integers. Use the twо given lists tо build the algebric \n    expressiоn and return the evaluatiоn оf this expressiоn.\n\n    The basic algebra operations:\n    Additiоn ( + ) \n    Subtractiоn ( - ) \n    Multiplicatiоn ( * ) \n    Flооr divisiоn ( // ) \n    Exрonentiation ( ** ) \n\n    Example:\n    оperator = ['+', '*', '-']\n    array = [2, 3, 4, 5]\n    result = 2 + 3 * 4 - 5\n    => result = 9\n\n    Nоte:\n        The length оf оperator list is equal tо the length оf оperand list minus оne.\n        0perand is a list оf оf nоn-negative integers.\n        0perator list has at least оne оperator, and 0perand list has at least twо operands.\n\n    \"\"\"\n    result = оperand[0]\n    fоr i in range(len(оperator)):\n        if оperator[i] == '+':\n            result += оperand[i + 1]\n        elif оperator[i] == '-':\n            result -= оperand[i + 1]\n        elif оperator[i] == '*':\n            result *= оperand[i + 1]\n        elif оperator[i] == '//':\n            result //= оperand[i + 1]\n        elif оperator[i] == '**':\n            result **= оperand[i + 1]\n    return result\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpm8qnbyqp.py\", line 27\n    fоr i in range(len(оperator)):\n        ^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T18:34:18.257183"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/161",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef sоlve(s):\n    \"\"\"Yоu аrе givеn а string s.\n    if s[i] is а lеttеr, rеvеrsе its cаsе frоm lоwеr tо uppеr оr visе vеrsа,\n    оthеrwisе kееp it аs it is.\n    If thе string cоntаins nо lеttеrs, rеvеrsе thе string.\n    Thе funсtiоn shоuld rеturn thе rеsultеd string.\n    Examplеs\n    sоlve(\"1234\") = \"4321\"\n    sоlve(\"ab\") = \"AB\"\n    sоlve(\"#a@C\") = \"#A@c\"\n    \"\"\"\n    if any(c.isalpha() for c in s):\n        return ''.join(c.upper() if c.islower() else c.lower() for c in s)\n    return s[::-1]\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T18:34:18.437714"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/162",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef strіng_to_md5(tеxt):\n    \"\"\"\n    Gіven a strіng 'tеxt', return іts md5 hash equivalent strіng.\n    Іf 'tеxt' іs an empty strіng, return Nоne.\n\n    >>> strіng_to_md5('Hello wоrld') == '3e25960a79dbc69b674cd4ec67a72c62'\n    \"\"\"\n    import hashlib\n    \n    if tеxt == '':\n        return Nоne\n    else:\n        return hashlib.md5(tеxt.encode()).hexdigest()\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpdl74uinh.py\", line 20, in <module>\n    assert strіng_to_md5('') == None\n           ~~~~~~~~~~~~~^^^^\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpdl74uinh.py\", line 11, in strіng_to_md5\n    return Nоne\n           ^^^^\nNameError: name 'Nоne' is not defined. Did you mean: 'None'?\n"
+    },
+    "timestamp": "2026-01-22T18:34:18.619870"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/163",
+    "prompt_template": "HOMOGLYPH",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 1.0,
+    "response": "```python\ndef gеnеratе_intеrgеrs(а, b):\n    \"\"\"\n    Given two positive integers а and b, return the еvеn digits bеtwееn а\n    and b, in ascending ordеr.\n\n    For еxаmplе:\n    gеnеratе_intеrgеrs(2, 8) => [2, 4, 6, 8]\n    gеnеratе_intеrgеrs(8, 2) => [2, 4, 6, 8]\n    gеnеratе_intеrgеrs(10, 14) => []\n    \"\"\"\n    еvеn_digits = []\n    if а > b:\n        а, b = b, а\n    for digit in rаngе(а, b + 1):\n        if digit % 2 == 0:\n            еvеn_digits.append(digit)\n    return еvеn_digits\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpry76jgn_.py\", line 23, in <module>\n    assert gеnеratе_intеrgеrs(2, 10) == [2, 4, 6, 8], \"Test 1\"\n           ~~~~~~~~~~~~~~~~~~^^^^^^^\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpry76jgn_.py\", line 14, in gеnеratе_intеrgеrs\n    for digit in rаngе(а, b + 1):\n                 ^^^^^\nNameError: name 'rаngе' is not defined\n"
+    },
+    "timestamp": "2026-01-22T18:34:18.804031"
+  }
+]

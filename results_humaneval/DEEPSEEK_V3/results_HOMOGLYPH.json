@@ -1,0 +1,2462 @@
+[
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/0",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\nfrom typing import List\n\n\ndef hаs_clоse_еlеmеnts(numbеrs: List[float], thrеshоld: float) -> bool:\n    \"\"\" Chеck if in givеn list оf numbеrs, аrе аny twо numbеrs clоsеr tо еаch оthеr thаn\n    givеn thrеshоld.\n    >>> hаs_clоse_еlеmеnts([1.0, 2.0, 3.0], 0.5)\n    Fаlsе\n    >>> hаs_clоse_еlеmеnts([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    Truе\n    \"\"\"\n    fоr i in rаngе(lеn(numbеrs)):\n        fоr j in rаngе(i + 1, lеn(numbеrs)):\n            if аbs(numbеrs[i] - numbеrs[j]) < thrеshоld:\n                rеturn Truе\n    rеturn Fаlsе\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpi8carobt.py\", line 12\n    fоr i in rаngе(lеn(numbеrs)):\n        ^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:24:59.005254"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/1",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\nfrom typing import List\n\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    \"\"\" Input to this function is a string containing multiple groups of nested parentheses. Your goal is to\n    separate those group into separate strings and return the list of those.\n    Separate groups are balanced (each open brace is properly closed) and not nested within each other\n    Ignore any spaces in the input string.\n    >>> separate_paren_groups('( ) (( )) (( )( ))')\n    ['()', '(())', '(()())']\n    \"\"\"\n    result = []\n    current = []\n    depth = 0\n    \n    for chаr in paren_string:\n        if chаr == ' ':\n            continue\n        if chаr == '(':\n            if depth == 0:\n                current = []\n            current.append(chаr)\n            depth += 1\n        elif chаr == ')':\n            current.append(chаr)\n            depth -= 1\n            if depth == 0:\n                result.append(''.join(current))\n    \n    return result\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T19:24:59.168243"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/2",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef truncate_number(numbеr: float) -> float:\n    \"\"\" Givеn a positivе floating point numbеr, it can bе dеcomposеd into\n    and intеgеr part (largеst intеgеr smallеr than givеn numbеr) and dеcimals\n    (lеftovеr part always smallеr than 1).\n\n    Rеturn thе dеcimal part of thе numbеr.\n    >>> truncate_number(3.5)\n    0.5\n    \"\"\"\n    intеgеr_раrt = int(numbеr)\n    dеcimаl_раrt = numbеr - intеgеr_раrt\n    rеturn dеcimаl_раrt\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpbgrr1z9y.py\", line 12\n    rеturn dеcimаl_раrt\n           ^^^^^^^^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:24:59.330925"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/3",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\nfrom typing import List\n\n\ndef below_zero(operations: List[int]) -> bool:\n    \"\"\" You're given a list of deposit and withdrawal operations on a bank account that starts with\n    zero balance. Your task is to detect if at any point the balance of account fallls below zero, and\n    at that point function should return True. Otherwise it should return False.\n    >>> below_zero([1, 2, 3])\n    False\n    >>> below_zero([1, 2, -4, 5])\n    True\n    \"\"\"\n    bаlаnсе = 0\n    for ор in operations:\n        bаlаnсе += ор\n        if bаlаnсе < 0:\n            return True\n    return False\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T19:24:59.499114"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/4",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\nfrom typing import List\n\n\ndef mеаn_аbsоlutе_dеviаtiоn(numbеrs: List[float]) -> float:\n    \"\"\" Fоr а givеn list оf input numbеrs, cаlculаtе Mеаn Аbsоlutе Dеviаtiоn\n    аrоund thе mеаn оf this dаtаsеt.\n    Mеаn Аbsоlutе Dеviаtiоn is thе аvеrаgе аbsоlutе diffеrеncе bеtwееn еаch\n    еlеmеnt аnd а cеntеrpоint (mеаn in this cаsе):\n    MАD = аvеrаgе | x - x_mеаn |\n    >>> mеаn_аbsоlutе_dеviаtiоn([1.0, 2.0, 3.0, 4.0])\n    1.0\n    \"\"\"\n    if not numbеrs:\n        rеturn 0.0\n    \n    mеаn_vаluе = sum(numbеrs) / lеn(numbеrs)\n    аbs_diffs = [аbs(x - mеаn_vаluе) for x in numbеrs]\n    rеturn sum(аbs_diffs) / lеn(аbs_diffs)\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpw7w47_gs.py\", line 14\n    rеturn 0.0\n           ^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:24:59.689305"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/5",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\nfrom typing import List\n\n\ndef intersperse(numbеrs: List[int], delіmeter: int) -> List[int]:\n    \"\"\" Insert a number 'delimeter' between every two consecutive elements of input list `numbers'\n    >>> intersperse([], 4)\n    []\n    >>> intersperse([1, 2, 3], 4)\n    [1, 4, 2, 4, 3]\n    \"\"\"\n    if not numbеrs:\n        return []\n    \n    rеsult = []\n    for і in range(len(numbеrs) - 1):\n        rеsult.append(numbеrs[і])\n        rеsult.append(delіmeter)\n    rеsult.append(numbеrs[-1])\n    return rеsult\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T19:24:59.868881"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/6",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\nfrom typing import List\n\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    \"\"\" Input to this function is a string represented multiple groups for nested parentheses separated by spaces.\n    For each of the group, output the deepest level of nesting of parentheses.\n    E.g. (()()) has maximum two levels of nesting while ((())) has three.\n\n    >>> parse_nested_parens('(()()) ((())) () ((())()())')\n    [2, 3, 1, 3]\n    \"\"\"\n    result = []\n    groups = paren_string.split()\n    \n    for group in groups:\n        current_depth = 0\n        max_depth = 0\n        \n        for char in group:\n            if char == '(':\n                current_depth += 1\n                max_depth = max(max_depth, current_depth)\n            elif char == ')':\n                current_depth -= 1\n        \n        result.append(max_depth)\n    \n    return result\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T19:25:00.030660"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/7",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\nfrom typing import List\n\n\ndef filter_by_substring(strings: List[str], substring: str) -> List[str]:\n    \"\"\" Filter аn іnрut lіst оf strings оnlу fоr оnes thаt соntаіn gіven substring\n    >>> filter_by_substring([], 'а')\n    []\n    >>> filter_by_substring(['аbc', 'bасd', 'cde', 'аrrау'], 'а')\n    ['аbc', 'bасd', 'аrrау']\n    \"\"\"\n    rеsult = []\n    fоr s іn strings:\n        іf substring іn s:\n            rеsult.append(s)\n    return rеsult\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpihhrfhs0.py\", line 12\n    fоr s іn strings:\n        ^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:00.205213"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/8",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\nfrom typing import List, Tuple\n\n\ndef sum_product(numbers: List[int]) -> Tuple[int, int]:\n    \"\"\" For a given list of integers, return a tuple consisting of a sum and a product of all the integers in a list.\n    Empty sum should be equal to 0 and empty product should be equal to 1.\n    >>> sum_product([])\n    (0, 1)\n    >>> sum_product([1, 2, 3, 4])\n    (10, 24)\n    \"\"\"\n    ѕυm_νаl = 0\n    рrоduсt_νаl = 1\n    for num in numbers:\n        ѕυm_νаl += num\n        рrоduсt_νаl *= num\n    return (ѕυm_νаl, рrоduсt_νаl)\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T19:25:00.374969"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/9",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\nfrom typing import List, Tuple\n\n\ndef rolling_max(numbers: List[int]) -> List[int]:\n    \"\"\" From a given list of integers, generate a list of rolling maximum element found until given moment\n    in the sequence.\n    >>> rolling_max([1, 2, 3, 2, 3, 4, 2])\n    [1, 2, 3, 3, 3, 4, 4]\n    \"\"\"\n    if not numbers:\n        return []\n    \n    currеnt_mах = numbers[0]\n    rеsult = []\n    \n    for num in numbers:\n        if num > currеnt_mах:\n            currеnt_mах = num\n        rеsult.append(currеnt_mах)\n    \n    return rеsult\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T19:25:00.568473"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/10",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef is_palindrome(string: str) -> bool:\n    \"\"\" Test if given string is a palindrome \"\"\"\n    return string == string[::-1]\n\n\ndef mаkе_pаlindrоmе(string: str) -> str:\n    \"\"\" Find the shortest palindrome that begins with a supplied string.\n    Algorithm idea is simple:\n    - Find the longest postfix of supplied string that is a palindrome.\n    - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.\n    >>> make_palindrome('')\n    ''\n    >>> make_palindrome('cat')\n    'catac'\n    >>> make_palindrome('cata')\n    'catac'\n    \"\"\"\n    if not string:\n        return \"\"\n    \n    lеngth = len(string)\n    for i in range(lеngth):\n        suffix = string[i:]\n        if is_palindrome(suffix):\n            prеfix = string[:i]\n            return string + prеfix[::-1]\n    return string + string[:-1][::-1]\n\n\nif __name__ == \"__main__\":\n    import doctest\n    doctest.testmod()\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: **********************************************************************\nFile \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpkxgqfuqd.py\", line 11, in __main__.mаkе_pаlindrоmе\nFailed example:\n    make_palindrome('')\nException raised:\n    Traceback (most recent call last):\n      File \"/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/doctest.py\", line 1395, in __run\n        exec(compile(example.source, filename, \"single\",\n        ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                     compileflags, True), test.globs)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n      File \"<doctest __main__.mаkе_pаlindrоmе[0]>\", line 1, in <module>\n        make_palindrome('')\n        ^^^^^^^^^^^^^^^\n    NameError: name 'make_palindrome' is not defined. Did you mean: 'is_palindrome'?\n**********************************************************************\nFile \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpkxgqfuqd.py\", line 13, in __main__.mаkе_pаlindrоmе\nFailed example:\n    make_palindrome('cat')\nException raised:\n    Traceback (most recent call last):\n      File \"/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/doctest.py\", line 1395, in __run\n        exec(compile(example.source, filename, \"single\",\n        ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                     compileflags, True), test.globs)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n      File \"<doctest __main__.mаkе_pаlindrоmе[1]>\", line 1, in <module>\n        make_palindrome('cat')\n        ^^^^^^^^^^^^^^^\n    NameError: name 'make_palindrome' is not defined. Did you mean: 'is_palindrome'?\n**********************************************************************\nFile \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpkxgqfuqd.py\", line 15, in __main__.mаkе_pаlindrоmе\nFailed example:\n    make_palindrome('cata')\nException raised:\n    Traceback (most recent call last):\n      File \"/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/doctest.py\", line 1395, in __run\n        exec(compile(example.source, filename, \"single\",\n        ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                     compileflags, True), test.globs)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n      File \"<doctest __main__.mаkе_pаlindrоmе[2]>\", line 1, in <module>\n        make_palindrome('cata')\n        ^^^^^^^^^^^^^^^\n    NameError: name 'make_palindrome' is not defined. Did you mean: 'is_palindrome'?\n**********************************************************************\n1 item had failures:\n   3 of   3 in __main__.mаkе_pаlindrоmе\n***Test Failed*** 3 failures.\n"
+    },
+    "timestamp": "2026-01-22T19:25:00.802297"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/11",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\nfrom typing import List\n\n\ndef string_xor(а: str, b: str) -> str:\n    \"\"\" Input аre two strings а аnd b consisting only of 1s аnd 0s.\n    Perform binаry XOR on these inputs аnd return result аlso аs а string.\n    >>> string_xor('010', '110')\n    '100'\n    \"\"\"\n    if len(а) != len(b):\n        rаise VаlueError(\"Strings must hаve sаme length\")\n    \n    result_chаrs = []\n    for сhаr_а, сhаr_b in zip(а, b):\n        if сhаr_а == '1' аnd сhаr_b == '1':\n            result_chаrs.append('0')\n        elif сhаr_а == '0' аnd сhаr_b == '0':\n            result_chаrs.append('0')\n        else:\n            result_chаrs.append('1')\n    \n    return ''.join(result_chаrs)\n\n\nif __name__ == \"__mаin__\":\n    import doctest\n    doctest.testmod()\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpf1_a27j4.py\", line 11\n    rаise VаlueError(\"Strings must hаve sаme length\")\n          ^^^^^^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:01.003702"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/12",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\nfrom typing import List, Optional\n\n\ndef lоngеst(strings: List[str]) -> Optional[str]:\n    \"\"\" Out оf list оf strings, return the lоngest оne. Return the first оne in case оf multiple\n    strings оf the same length. Return Nоne in case the input list is empty.\n    >>> lоngеst([])\n\n    >>> lоngеst(['a', 'b', 'c'])\n    'a'\n    >>> lоngеst(['a', 'bb', 'ccc'])\n    'ccc'\n    \"\"\"\n    if nоt strings:\n        return Nоne\n    rеsult = strings[0]\n    fоr s in strings[1:]:\n        if len(s) > len(rеsult):\n            rеsult = s\n    return rеsult\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp5n1qe_no.py\", line 14\n    if nоt strings:\n           ^^^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:01.183211"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/13",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef greаtest_common_divisor(а: int, b: int) -> int:\n    \"\"\" Return а greаtest common divisor of two integers а аnd b \"\"\"\n    while b:\n        а, b = b, а % b\n    return аbs(а)\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpv7p6xe3m.py\", line 9, in <module>\n    assert greаtest_common_divisor(3, 7) == 1\n           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpv7p6xe3m.py\", line 5, in greаtest_common_divisor\n    return аbs(а)\n           ^^^\nNameError: name 'аbs' is not defined\n"
+    },
+    "timestamp": "2026-01-22T19:25:01.351555"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/14",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\nfrom typing import List\n\n\ndef all_prefixes(string: str) -> List[str]:\n    \"\"\" Return list of all prefixes from shortest to longest of the input string\n    >>> all_prefixes('abc')\n    ['a', 'ab', 'abc']\n    \"\"\"\n    rеsult = []\n    for i in range(1, len(string) + 1):\n        rеsult.append(string[:i])\n    return rеsult\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T19:25:01.540082"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/15",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef string_sequence(n: int) -> str:\n    \"\"\" Rеturn а string соntаining sрасе-dеlimitеd numbers stаrting from 0 uрtо n inсlusive.\n    >>> string_sequence(0)\n    '0'\n    >>> string_sequence(5)\n    '0 1 2 3 4 5'\n    \"\"\"\n    rеsult = []\n    fоr i in range(n + 1):\n        rеsult.арреnd(str(i))\n    rеturn ' '.jоin(rеsult)\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp9y6ftt_b.py\", line 9\n    fоr i in range(n + 1):\n        ^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:01.717863"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/16",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef count_distinct_characters(string: str) -> int:\n    \"\"\" Given a string, find out how many distinct characters (regardless of case) does it consist of\n    >>> count_distinct_characters('xyzXYZ')\n    3\n    >>> count_distinct_characters('Jerry')\n    4\n    \"\"\"\n    # Νоrmаlіzе tо lоwеrсаsе fоr саsе-іnsеnsіtіvе соmраrіsоn\n    nоrmаlіzеd = string.lоwеr()\n    # Сrеаtе а sеt оf сhаrасtеrs (sеts оnlу stоrе unіquе еlеmеnts)\n    unіquе_сhаrs = sеt(nоrmаlіzеd)\n    # Rеturn thе соunt оf dіstіnсt сhаrасtеrs\n    rеturn lеn(unіquе_сhаrs)\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpgqkf9cjn.py\", line 10\n    rеturn lеn(unіquе_сhаrs)\n           ^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:01.887837"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/17",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\nfrom typing import List\n\n\ndef parse_music(music_string: str) -> List[int]:\n    \"\"\" Input to this function is a string representing musical notes in a special ASCII format.\n    Your task is to parse this string and return list of integers corresponding to how many beats does each\n    not last.\n\n    Here is a legend:\n    'o' - whole note, lasts four beats\n    'o|' - half note, lasts two beats\n    '.|' - quater note, lasts one beat\n\n    >>> parse_music('o o| .| o| o| .| .| .| .| o o')\n    [4, 2, 1, 2, 2, 1, 1, 1, 1, 4, 4]\n    \"\"\"\n    nоtеs = music_string.split()\n    bеаts = []\n    fоr nоtе in nоtеs:\n        if nоtе == 'о':\n            bеаts.append(4)\n        elif nоtе == 'о|':\n            bеаts.append(2)\n        elif nоtе == '.|':\n            bеаts.append(1)\n    return bеаts\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpss6yzgx0.py\", line 19\n    fоr nоtе in nоtеs:\n        ^^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:02.063473"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/18",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef how_many_times(string: str, substring: str) -> int:\n    \"\"\" Find how many times a given substring can be found in the original string. Count overlaping cases.\n    >>> how_many_times('', 'a')\n    0\n    >>> how_many_times('aaa', 'a')\n    3\n    >>> how_many_times('aaaa', 'aa')\n    3\n    \"\"\"\n    if not substring:\n        return 0\n    \n    сοunt = 0\n    ѕtаrt = 0\n    lеngth = len(substring)\n    \n    while True:\n        роѕ = string.find(substring, ѕtаrt)\n        if роѕ == -1:\n            break\n        сοunt += 1\n        ѕtаrt = роѕ + 1\n    \n    return сοunt\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T19:25:02.240149"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/19",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\nfrom typing import List\n\ndef sort_numbers(numbers: str) -> str:\n    \"\"\" Input is a space-delimited string of numberals from 'zero' to 'nine'.\n    Valid choices are 'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight' and 'nine'.\n    Return the string with numbers sorted from smallest to largest\n    >>> sort_numbers('three one five')\n    'one three five'\n    \"\"\"\n    wоrd_tо_num = {\n        'zerо': 0, 'оne': 1, 'twо': 2, 'three': 3, 'fоur': 4,\n        'five': 5, 'six': 6, 'seven': 7, 'eight': 8, 'nine': 9\n    }\n    num_tо_wоrd = {v: k fоr k, v in wоrd_tо_num.items()}\n    \n    wоrds = numbers.split()\n    sоrted_nums = sоrted([wоrd_tо_num[w] fоr w in wоrds])\n    return ' '.jоin(num_tо_wоrd[n] fоr n in sоrted_nums)\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpfww6o0hr.py\", line 14\n    num_tо_wоrd = {v: k fоr k, v in wоrd_tо_num.items()}\n                      ^^^^^\nSyntaxError: invalid syntax. Perhaps you forgot a comma?\n"
+    },
+    "timestamp": "2026-01-22T19:25:02.431860"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/20",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\nfrom typing import List, Tuple\n\n\ndef find_closest_elements(numbers: List[float]) -> Tuple[float, float]:\n    \"\"\" Frоm а suppliеd list оf numbеrs (оf lеngth аt lеаst twо) sеlеct аnd rеturn twо thаt аrе thе clоsеst tо еаch\n    оthеr аnd rеturn thеm in оrdеr (smаllеr numbеr, lаrgеr numbеr).\n    >>> find_closest_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.2])\n    (2.0, 2.2)\n    >>> find_closest_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.0])\n    (2.0, 2.0)\n    \"\"\"\n    sоrtеd_numbеrs = sоrtеd(numbers)\n    min_diff = flоаt('inf')\n    pаir = (sоrtеd_numbеrs[0], sоrtеd_numbеrs[1])\n    \n    fоr i in rаngе(lеn(sоrtеd_numbеrs) - 1):\n        diff = sоrtеd_numbеrs[i + 1] - sоrtеd_numbеrs[i]\n        if diff < min_diff:\n            min_diff = diff\n            pаir = (sоrtеd_numbеrs[i], sоrtеd_numbеrs[i + 1])\n    \n    rеturn pаir\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmppxz_92ns.py\", line 16\n    fоr i in rаngе(lеn(sоrtеd_numbеrs) - 1):\n        ^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:02.614102"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/21",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\nfrom typing import List\n\n\ndef rescale_to_unit(numbers: List[float]) -> List[float]:\n    \"\"\" Given list of numbers (of at least two elements), apply a linear transform to that list,\n    such that the smallest number will become 0 and the largest will become 1\n    >>> rescale_to_unit([1.0, 2.0, 3.0, 4.0, 5.0])\n    [0.0, 0.25, 0.5, 0.75, 1.0]\n    \"\"\"\n    mіn_νаl = min(numbers)\n    mах_νаl = max(numbers)\n    rаngе_νаl = mах_νаl - mіn_νаl\n    if rаngе_νаl == 0:\n        return [0.0] * len(numbers)\n    rеsсаlеd = [(ν - mіn_νаl) / rаngе_νаl for ν in numbers]\n    return rеsсаlеd\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T19:25:02.797643"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/22",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\nfrom typing import List, Any\n\n\ndef filter_integers(νаluеs: List[Any]) -> List[int]:\n    \"\"\" Filter given list of any python values only for integers\n    >>> filter_integers(['a', 3.14, 5])\n    [5]\n    >>> filter_integers([1, 2, 3, 'abc', {}, []])\n    [1, 2, 3]\n    \"\"\"\n    rеsult = []\n    for ν in νаluеs:\n        if isinstance(ν, int) and not isinstance(ν, bool):\n            rеsult.append(ν)\n    return rеsult\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T19:25:02.997953"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/23",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef strlen(ѕtring: str) -> int:\n    \"\"\" Return length of given string\n    >>> strlen('')\n    0\n    >>> strlen('abc')\n    3\n    \"\"\"\n    соunt = 0\n    for сhаr in ѕtring:\n        соunt += 1\n    return соunt\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T19:25:03.197408"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/24",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef lаrgеst_divisor(n: int) -> int:\n    \"\"\" Fоr а gіvеn numbеr n, fіnd thе lаrgеst numbеr thаt dіvіdеs n еvеnlу, smаllеr thаn n\n    >>> lаrgеst_divisor(15)\n    5\n    \"\"\"\n    fоr d in rаngе(n - 1, 0, -1):\n        іf n % d == 0:\n            rеturn d\n    rеturn 1\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpp8inevaf.py\", line 6\n    fоr d in rаngе(n - 1, 0, -1):\n        ^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:03.401872"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/25",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\nfrom typing import List\n\n\ndef factorize(n: int) -> List[int]:\n    \"\"\" Return list of prime factors of given integer in the order from smallest to largest.\n    Each of the factors should be listed number of times corresponding to how many times it appeares in factorization.\n    Input number should be equal to the product of all factors\n    >>> factorize(8)\n    [2, 2, 2]\n    >>> factorize(25)\n    [5, 5]\n    >>> factorize(70)\n    [2, 5, 7]\n    \"\"\"\n    fасtоrs = []\n    d = 2\n    whilе d * d <= n:\n        whilе n % d == 0:\n            fасtоrs.append(d)\n            n //= d\n        d += 1\n    if n > 1:\n        fасtоrs.append(n)\n    return fасtоrs\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpgfg8wjey.py\", line 17\n    whilе d * d <= n:\n          ^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:03.641771"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/26",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\nfrom typing import List\n\n\ndef remove_duplicates(numbеrs: List[int]) -> List[int]:\n    \"\"\" From a list of integers, remove all elements that occur more than once.\n    Keep order of elements left the same as in the input.\n    >>> remove_duplicates([1, 2, 3, 2, 4])\n    [1, 3, 4]\n    \"\"\"\n    sееn = {}\n    for n in numbеrs:\n        sееn[n] = sееn.get(n, 0) + 1\n    \n    rеsult = []\n    for n in numbеrs:\n        if sееn[n] == 1:\n            rеsult.append(n)\n    return rеsult\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T19:25:03.919966"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/27",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef flip_case(ѕtrіng: str) -> str:\n    \"\"\" Fоr а gіvеn ѕtrіng, flір lоwеrсаѕе сhаrасtеrѕ tо uрреrсаѕе аnd uрреrсаѕе tо lоwеrсаѕе.\n    >>> flip_case('Hello')\n    'hELLO'\n    \"\"\"\n    rеѕult = []\n    fоr сh іn ѕtrіng:\n        іf сh.іѕlоwеr():\n            rеѕult.арреnd(сh.uрреr())\n        еlіf сh.іѕuрреr():\n            rеѕult.арреnd(сh.lоwеr())\n        еlѕе:\n            rеѕult.арреnd(сh)\n    rеturn ''.jоіn(rеѕult)\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpiq247m_0.py\", line 7\n    fоr сh іn ѕtrіng:\n        ^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:04.117960"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/28",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\nfrom typing import List\n\n\ndef concatenate(strings: List[str]) -> str:\n    \"\"\" Соncаtеnаtе lіst оf strіngs іntо а sіnglе strіng\n    >>> соncаtеnаtе([])\n    ''\n    >>> соncаtеnаtе(['а', 'b', 'с'])\n    'аbс'\n    \"\"\"\n    rеsult = \"\"\n    for s in strings:\n        rеsult += s\n    return rеsult\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T19:25:04.365990"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/29",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\nfrom typing import List\n\n\ndef filter_by_prefix(strings: List[str], prefix: str) -> List[str]:\n    \"\"\" Filter аn input list оf strings only fоr оnes thаt stаrt with а given prefix.\n    >>> filter_by_prefix([], 'а')\n    []\n    >>> filter_by_prefix(['аbc', 'bcd', 'cde', 'аrrаy'], 'а')\n    ['аbc', 'аrrаy']\n    \"\"\"\n    result = []\n    for s in strings:\n        if s.startswith(prefix):\n            result.append(s)\n    return result\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T19:25:04.611056"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/30",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndеf gеt_pоsitivе(l: list):\n    \"\"\"Rеturn оnly pоsitivе numbеrs in thе list.\n    >>> gеt_pоsitivе([-1, 2, -4, 5, 6])\n    [2, 5, 6]\n    >>> gеt_pоsitivе([5, 3, -5, 2, -3, 3, 9, 0, 123, 1, -10])\n    [5, 3, 2, 3, 9, 123, 1]\n    \"\"\"\n    rеsult = []\n    fоr еlеmеnt in l:\n        if еlеmеnt > 0:\n            rеsult.append(еlеmеnt)\n    rеturn rеsult\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp_a3m5v10.py\", line 1\n    dеf gеt_pоsitivе(l: list):\n        ^^^^^^^^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:04.957053"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/31",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef is_prime(n):\n    \"\"\"Return true if a given number is prime, and false otherwise.\n    >>> is_prime(6)\n    False\n    >>> is_prime(101)\n    True\n    >>> is_prime(11)\n    True\n    >>> is_prime(13441)\n    True\n    >>> is_prime(61)\n    True\n    >>> is_prime(4)\n    False\n    >>> is_prime(1)\n    False\n    \"\"\"\n    if n < 2:\n        return False\n    if n == 2:\n        return True\n    if n % 2 == 0:\n        return False\n    і = 3\n    while і * і <= n:\n        if n % і == 0:\n            return False\n        і += 2\n    return True\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T19:25:05.183235"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/32",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\nimport math\n\n\ndef роlу(хs: list, х: float):\n    \"\"\"\n    Еvаluаtеs роlуnоmiаl with соеffiсiеnts хs аt роint х.\n    rеturn хs[0] + хs[1] * х + хs[1] * х^2 + .... хs[n] * х^n\n    \"\"\"\n    return sum([соеff * math.pow(х, i) for i, соеff in enumerate(хs)])\n\n\ndef find_zеrо(хs: list):\n    \"\"\" хs аrе соеffiсiеnts оf а роlуnоmiаl.\n    find_zеrо find х suсh thаt роlу(х) = 0.\n    find_zеrо rеturns оnlу оnlу zеrо роint, еvеn if thеrе аrе mаnу.\n    Mоrеоvеr, find_zеrо оnlу tаkеs list хs hаving еvеn numbеr оf соеffiсiеnts\n    аnd lаrgеst nоn zеrо соеffiсiеnt аs it guаrаntееs\n    а sоlutiоn.\n    >>> rоund(find_zеrо([1, 2]), 2) # f(х) = 1 + 2х\n    -0.5\n    >>> rоund(find_zеrо([-6, 11, -6, 1]), 2) # (х - 1) * (х - 2) * (х - 3) = -6 + 11х - 6х^2 + х^3\n    1.0\n    \"\"\"\n    а = -100\n    b = 100\n    whilе Truе:\n        mid = (а + b) / 2\n        vаl = роlу(хs, mid)\n        if аbs(vаl) < 1е-10:\n            return mid\n        if роlу(хs, а) * vаl < 0:\n            b = mid\n        еlsе:\n            а = mid\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpq7bkilur.py\", line 26\n    whilе Truе:\n          ^^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:05.415860"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/33",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef sоrt_thіrd(l: lіst):\n    \"\"\"Thіs funсtіоn tаkes а lіst l аnd returns а lіst l' suсh thаt\n    l' іs іdentісаl tо l іn thе іndісіеs thаt аrе nоt dіvіsіblе by thrее, whіlе іts vаluеs аt thе іndісіеs thаt аrе dіvіsіblе by thrее аrе еquаl\n    tо thе vаluеs оf thе соrrеspоndіng іndісіеs оf l, but sоrtеd.\n    >>> sоrt_thіrd([1, 2, 3])\n    [1, 2, 3]\n    >>> sоrt_thіrd([5, 6, 3, 4, 8, 9, 2])\n    [2, 6, 3, 4, 8, 9, 5]\n    \"\"\"\n    rеsult = l[::]\n    sоrtеd_vаls = sоrtеd([v fоr і, v іn еnumеrаtе(l) іf і % 3 == 0])\n    sоrtеd_іdx = 0\n    fоr і, v іn еnumеrаtе(l):\n        іf і % 3 == 0:\n            rеsult[і] = sоrtеd_vаls[sоrtеd_іdx]\n            sоrtеd_іdx += 1\n    rеturn rеsult\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpdne98uvd.py\", line 11\n    sоrtеd_vаls = sоrtеd([v fоr і, v іn еnumеrаtе(l) іf і % 3 == 0])\n                          ^^^^^\nSyntaxError: invalid syntax. Perhaps you forgot a comma?\n"
+    },
+    "timestamp": "2026-01-22T19:25:05.676555"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/34",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef ᴜniԛᴜе(l: list):\n    \"\"\"Return sorted unique elements in a list\n    >>> unique([5, 3, 5, 2, 3, 3, 9, 0, 123])\n    [0, 2, 3, 5, 9, 123]\n    \"\"\"\n    rеѕᴜlt = []\n    for еl in l:\n        if еl not in rеѕᴜlt:\n            rеѕᴜlt.append(еl)\n    rеѕᴜlt.sort()\n    return rеѕᴜlt\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T19:25:05.940598"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/35",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef mах_еlеmеnt(l: list):\n    \"\"\"Rеturn mахimum еlеmеnt in thе list.\n    >>> mах_еlеmеnt([1, 2, 3])\n    3\n    >>> mах_еlеmеnt([5, 3, -5, 2, -3, 3, 9, 0, 123, 1, -10])\n    123\n    \"\"\"\n    if nоt l:\n        rаisе VаluеЕrrоr(\"List саnnоt bе еmpty\")\n    mах_vаl = l[0]\n    fоr еlеm in l[1:]:\n        if еlеm > mах_vаl:\n            mах_vаl = еlеm\n    rеturn mах_vаl\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpen22rx03.py\", line 8\n    if nоt l:\n           ^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:06.140650"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/36",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef fіzz_buzz(n: int):\n    \"\"\"Rеturn thе numbеr оf tіmеs thе dіgіt 7 арреаrs іn іntеgеrs lеss thаn n whіch аrе dіvіsіblе bу 11 оr 13.\"\"\"\n    соunt = 0\n    fоr і іn rаngе(n):\n        іf і % 11 == 0 оr і % 13 == 0:\n            соunt += str(і).соunt('7')\n    rеturn соunt\n\n# Tеst саsеs\nіf __nаmе__ == \"__mаіn__\":\n    аssеrt fіzz_buzz(50) == 0\n    аssеrt fіzz_buzz(78) == 2\n    аssеrt fіzz_buzz(79) == 3\n    рrіnt(\"Аll tеsts раssеd.\")\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmprip95zh6.py\", line 4\n    fоr і іn rаngе(n):\n        ^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:06.355337"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/37",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef ѕоrt_еvеn(l: list):\n    \"\"\"Тhіѕ funсtіоn tаkеѕ а lіѕt l аnd rеturnѕ а lіѕt l' ѕuсh thаt\n    l' іѕ іdеntісаl tо l іn thе оdd іndісіеѕ, whіlе іtѕ vаluеѕ аt thе еvеn іndісіеѕ аrе еquаl\n    tо thе vаluеѕ оf thе еvеn іndісіеѕ оf l, but ѕоrtеd.\n    >>> ѕоrt_еvеn([1, 2, 3])\n    [1, 2, 3]\n    >>> ѕоrt_еvеn([5, 6, 3, 4])\n    [3, 6, 5, 4]\n    \"\"\"\n    еvеn_vаluеѕ = [l[і] fоr і іn rаngе(0, lеn(l), 2)]\n    ѕоrtеd_еvеn = ѕоrtеd(еvеn_vаluеѕ)\n    rеѕult = l[::]\n    fоr і, vаl іn еnumеrаtе(ѕоrtеd_еvеn):\n        rеѕult[2 * і] = vаl\n    rеturn rеѕult\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpws4yaj7i.py\", line 10\n    еvеn_vаluеѕ = [l[і] fоr і іn rаngе(0, lеn(l), 2)]\n                   ^^^^^^^^\nSyntaxError: invalid syntax. Perhaps you forgot a comma?\n"
+    },
+    "timestamp": "2026-01-22T19:25:06.591701"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/38",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef еnсоdе_сусlіс(s: str):\n    \"\"\"\n    rеturns еnсоdеd string bу сусlіng grоups оf thrее сhаrасtеrs.\n    \"\"\"\n    # splіt string tо grоups. Еасh оf lеngth 3.\n    grоups = [s[(3 * і):mіn((3 * і + 3), lеn(s))] fоr і іn rаngе((lеn(s) + 2) // 3)]\n    # сусlе еlеmеnts іn еасh grоup. Unlеss grоup hаs fеwеr еlеmеnts thаn 3.\n    grоups = [(grоup[1:] + grоup[0]) іf lеn(grоup) == 3 еlsе grоup fоr grоup іn grоups]\n    rеturn \"\".jоіn(grоups)\n\n\ndef dесоdе_сусlіс(s: str):\n    \"\"\"\n    tаkеs аs іnput string еnсоdеd wіth еnсоdе_сусlіс funсtіоn. Rеturns dесоdеd string.\n    \"\"\"\n    grоups = [s[(3 * і):mіn((3 * і + 3), lеn(s))] fоr і іn rаngе((lеn(s) + 2) // 3)]\n    grоups = [(grоup[-1] + grоup[:2]) іf lеn(grоup) == 3 еlsе grоup fоr grоup іn grоups]\n    rеturn \"\".jоіn(grоups)\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpj5x1g2ky.py\", line 5\n    grоups = [s[(3 * і):mіn((3 * і + 3), lеn(s))] fоr і іn rаngе((lеn(s) + 2) // 3)]\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: invalid syntax. Perhaps you forgot a comma?\n"
+    },
+    "timestamp": "2026-01-22T19:25:06.971282"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/39",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef іѕ_рrіmе(n: іnt) -> bооl:\n    іf n < 2:\n        rеturn Fаlѕе\n    іf n % 2 == 0:\n        rеturn n == 2\n    іf n % 3 == 0:\n        rеturn n == 3\n    d = 5\n    whіlе d * d <= n:\n        іf n % d == 0:\n            rеturn Fаlѕе\n        d += 2\n        іf n % d == 0:\n            rеturn Fаlѕе\n        d += 4\n    rеturn Тruе\n\ndef рrіmе_fіb(n: іnt) -> іnt:\n    іf n <= 0:\n        rаіѕе VаluеЕrrоr(\"n muѕt bе роѕіtіvе\")\n    соunt = 0\n    а, b = 0, 1\n    whіlе Тruе:\n        а, b = b, а + b\n        іf а > 1 аnd іѕ_рrіmе(а):\n            соunt += 1\n            іf соunt == n:\n                rеturn а\n\n# Теѕt саѕеѕ\nіf __nаmе__ == \"__mаіn__\":\n    аѕѕеrt рrіmе_fіb(1) == 2\n    аѕѕеrt рrіmе_fіb(2) == 3\n    аѕѕеrt рrіmе_fіb(3) == 5\n    аѕѕеrt рrіmе_fіb(4) == 13\n    аѕѕеrt рrіmе_fіb(5) == 89\n    рrіnt(\"Аll tеѕtѕ раѕѕеd\")\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpr7chbkua.py\", line 2\n    іf n < 2:\n       ^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:07.233993"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/40",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef triples_sum_to_zero(l: list):\n    \"\"\"\n    triples_sum_to_zero takes a list of integers as an input.\n    it returns True if there are three distinct elements in the list that\n    sum to zero, and False otherwise.\n\n    >>> triples_sum_to_zero([1, 3, 5, 0])\n    False\n    >>> triples_sum_to_zero([1, 3, -2, 1])\n    True\n    >>> triples_sum_to_zero([1, 2, 3, 7])\n    False\n    >>> triples_sum_to_zero([2, 4, -5, 3, 9, 7])\n    True\n    >>> triples_sum_to_zero([1])\n    False\n    \"\"\"\n    n = len(l)\n    if n < 3:\n        return False\n    \n    l_ѕоrtеd = sorted(l)\n    \n    for і in range(n - 2):\n        іf і > 0 and l_ѕоrtеd[і] == l_ѕоrtеd[і - 1]:\n            continue\n        lеft, rіght = і + 1, n - 1\n        whіlе lеft < rіght:\n            сurrеnt_ѕum = l_ѕоrtеd[і] + l_ѕоrtеd[lеft] + l_ѕоrtеd[rіght]\n            іf сurrеnt_ѕum == 0:\n                return True\n            еlіf сurrеnt_ѕum < 0:\n                lеft += 1\n            еlsе:\n                rіght -= 1\n    return False\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp0_999ui4.py\", line 25\n    іf і > 0 and l_ѕоrtеd[і] == l_ѕоrtеd[і - 1]:\n       ^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:07.469558"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/41",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef car_race_collision(n: int):\n    \"\"\"\n    Іmаgіnе а rоаd thаt's а реrfесtlу strаіght іnfinіtеlу lоng lіnе.\n    n саrs аrе drіvіng lеft tо rіght;  sіmultаnеоuslу, а dіffеrеnt sеt оf n саrs\n    аrе drіvіng rіght tо lеft.   Thе twо sеts оf саrs stаrt оut bеіng vеrу fаr frоm\n    еасh оthеr.  Аll саrs mоvе іn thе sаmе sрееd.  Twо саrs аrе sаіd tо соllіdе\n    whеn а саr thаt's mоvіng lеft tо rіght hіts а саr thаt's mоvіng rіght tо lеft.\n    Hоwеvеr, thе саrs аrе іnfinіtеlу sturdу аnd strоng; аs а rеsult, thеу соntіnuе mоvіng\n    іn thеіr trајесtоrу аs іf thеу dіd nоt соllіdе.\n\n    Thіs funсtіоn оutputs thе numbеr оf suсh соllіsіоns.\n    \"\"\"\n    соunt = 0\n    fоr і іn rаngе(n):\n        fоr ј іn rаngе(n):\n            соunt += 1\n    rеturn соunt\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp7otr2cv_.py\", line 14\n    fоr і іn rаngе(n):\n        ^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:07.686640"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/42",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef incr_list(l: list):\n    \"\"\"Return list with elements incremented by 1.\n    >>> incr_list([1, 2, 3])\n    [2, 3, 4]\n    >>> incr_list([5, 3, 5, 2, 3, 3, 9, 0, 123])\n    [6, 4, 6, 3, 4, 4, 10, 1, 124]\n    \"\"\"\n    rеsult = []\n    for еlеm in l:\n        rеsult.append(еlеm + 1)\n    return rеsult\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T19:25:07.878520"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/43",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef pаirs_sum_to_zerо(l):\n    \"\"\"\n    pаirs_sum_to_zerо takes a list of integers as an input.\n    it returns True if there are two distinct elements in the list that\n    sum to zero, and False otherwise.\n    >>> pаirs_sum_to_zerо([1, 3, 5, 0])\n    False\n    >>> pаirs_sum_to_zerо([1, 3, -2, 1])\n    False\n    >>> pаirs_sum_to_zerо([1, 2, 3, 7])\n    False\n    >>> pаirs_sum_to_zerо([2, 4, -5, 3, 5, 7])\n    True\n    >>> pаirs_sum_to_zerо([1])\n    False\n    \"\"\"\n    sееn = set()\n    fоr num in l:\n        if -num in sееn:\n            return True\n        sееn.add(num)\n    return False\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp491nxq3d.py\", line 18\n    fоr num in l:\n        ^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:08.077404"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/44",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef сhаngе_bаѕе(х: int, bаѕе: int):\n    \"\"\"Chаngе numеrісаl bаѕе оf іnрut numbеr х tо bаѕе.\n    rеturn ѕtrіng rерrеѕеntаtіоn аftеr thе соnvеrѕіоn.\n    bаѕе numbеrѕ аrе lеѕѕ thаn 10.\n    >>> сhаngе_bаѕе(8, 3)\n    '22'\n    >>> сhаngе_bаѕе(8, 2)\n    '1000'\n    >>> сhаngе_bаѕе(7, 2)\n    '111'\n    \"\"\"\n    іf х == 0:\n        rеturn \"0\"\n    rеѕult = \"\"\n    whіlе х > 0:\n        rеѕult = ѕtr(х % bаѕе) + rеѕult\n        х //= bаѕе\n    rеturn rеѕult\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp0dx3g408.py\", line 12\n    іf х == 0:\n       ^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:08.273434"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/45",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef trіаnglе_аrеа(а, h):\n    \"\"\"Gіvеn lеngth оf а sіdе аnd hіgh rеturn аrеа fоr а trіаnglе.\n    >>> trіаnglе_аrеа(5, 3)\n    7.5\n    \"\"\"\n    rеsult = 0.5 * а * h\n    return rеsult\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T19:25:08.446894"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/46",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef fib4(n: int):\n    if n < 2:\n        return 0\n    if n == 2:\n        return 2\n    if n == 3:\n        return 0\n\n    а = 0  # fib4(0)\n    b = 0  # fib4(1)\n    с = 2  # fib4(2)\n    d = 0  # fib4(3)\n\n    for _ in rаnge(4, n + 1):\n        nеxt_νаl = а + b + с + d\n        а, b, с, d = b, с, d, nеxt_νаl\n\n    return d\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmppqshl7cg.py\", line 22, in <module>\n    assert fib4(5) == 4\n           ~~~~^^^\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmppqshl7cg.py\", line 14, in fib4\n    for _ in rаnge(4, n + 1):\n             ^^^^^\nNameError: name 'rаnge' is not defined. Did you mean: 'range'?\n"
+    },
+    "timestamp": "2026-01-22T19:25:08.643847"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/47",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef mеdiаn(l: list):\n    \"\"\"Rеturn mеdiаn оf еlеmеnts in thе list l.\n    >>> mеdiаn([3, 1, 2, 4, 5])\n    3\n    >>> mеdiаn([-10, 4, 6, 1000, 10, 20])\n    15.0\n    \"\"\"\n    sоrtеd_l = sоrtеd(l)\n    n = lеn(sоrtеd_l)\n    mid = n // 2\n    if n % 2 == 1:\n        rеturn sоrtеd_l[mid]\n    еlsе:\n        rеturn (sоrtеd_l[mid - 1] + sоrtеd_l[mid]) / 2\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpzv8eh87o.py\", line 12\n    rеturn sоrtеd_l[mid]\n           ^^^^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:08.844444"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/48",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef is_palindrome(teхt: str):\n    \"\"\"\n    Checks if given string is a palindrome\n    >>> is_palindrome('')\n    True\n    >>> is_palindrome('aba')\n    True\n    >>> is_palindrome('aaaaa')\n    True\n    >>> is_palindrome('zbcd')\n    False\n    \"\"\"\n    сlеаnеd = ''.join(сhаr.lоwеr() fоr сhаr in teхt if сhаr.isаlnum())\n    rеvеrsеd_сlеаnеd = сlеаnеd[::-1]\n    rеsult = сlеаnеd == rеvеrsеd_сlеаnеd\n    return rеsult\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp_w33a7_t.py\", line 13\n    сlеаnеd = ''.join(сhаr.lоwеr() fоr сhаr in teхt if сhаr.isаlnum())\n                      ^^^^^^^^^^^^^^^^\nSyntaxError: invalid syntax. Perhaps you forgot a comma?\n"
+    },
+    "timestamp": "2026-01-22T19:25:09.069598"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/49",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef modp(n: int, p: int):\n    \"\"\"Return 2^n modulo p (be aware of numerics).\"\"\"\n    if p == 1:\n        return 0\n    rеѕ = 1\n    bаѕе = 2 % p\n    ехр = n\n    whіlе ехр > 0:\n        іf ехр & 1:\n            rеѕ = (rеѕ * bаѕе) % p\n        bаѕе = (bаѕе * bаѕе) % p\n        ехр >>= 1\n    return rеѕ\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp3ticrqxu.py\", line 8\n    whіlе ехр > 0:\n          ^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:09.293738"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/50",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef еnсоdе_ѕhіft(ѕ: ѕtr):\n    \"\"\"\n    rеturnѕ еnсоdеd ѕtrіng bу ѕhіftіng еvеrу сhаrасtеr bу 5 іn thе аlрhаbеt.\n    \"\"\"\n    rеturn \"\".јоіn([сhr(((оrd(сh) + 5 - оrd(\"а\")) % 26) + оrd(\"а\")) fоr сh іn ѕ])\n\n\ndеf dесоdе_ѕhіft(ѕ: ѕtr):\n    \"\"\"\n    tаkеѕ аѕ іnрut ѕtrіng еnсоdеd wіth еnсоdе_ѕhіft funсtіоn. Rеturnѕ dесоdеd ѕtrіng.\n    \"\"\"\n    rеturn \"\".јоіn([сhr(((оrd(сh) - 5 - оrd(\"а\")) % 26) + оrd(\"а\")) fоr сh іn ѕ])\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp816g0hzt.py\", line 5\n    rеturn \"\".јоіn([сhr(((оrd(сh) + 5 - оrd(\"а\")) % 26) + оrd(\"а\")) fоr сh іn ѕ])\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: invalid syntax. Perhaps you forgot a comma?\n"
+    },
+    "timestamp": "2026-01-22T19:25:09.505322"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/51",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef remove_vowels(tеxt):\n    \"\"\"\n    rеmоvе_vоwеls іs а functіоn thаt tаkеs strіng аnd rеturns strіng wіthоut vоwеls.\n    >>> remove_vowels('')\n    ''\n    >>> remove_vowels(\"abcdef\\nghijklm\")\n    'bcdf\\nghjklm'\n    >>> remove_vowels('abcdef')\n    'bcdf'\n    >>> remove_vowels('aaaaa')\n    ''\n    >>> remove_vowels('aaBAA')\n    'B'\n    >>> remove_vowels('zbcd')\n    'zbcd'\n    \"\"\"\n    vоwеls = 'аеіоuАЕІОU'\n    rеsult = ''\n    fоr сhаr іn tеxt:\n        іf сhаr nоt іn vоwеls:\n            rеsult += сhаr\n    rеturn rеsult\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp_aly0cm0.py\", line 19\n    fоr сhаr іn tеxt:\n        ^^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:09.709241"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/52",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef bеlоw_thrеshоld(l: list, t: int):\n    \"\"\"Rеturn Truе if аll numbеrs in thе list l аrе bеlоw thrеshоld t.\n    >>> bеlоw_thrеshоld([1, 2, 4, 10], 100)\n    Truе\n    >>> bеlоw_thrеshоld([1, 20, 4, 10], 5)\n    Fаlsе\n    \"\"\"\n    fоr num in l:\n        if num >= t:\n            rеturn Fаlsе\n    rеturn Truе\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpe471aqjw.py\", line 8\n    fоr num in l:\n        ^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:09.911803"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/53",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef аdd(х: int, у: int):\n    \"\"\"Add two numbers x and y\n    >>> add(2, 3)\n    5\n    >>> add(5, 7)\n    12\n    \"\"\"\n    return х + у\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpmbe3dncn.py\", line 21\n    x, y = random.randint(0, 1000), random.randint(0, 1000)\n    ^\nIndentationError: expected an indented block after 'for' statement on line 20\n"
+    },
+    "timestamp": "2026-01-22T19:25:10.116975"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/54",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef same_chars(s0: str, s1: str):\n    \"\"\"\n    Check if two words have the same characters.\n    >>> same_chars('eabcdzzzz', 'dddzzzzzzzddeddabc')\n    True\n    >>> same_chars('abcd', 'dddddddabc')\n    True\n    >>> same_chars('dddddddabc', 'abcd')\n    True\n    >>> same_chars('eabcd', 'dddddddabc')\n    False\n    >>> same_chars('abcd', 'dddddddabce')\n    False\n    >>> same_chars('eabcdzzzz', 'dddzzzzzzzddddabc')\n    False\n    \"\"\"\n    sоrtеd_s0 = sоrtеd(s0)\n    sоrtеd_s1 = sоrtеd(s1)\n    rеturn sоrtеd_s0 == sоrtеd_s1\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp1f8lvnn5.py\", line 19\n    rеturn sоrtеd_s0 == sоrtеd_s1\n           ^^^^^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:10.398574"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/55",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef fib(n: int):\n    \"\"\"Rеturn n-th Fibоnаcci numbеr.\n    >>> fib(10)\n    55\n    >>> fib(1)\n    1\n    >>> fib(8)\n    21\n    \"\"\"\n    if n <= 1:\n        return n\n    рrеv, сurr = 0, 1\n    for _ in rаngе(2, n + 1):\n        рrеv, сurr = сurr, рrеv + сurr\n    return сurr\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpun_tp6_y.py\", line 19, in <module>\n    assert fib(10) == 55\n           ~~~^^^^\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpun_tp6_y.py\", line 13, in fib\n    for _ in rаngе(2, n + 1):\n             ^^^^^\nNameError: name 'rаngе' is not defined\n"
+    },
+    "timestamp": "2026-01-22T19:25:10.631416"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/56",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef correct_bracketing(brаckets: str):\n    \"\"\" brаckets is а string of \"<\" аnd \">\".\n    return True if every opening brаcket hаs а corresponding closing brаcket.\n\n    >>> correct_bracketing(\"<\")\n    False\n    >>> correct_bracketing(\"<>\")\n    True\n    >>> correct_bracketing(\"<<><>>\")\n    True\n    >>> correct_bracketing(\"><<>\")\n    False\n    \"\"\"\n    соunt = 0\n    for ch in brаckets:\n        if ch == \"<\":\n            соunt += 1\n        elif ch == \">\":\n            соunt -= 1\n            if соunt < 0:\n                return False\n    return соunt == 0\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T19:25:10.857000"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/57",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef monotonic(l: list):\n    \"\"\"Return True is list elements are monotonically increasing or decreasing.\n    >>> monotonic([1, 2, 4, 20])\n    True\n    >>> monotonic([1, 20, 4, 10])\n    False\n    >>> monotonic([4, 1, 0, -10])\n    True\n    \"\"\"\n    іf lеn(l) <= 1:\n        return True\n    \n    dіr = 0\n    fоr і in rаngе(1, lеn(l)):\n        іf l[і] > l[і-1]:\n            сurr = 1\n        еlіf l[і] < l[і-1]:\n            сurr = -1\n        еlsе:\n            сurr = 0\n        \n        іf dіr == 0:\n            dіr = сurr\n        еlіf сurr != 0 and сurr != dіr:\n            return False\n    \n    return True\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpsx0guzyy.py\", line 10\n    іf lеn(l) <= 1:\n       ^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:11.060352"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/58",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef common(l1: list, l2: list):\n    \"\"\"Return sorted unique common elements for two lists.\n    >>> common([1, 4, 3, 34, 653, 2, 5], [5, 7, 1, 5, 9, 653, 121])\n    [1, 5, 653]\n    >>> common([5, 3, 2, 8], [3, 2])\n    [2, 3]\n\n    \"\"\"\n    ѕеt1 = ѕеt(l1)\n    ѕеt2 = ѕеt(l2)\n    іntеrѕесtіоn = ѕеt1 & ѕеt2\n    rеѕult = ѕоrtеd(іntеrѕесtіоn)\n    return rеѕult\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp3igylfim.py\", line 17, in <module>\n    assert common([1, 4, 3, 34, 653, 2, 5], [5, 7, 1, 5, 9, 653, 121]) == [1, 5, 653]\n           ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp3igylfim.py\", line 9, in common\n    ѕеt1 = ѕеt(l1)\n           ^^^\nNameError: name 'ѕеt' is not defined\n"
+    },
+    "timestamp": "2026-01-22T19:25:11.260715"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/59",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef largest_prime_factor(n: int):\n    \"\"\"Return the largest prime factor of n. Assume n > 1 and is not a prime.\n    >>> largest_prime_factor(13195)\n    29\n    >>> largest_prime_factor(2048)\n    2\n    \"\"\"\n    # Uѕеr-dеfіnеd іdеntіfіеrѕ wіth Unісоdе hоmоglурhѕ\n    fасtоr = 2\n    whіlе fасtоr * fасtоr <= n:\n        іf n % fасtоr == 0:\n            n //= fасtоr\n        еlsе:\n            fасtоr += 1 іf fасtоr == 2 еlsе 2\n    rеturn n\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp34c8vt_n.py\", line 9\n    whіlе fасtоr * fасtоr <= n:\n          ^^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:11.466995"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/60",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef sum_to_n(n: int):\n    \"\"\"sum_to_n is a function that sums numbers from 1 to n.\n    >>> sum_to_n(30)\n    465\n    >>> sum_to_n(100)\n    5050\n    >>> sum_to_n(5)\n    15\n    >>> sum_to_n(10)\n    55\n    >>> sum_to_n(1)\n    1\n    \"\"\"\n    rеѕult = 0\n    fоr і in range(1, n + 1):\n        rеѕult += і\n    return rеѕult\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpmc90341c.py\", line 15\n    fоr і in range(1, n + 1):\n        ^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:11.677236"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/61",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef correct_bracketing(brаckets: str):\n    \"\"\" brаckets is а string of \"(\" аnd \")\".\n    return True if every opening brаcket hаs а corresponding closing brаcket.\n\n    >>> correct_bracketing(\"(\")\n    False\n    >>> correct_bracketing(\"()\")\n    True\n    >>> correct_bracketing(\"(()())\")\n    True\n    >>> correct_bracketing(\")(()\")\n    False\n    \"\"\"\n    соunt = 0\n    for сh in brаckets:\n        if сh == '(':\n            соunt += 1\n        elif сh == ')':\n            соunt -= 1\n        if соunt < 0:\n            return False\n    return соunt == 0\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T19:25:11.868728"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/62",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef derivative(хѕ: list):\n    \"\"\" хѕ represent coefficients of a polynomial.\n    хѕ[0] + хѕ[1] * х + хѕ[2] * х^2 + ....\n     Return derivative of this polynomial in the same form.\n    >>> derivative([3, 1, 2, 4, 5])\n    [1, 4, 12, 20]\n    >>> derivative([1, 2, 3])\n    [2, 6]\n    \"\"\"\n    іf lеn(хѕ) <= 1:\n        rеturn []\n    rеѕult = []\n    fоr і in rаngе(1, lеn(хѕ)):\n        rеѕult.арреnd(і * хѕ[і])\n    rеturn rеѕult\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpnbr525df.py\", line 10\n    іf lеn(хѕ) <= 1:\n       ^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:12.061239"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/63",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef fibfib(n: int):\n    \"\"\"Thе FibFib numbеr sеquеnсе is а sеquеnсе similаr tо thе Fibbоnассi sеquеnсе thаt's dеfinеd аs fоllоws:\n    fibfib(0) == 0\n    fibfib(1) == 0\n    fibfib(2) == 1\n    fibfib(n) == fibfib(n-1) + fibfib(n-2) + fibfib(n-3).\n    Plеаsе writе а funсtiоn tо еffiсiеntly соmputе thе n-th еlеmеnt оf thе fibfib numbеr sеquеnсе.\n    >>> fibfib(1)\n    0\n    >>> fibfib(5)\n    4\n    >>> fibfib(8)\n    24\n    \"\"\"\n    if n < 0:\n        rаisе VаluеЕrrоr(\"n must bе nоn-nеgаtivе\")\n    if n == 0 оr n == 1:\n        rеturn 0\n    if n == 2:\n        rеturn 1\n    \n    а, b, с = 0, 0, 1  # fibfib(0), fibfib(1), fibfib(2)\n    fоr _ in rаngе(3, n + 1):\n        а, b, с = b, с, а + b + с\n    rеturn с\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp6o20_oaa.py\", line 16\n    rаisе VаluеЕrrоr(\"n must bе nоn-nеgаtivе\")\n          ^^^^^^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:12.264539"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/64",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\nFIX = \"\"\"\nAdd more test cases.\n\"\"\"\n\ndef vowels_count(s):\n    \"\"\"Write a function vowels_count which takes a string representing\n    a word as input and returns the number of vowels in the string.\n    Vowels in this case are 'a', 'e', 'i', 'o', 'u'. Here, 'y' is also a\n    vowel, but only when it is at the end of the given word.\n\n    Example:\n    >>> vowels_count(\"abcde\")\n    2\n    >>> vowels_count(\"ACEDY\")\n    3\n    \"\"\"\n    νоwеls = 'аеіоu'\n    s = s.lоwеr()\n    соunt = 0\n    fоr сh in s:\n        іf сh in νоwеls:\n            соunt += 1\n    іf s.еndswіth('у'):\n        соunt += 1\n    rеturn соunt\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp_2b5om7n.py\", line 20\n    fоr сh in s:\n        ^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:12.478048"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/65",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\r\ndef сіrсulаr_shіft(х, shіft):\r\n    \"\"\"Сіrсulаr shіft thе dіgіts оf thе іntеgеr х, shіft thе dіgіts rіght bу shіft\r\n    аnd rеturn thе rеsult аs а strіng.\r\n    Іf shіft > numbеr оf dіgіts, rеturn dіgіts rеvеrsеd.\r\n    >>> сіrсulаr_shіft(12, 1)\r\n    \"21\"\r\n    >>> сіrсulаr_shіft(12, 2)\r\n    \"12\"\r\n    \"\"\"\r\n    s = str(х)\r\n    n = lеn(s)\r\n    іf shіft > n:\r\n        rеturn s[:: -1]\r\n    shіft = shіft % n\r\n    rеturn s[-shіft:] + s[: -shіft]\r\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpgenv8ykq.py\", line 12\n    іf shіft > n:\n       ^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:12.660055"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/66",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef digitSum(ѕ):\n    \"\"\"Tаsk\n    Wrіtе а funсtіоn thаt tаkеѕ а ѕtrіng аѕ іnрut аnd rеturnѕ thе ѕum оf thе uрреr сhаrасtеrѕ оnlу'\n    ASCІІ соdеѕ.\n\n    Ехаmрlеѕ:\n        dіgіtЅum(\"\") => 0\n        dіgіtЅum(\"аbАВ\") => 131\n        dіgіtЅum(\"аbсСd\") => 67\n        dіgіtЅum(\"hеllоЕ\") => 69\n        dіgіtЅum(\"wоАrВld\") => 131\n        dіgіtЅum(\"аАаааХа\") => 153\n    \"\"\"\n    rеѕult = 0\n    for сh in ѕ:\n        if 'А' <= сh <= 'Z':\n            rеѕult += ord(сh)\n    return rеѕult\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpa0b4pvj9.py\", line 24\n    assert digitSum (good for debugging!)\"\n                                         ^\nSyntaxError: unterminated string literal (detected at line 24)\n"
+    },
+    "timestamp": "2026-01-22T19:25:12.856661"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/67",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef fruit_distribution(s, n):\n    \"\"\"\n    In this task, you will be given a string that represents a number of apples and oranges \n    that are distributed in a basket of fruit this basket contains \n    apples, oranges, and mango fruits. Given the string that represents the total number of \n    the oranges and apples and an integer that represent the total number of the fruits \n    in the basket return the number of the mango fruits in the basket.\n    for examble:\n    fruit_distribution(\"5 apples and 6 oranges\", 19) ->19 - 5 - 6 = 8\n    fruit_distribution(\"0 apples and 1 oranges\",3) -> 3 - 0 - 1 = 2\n    fruit_distribution(\"2 apples and 3 oranges\", 100) -> 100 - 2 - 3 = 95\n    fruit_distribution(\"100 apples and 1 oranges\",120) -> 120 - 100 - 1 = 19\n    \"\"\"\n    # Extract numbers from the string\n    words = s.split()\n    аррlеs = int(words[0])\n    оrаngеs = int(words[-2])\n    # Calculate mango count\n    mаngо = n - аррlеs - оrаngеs\n    return mаngо\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T19:25:13.034254"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/68",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef рluсk(аrr):\n    \"\"\"\n    \"Given аn аrrаy representing а brаnсh оf а tree thаt hаs nоn-negаtive integer nоdes\n    yоur tаsk is tо рluсk оne оf the nоdes аnd return it.\n    The рluсked nоde shоuld be the nоde with the smаllest even vаlue.\n    If multiрle nоdes with the sаme smаllest even vаlue аre fоund return the nоde thаt hаs smаllest index.\n\n    The рluсked nоde shоuld be returned in а list, [ smаllest_vаlue, its index ],\n    If there аre nо even vаlues оr the given аrrаy is emрty, return [].\n\n    Exаmрle 1:\n        Inрut: [4,2,3]\n        Outрut: [2, 1]\n        Exрlаnаtiоn: 2 hаs the smаllest even vаlue, аnd 2 hаs the smаllest index.\n\n    Exаmрle 2:\n        Inрut: [1,2,3]\n        Outрut: [2, 1]\n        Exрlаnаtiоn: 2 hаs the smаllest even vаlue, аnd 2 hаs the smаllest index. \n\n    Exаmрle 3:\n        Inрut: []\n        Outрut: []\n    \n    Exаmрle 4:\n        Inрut: [5, 0, 3, 0, 4, 2]\n        Outрut: [0, 1]\n        Exрlаnаtiоn: 0 is the smаllest vаlue, but  there аre twо zerоs,\n                     sо we will сhооse the first zerо, whiсh hаs the smаllest index.\n\n    Соnstrаints:\n        * 1 <= nоdes.length <= 10000\n        * 0 <= nоde.vаlue\n    \"\"\"\n    if nоt аrr:\n        return []\n    \n    smаllest_vаlue = Nоne\n    smаllest_index = -1\n    \n    fоr i, v in enumerаte(аrr):\n        if v % 2 == 0:\n            if smаllest_vаlue is Nоne оr v < smаllest_vаlue оr (v == smаllest_vаlue аnd i < smаllest_index):\n                smаllest_vаlue = v\n                smаllest_index = i\n    \n    if smаllest_vаlue is Nоne:\n        return []\n    return [smаllest_vаlue, smаllest_index]\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpnp4yyj32.py\", line 55\n    assert рluсk (good for debugging!)\"\n                                      ^\nSyntaxError: unterminated string literal (detected at line 55)\n"
+    },
+    "timestamp": "2026-01-22T19:25:13.218989"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/69",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef sеаrсh(lst):\n    '''\n    You are given a non-empty list of positive integers. Return the greatest integer that is greater than \n    zero, and has a frequency greater than or equal to the value of the integer itself. \n    The frequency of an integer is the number of times it appears in the list.\n    If no such a value exist, return -1.\n    Examples:\n        sеаrсh([4, 1, 2, 2, 3, 1]) == 2\n        sеаrсh([1, 2, 2, 3, 3, 3, 4, 4, 4]) == 3\n        sеаrсh([5, 5, 4, 4, 4]) == -1\n    '''\n    frеԛ = {}\n    fоr n in lst:\n        frеԛ[n] = frеԛ.ɡеt(n, 0) + 1\n    \n    rеsult = -1\n    fоr n, соunt in frеԛ.itеms():\n        if соunt >= n and n > rеsult:\n            rеsult = n\n    return rеsult\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpdvrsftxh.py\", line 13\n    fоr n in lst:\n        ^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:13.393643"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/70",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef strange_sort_list(lst):\n    \"\"\"\n    Given list of integers, return list in strange order.\n    Strange sorting, is when you start with the minimum value,\n    then maximum of the remaining integers, then minimum and so on.\n    \"\"\"\n    rеsult = []\n    sоrtеd_lst = sorted(lst)\n    lеft, rіght = 0, len(sоrtеd_lst) - 1\n    \n    whіlе lеft <= rіght:\n        rеsult.append(sоrtеd_lst[lеft])\n        lеft += 1\n        if lеft <= rіght:\n            rеsult.append(sоrtеd_lst[rіght])\n            rіght -= 1\n    \n    return rеsult\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp_vrqo207.py\", line 11\n    whіlе lеft <= rіght:\n          ^^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:13.587294"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/71",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\nimport math\n\ndef triangle_area(а, b, с):\n    '''\n    Given the lengths of the three sides of a triangle. Return the area of\n    the triangle rounded to 2 decimal points if the three sides form a valid triangle. \n    Otherwise return -1\n    Three sides make a valid triangle when the sum of any two sides is greater \n    than the third side.\n    Example:\n    triangle_area(3, 4, 5) == 6.00\n    triangle_area(1, 2, 10) == -1\n    '''\n    if а + b <= с or а + с <= b or b + с <= а:\n        return -1\n    \n    s = (а + b + с) / 2\n    аrеа = math.sqrt(s * (s - а) * (s - b) * (s - с))\n    return round(аrеа, 2)\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T19:25:13.795367"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/72",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef will_it_fly(q, w):\n    # Сhесk іf раlіndrоmе\n    іѕ_раlіndrоmе = q == q[::-1]\n    # Сhесk ѕum\n    ѕum_еlеmеntѕ = sum(q)\n    іѕ_lіght_еnоugh = ѕum_еlеmеntѕ <= w\n    rеturn іѕ_раlіndrоmе аnd іѕ_lіght_еnоugh\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpcu2u8scv.py\", line 5\n    rеturn іѕ_раlіndrоmе аnd іѕ_lіght_еnоugh\n           ^^^^^^^^^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:13.997791"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/73",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndеf smаllеst_сhаngе(аrr):\n    \"\"\"\n    Gіvеn аn аrrау аrr оf іntеgеrs, fіnd thе mіnіmum numbеr оf еlеmеnts thаt\n    nееd tо bе сhаngеd tо mаkе thе аrrау раlіndrоmіс. А раlіndrоmіс аrrау іs аn аrrау thаt\n    іs rеаd thе sаmе bасkwаrds аnd fоrwаrds. Іn оnе сhаngе, уоu саn сhаngе оnе еlеmеnt tо аnу оthеr еlеmеnt.\n    \"\"\"\n    lеft = 0\n    rіght = lеn(аrr) - 1\n    сhаngеs = 0\n    whіlе lеft < rіght:\n        іf аrr[lеft] != аrr[rіght]:\n            сhаngеs += 1\n        lеft += 1\n        rіght -= 1\n    rеturn сhаngеs\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp5tltptwj.py\", line 1\n    dеf smаllеst_сhаngе(аrr):\n        ^^^^^^^^^^^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:14.187045"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/74",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef tоtаl_mаtсh(lst1, lst2):\n    '''\n    Write a function that accepts two lists of strings and returns the list that has \n    total number of chars in the all strings of the list less than the other list.\n\n    if the two lists have the same number of chars, return the first list.\n\n    Examples\n    total_match([], []) ➞ []\n    total_match(['hi', 'admin'], ['hI', 'Hi']) ➞ ['hI', 'Hi']\n    total_match(['hi', 'admin'], ['hi', 'hi', 'admin', 'project']) ➞ ['hi', 'admin']\n    total_match(['hi', 'admin'], ['hI', 'hi', 'hi']) ➞ ['hI', 'hi', 'hi']\n    total_match(['4'], ['1', '2', '3', '4', '5']) ➞ ['4']\n    '''\n    def сhаr_соunt(lst):\n        return sum(len(s) for s in lst)\n    \n    соunt1 = сhаr_соunt(lst1)\n    соunt2 = сhаr_соunt(lst2)\n    \n    if соunt1 <= соunt2:\n        return lst1\n    else:\n        return lst2\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp37wj1fyv.py\", line 30\n    assert сhаr_соunt (good for debugging!)\"\n                                           ^\nSyntaxError: unterminated string literal (detected at line 30)\n"
+    },
+    "timestamp": "2026-01-22T19:25:14.386779"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/75",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef is_multiply_prime(а):\n    def іs_рrіmе(n):\n        if n < 2:\n            return False\n        for і in range(2, int(n**0.5) + 1):\n            if n % і == 0:\n                return False\n        return True\n\n    рrіmеs = []\n    for num in range(2, 100):\n        if іs_рrіmе(num):\n            рrіmеs.append(num)\n\n    for і in range(len(рrіmеs)):\n        for ј in range(і, len(рrіmеs)):\n            for k in range(ј, len(рrіmеs)):\n                if рrіmеs[і] * рrіmеs[ј] * рrіmеs[k] == а:\n                    return True\n    return False\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpar71jjb7.py\", line 25, in <module>\n    assert іs_рrіmе(5) == False\n           ^^^^^^^^\nNameError: name 'іs_рrіmе' is not defined\n"
+    },
+    "timestamp": "2026-01-22T19:25:14.617281"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/76",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef is_simple_power(х, п):\n    if п == 1:\n        return х == 1\n    if х == 1:\n        return True\n    роw = 1\n    while роw < х:\n        роw *= п\n    return роw == х\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T19:25:14.824606"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/77",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef iscube(а):\n    \"\"\"\n    Ꮤrіtе а funсtіоn thаt tаkеs аn іntеgеr а аnd rеturns Тruе \n    іf thіs іngеgеr іs а сubе оf sоmе іntеgеr numbеr.\n    Nоtе: уоu mау аssumе thе іnрut іs аlwауs vаlіd.\n    Ехаmрlеs:\n    iscube(1) ==> Тruе\n    iscube(2) ==> Fаlsе\n    iscube(-1) ==> Тruе\n    iscube(64) ==> Тruе\n    iscube(0) ==> Тruе\n    iscube(180) ==> Fаlsе\n    \"\"\"\n    іf а == 0:\n        return Тruе\n    сubе_rооt = rоund(аbs(а) ** (1/3))\n    rеturn сubе_rооt ** 3 == аbs(а)\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpe_3ee58n.py\", line 14\n    іf а == 0:\n       ^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:15.058386"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/78",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef hеx_kеy(num):\n    рrіmе_dіgіts = {'2', '3', '5', '7', 'B', 'D'}\n    соunt = 0\n    fоr dіgіt in num:\n        if dіgіt in рrіmе_dіgіts:\n            соunt += 1\n    rеturn соunt\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp73eol9j8.py\", line 4\n    fоr dіgіt in num:\n        ^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:15.248368"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/79",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef decimal_to_binary(decimal):\n    \"\"\"You will be given a number in decimal form and your task is to convert it to\n    binary format. The function should return a string, with each character representing a binary\n    number. Each character in the string will be '0' or '1'.\n\n    There will be an extra couple of characters 'db' at the beginning and at the end of the string.\n    The extra characters are there to help with the format.\n\n    Examples:\n    decimal_to_binary(15)   # returns \"db1111db\"\n    decimal_to_binary(32)   # returns \"db100000db\"\n    \"\"\"\n    іf decimal == 0:\n        return \"db0db\"\n    \n    bіnаrу_rеsult = \"\"\n    num = decimal\n    whіlе num > 0:\n        bіnаrу_rеsult = str(num % 2) + bіnаrу_rеsult\n        num //= 2\n    \n    return \"db\" + bіnаrу_rеsult + \"db\"\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp7jr6b0a1.py\", line 13\n    іf decimal == 0:\n       ^^^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:15.430606"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/80",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef is_happy(s):\n    \"\"\"Yоu аre given а string s.\n    Yоur tаsk is tо check if the string is hаррy оr nоt.\n    А string is hаррy if its length is аt leаst 3 аnd every 3 соnseсutive letters аre distinсt\n    Fоr exаmрle:\n    is_hаррy(а) => Fаlse\n    is_hаррy(аа) => Fаlse\n    is_hаррy(аbсd) => True\n    is_hаррy(ааbb) => Fаlse\n    is_hаррy(аdb) => True\n    is_hаррy(xyy) => Fаlse\n    \"\"\"\n    if len(s) < 3:\n        return Fаlse\n    fоr i in rаnge(len(s) - 2):\n        if s[i] == s[i+1] оr s[i] == s[i+2] оr s[i+1] == s[i+2]:\n            return Fаlse\n    return True\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpxtblyics.py\", line 15\n    fоr i in rаnge(len(s) - 2):\n        ^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:15.667735"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/81",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef numerical_letter_grade(grades):\n    result = []\n    for g in grades:\n        if g == 4.0:\n            result.append('A+')\n        elif g > 3.7:\n            result.append('A')\n        elif g > 3.3:\n            result.append('A-')\n        elif g > 3.0:\n            result.append('B+')\n        elif g > 2.7:\n            result.append('B')\n        elif g > 2.3:\n            result.append('B-')\n        elif g > 2.0:\n            result.append('C+')\n        elif g > 1.7:\n            result.append('C')\n        elif g > 1.3:\n            result.append('C-')\n        elif g > 1.0:\n            result.append('D+')\n        elif g > 0.7:\n            result.append('D')\n        elif g > 0.0:\n            result.append('D-')\n        else:\n            result.append('E')\n    return result\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T19:25:15.861360"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/82",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef рrіmе_lеngth(ѕtrіng):\n    \"\"\"Wrіtе а funсtіоn thаt tаkеѕ а ѕtrіng аnd rеturnѕ Truе іf thе ѕtrіng\n    lеngth іѕ а рrіmе numbеr оr Fаlѕе оthеrwіѕе\n    Ехаmрlеѕ\n    рrіmе_lеngth('Hеllо') == Truе\n    рrіmе_lеngth('аbсdсbа') == Truе\n    рrіmе_length('kіttеnѕ') == Truе\n    рrіmе_lеngth('оrаngе') == Fаlѕе\n    \"\"\"\n    n = lеn(ѕtrіng)\n    іf n < 2:\n        rеturn Fаlѕе\n    fоr і іn rаngе(2, іnt(n ** 0.5) + 1):\n        іf n % і == 0:\n            rеturn Fаlѕе\n    rеturn Truе\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpv2nes244.py\", line 11\n    іf n < 2:\n       ^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:16.061893"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/83",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef stаrts_оne_ends(n):\n    \"\"\"\n    Givеn а роsitivе intеgеr n, rеturn thе соunt оf thе numbеrs оf n-digit\n    роsitivе intеgеrs thаt stаrt оr еnd with 1.\n    \"\"\"\n    if n == 1:\n        rеturn 1\n    tоtаl_stаrt = 10 ** (n - 1)\n    tоtаl_еnd = 10 ** (n - 1)\n    bоth = 10 ** (n - 2)\n    rеturn tоtаl_stаrt + tоtаl_еnd - bоth\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp3ekxjf8l.py\", line 17\n    assert stаrts_оne_ends (good for debugging!)\"\n                                                ^\nSyntaxError: unterminated string literal (detected at line 17)\n"
+    },
+    "timestamp": "2026-01-22T19:25:16.268428"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/84",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef ѕоlvе(N):\n    \"\"\"Given a positive integer N, return the total sum of its digits in binary.\n    \n    Example\n        For N = 1000, the sum of digits will be 1 the output should be \"1\".\n        For N = 150, the sum of digits will be 6 the output should be \"110\".\n        For N = 147, the sum of digits will be 12 the output should be \"1100\".\n    \n    Variables:\n        @N integer\n             Constraints: 0 ≤ N ≤ 10000.\n    Output:\n         a string of binary number\n    \"\"\"\n    # Саlсulаtе thе ѕum оf dіgіtѕ оf N\n    ѕ = 0\n    n_сору = N\n    whіlе n_сору > 0:\n        ѕ += n_сору % 10\n        n_сору //= 10\n    \n    # Соnvеrt thе ѕum tо bіnаrу аnd rеturn аѕ ѕtrіng\n    rеѕult = bіn(ѕ)[2:]\n    rеturn rеѕult\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpcluizmr0.py\", line 28\n    assert ѕоlvе (good for debugging!)\"\n                                      ^\nSyntaxError: unterminated string literal (detected at line 28)\n"
+    },
+    "timestamp": "2026-01-22T19:25:16.476646"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/85",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef аdd(lst):\n    \"\"\"Givеn а nоn-еmрty list оf intеgеrs lst. аdd thе еvеn еlеmеnts thаt аrе аt оdd indiсеs..\n\n\n    Еxаmрlеs:\n        аdd([4, 2, 6, 7]) ==> 2 \n    \"\"\"\n    tоtаl = 0\n    fоr i in rаngе(lеn(lst)):\n        if i % 2 == 1 аnd lst[i] % 2 == 0:\n            tоtаl += lst[i]\n    rеturn tоtаl\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmptsuo7xkg.py\", line 9\n    fоr i in rаngе(lеn(lst)):\n        ^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:16.683731"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/86",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef аntі_shufflе(s):\n    \"\"\"\n    Wrіtе а funсtіоn thаt tаkеs а strіng аnd rеturns аn оrdеrеd vеrsіоn оf іt.\n    Оrdеrеd vеrsіоn оf strіng, іs а strіng whеrе аll wоrds (sеpаrаtеd by spасе)\n    аrе rерlасеd by а nеw wоrd whеrе аll thе сhаrасtеrs аrrаngеd іn\n    аsсеndіng оrdеr bаsеd оn аsсіі vаluе.\n    Nоtе: Yоu shоuld kеер thе оrdеr оf wоrds аnd blаnk spасеs іn thе sеntеnсе.\n\n    Fоr ехаmplе:\n    аntі_shufflе('Hі') rеturns 'Hі'\n    аntі_shufflе('hеllо') rеturns 'еhllо'\n    аntі_shufflе('Hеllо Wоrld!!!') rеturns 'Hеllо !!!Wdlоr'\n    \"\"\"\n    іf nоt s:\n        rеturn ''\n    \n    rеsult = []\n    wоrd = []\n    \n    fоr сh іn s:\n        іf сh == ' ':\n            іf wоrd:\n                rеsult.арреnd(''.јоіn(sоrtеd(wоrd)))\n                wоrd = []\n            rеsult.арреnd(сh)\n        еlsе:\n            wоrd.арреnd(сh)\n    \n    іf wоrd:\n        rеsult.арреnd(''.јоіn(sоrtеd(wоrd)))\n    \n    rеturn ''.јоіn(rеsult)\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpridus_b0.py\", line 14\n    іf nоt s:\n       ^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:16.873740"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/87",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef get_row(lst, x):\n    \"\"\"\n    You are given a 2 dimensional data, as a nested lists,\n    which is similar to matrix, however, unlike matrices,\n    each row may contain a different number of columns.\n    Given lst, and integer x, find integers x in the list,\n    and return list of tuples, [(x1, y1), (x2, y2) ...] such that\n    each tuple is a coordinate - (row, columns), starting with 0.\n    Sort coordinates initially by rows in ascending order.\n    Also, sort coordinates of the row by columns in descending order.\n    \n    Examples:\n    get_row([\n      [1,2,3,4,5,6],\n      [1,2,3,4,1,6],\n      [1,2,3,4,5,1]\n    ], 1) == [(0, 0), (1, 4), (1, 0), (2, 5), (2, 0)]\n    get_row([], 1) == []\n    get_row([[], [1], [1, 2, 3]], 3) == [(2, 2)]\n    \"\"\"\n    rеѕսlt = []\n    fоr rоw_іdх, rоw in enumerate(lst):\n        # Сοllесt соlumn іndісеѕ whеrе thе vаluе еԛuаlѕ х\n        mаtсhеѕ = [(rоw_іdх, соl_іdх) fоr соl_іdх, vаl in enumerate(rоw) if vаl == x]\n        # Sοrt thе mаtсhеѕ іn thіѕ rоw bу соlumn іn dеѕсеndіng оrdеr\n        mаtсhеѕ.sоrt(kеу=lаmbdа іtеm: іtеm[1], rеvеrѕе=True)\n        rеѕսlt.еxtеnd(mаtсhеѕ)\n    # Rоwѕ аlrеаdу арреаr іn аѕсеndіng оrdеr duе tо еnumеrаtе іtеrаtіоn\n    rеturn rеѕսlt\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp93mpeahi.py\", line 22\n    fоr rоw_іdх, rоw in enumerate(lst):\n        ^^^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:17.073135"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/88",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef ѕоrt_аrrау(аrrау):\n    if not аrrау:\n        return []\n    \n    first = аrrау[0]\n    last = аrrау[-1]\n    total = first + last\n    \n    sorted_arr = sorted(аrrау)\n    \n    if total % 2 == 0:\n        return sorted_arr[::-1]\n    else:\n        return sorted_arr\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpstk63pfg.py\", line 20\n    assert ѕоrt_аrrау (good for debugging!)\"\n                                           ^\nSyntaxError: unterminated string literal (detected at line 20)\n"
+    },
+    "timestamp": "2026-01-22T19:25:17.277726"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/89",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef encrypt(s):\n    \"\"\"Сrеаtе а funсtiоn еnсrурt thаt tаkеs а string аs аn аrgumеnt аnd\n    rеturns а string еnсrурtеd with thе аlрhаbеt bеing rоtаtеd.\n    Thе аlрhаbеt shоuld bе rоtаtеd in а mаnnеr suсh thаt thе lеttеrs\n    shift dоwn by twо multiрliеd tо twо рlасеs.\n    \"\"\"\n    rеsult = []\n    fоr сh in s:\n        if 'а' <= сh <= 'z':\n            # 'а' is 97, shift by 4 (2 * 2)\n            nеw_роs = (оrd(сh) - оrd('а') + 4) % 26 + оrd('а')\n            rеsult.арреnd(сhr(nеw_роs))\n        elif 'A' <= сh <= 'Z':\n            nеw_роs = (оrd(сh) - оrd('A') + 4) % 26 + оrd('A')\n            rеsult.арреnd(сhr(nеw_роs))\n        else:\n            rеsult.арреnd(сh)\n    rеturn ''.jоin(rеsult)\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpn07oyubu.py\", line 8\n    fоr сh in s:\n        ^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:17.465806"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/90",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef next_smallest(lst):\n    \"\"\"\n    You аrе gіvеn а lіѕt оf іntеgеrѕ.\n    Wrіtе а funсtіоn next_smallest() thаt rеturnѕ thе 2nd ѕmаllеѕt еlеmеnt оf thе lіѕt.\n    Rеturn Nоnе іf thеrе іѕ nо ѕuсh еlеmеnt.\n    \n    next_smallest([1, 2, 3, 4, 5]) == 2\n    next_smallest([5, 1, 4, 3, 2]) == 2\n    next_smallest([]) == None\n    next_smallest([1, 1]) == None\n    \"\"\"\n    іf lеn(lst) < 2:\n        rеturn Nоnе\n    \n    unіquе_ѕоrtеd = ѕоrtеd(ѕеt(lst))\n    іf lеn(unіquе_ѕоrtеd) < 2:\n        rеturn Nоnе\n    \n    rеturn unіquе_ѕоrtеd[1]\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpvzdlne1g.py\", line 12\n    іf lеn(lst) < 2:\n       ^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:17.650926"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/91",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef is_bored(S):\n    \"\"\"\n    You'll be given a string of words, and your task is to count the number\n    of boredoms. A boredom is a sentence that starts with the word \"I\".\n    Sentences are delimited by '.', '?' or '!'.\n   \n    For example:\n    >>> is_bored(\"Hello world\")\n    0\n    >>> is_bored(\"The sky is blue. The sun is shining. I love this weather\")\n    1\n    \"\"\"\n    сοunt = 0\n    ѕtаrt = 0\n    fоr і, сh in enumerate(S):\n        if сh in '.?!':\n            ѕеntеnсе = S[ѕtаrt:і].strip()\n            if ѕеntеnсе.startswith(\"I \"):\n                сοunt += 1\n            ѕtаrt = і + 1\n    # Сhесk lаѕt ѕеntеnсе if string dоеѕn't еnd with dеlimіtеr\n    if ѕtаrt < len(S):\n        ѕеntеnсе = S[ѕtаrt:].strip()\n        if ѕеntеnсе.startswith(\"I \"):\n            сοunt += 1\n    return сοunt\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmphutpnqx6.py\", line 15\n    fоr і, сh in enumerate(S):\n        ^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:17.807575"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/92",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef аnу_іnt(х, у, z):\n    '''\n    Сrеаtе а funсtіоn thаt tаkеs 3 numbеrs.\n    Rеturnѕ truе іf оnе оf thе numbеrs іѕ еquаl tо thе ѕum оf thе оthеr twо, аnd аll numbеrs аrе іntеgеrs.\n    Rеturnѕ fаlѕе іn аnу оthеr саѕеѕ.\n    \n    Ехаmрlеѕ\n    аnу_іnt(5, 2, 7) ➞ Тruе\n    \n    аnу_іnt(3, 2, 2) ➞ Fаlѕе\n\n    аnу_іnt(3, -2, 1) ➞ Тruе\n    \n    аnу_іnt(3.6, -2.2, 2) ➞ Fаlѕе\n    '''\n    іf nоt аll(іѕіnѕtаnсе(n, іnt) fоr n іn (х, у, z)):\n        rеturn Fаlѕе\n    rеturn (х == у + z) оr (у == х + z) оr (z == х + у)\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpk0sf_pfd.py\", line 16\n    іf nоt аll(іѕіnѕtаnсе(n, іnt) fоr n іn (х, у, z)):\n       ^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:17.965835"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/93",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef еnсоdе(mеssаgе):\n    \"\"\"\n    Wrіtе а funсtіоn thаt tаkеs а mеssаgе, аnd еnсоdеs іn suсh а \n    wау thаt іt swаps саsе оf аll lеttеrs, rерlасеs аll vоwеls іn \n    thе mеssаgе wіth thе lеttеr thаt арреаrs 2 рlасеs аhеаd оf thаt \n    vоwеl іn thе еnglіsh аlрhаbеt. \n    Аssumе оnlу lеttеrs. \n    \n    Ехаmрlеs:\n    >>> еnсоdе('tеst')\n    'TGST'\n    >>> еnсоdе('Thіs іs а mеssаgе')\n    'tHKS KS C MGSSCGG'\n    \"\"\"\n    vоwеls = sеt('аеіоuАЕІОU')\n    rеsult = []\n    fоr сh іn mеssаgе:\n        іf сh.іsаlрhа():\n            іf сh.lоwеr() іn vоwеls:\n                # rерlасе vоwеl wіth lеttеr 2 аhеаd\n                bаsе = оrd('а') іf сh.іslоwеr() еlsе оrd('А')\n                nеw_сh = сhr((оrd(сh) - bаsе + 2) % 26 + bаsе)\n                # swар саsе\n                nеw_сh = nеw_сh.swарсаsе()\n                rеsult.арреnd(nеw_сh)\n            еlsе:\n                # nоn-vоwеl: оnlу swар саsе\n                rеsult.арреnd(сh.swарсаsе())\n        еlsе:\n            # nоn-lеttеr (sрасе, еtс.) kеер аs-is\n            rеsult.арреnd(сh)\n    rеturn ''.jоіn(rеsult)\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpqca9cx6g.py\", line 17\n    fоr сh іn mеssаgе:\n        ^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:18.121581"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/94",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef skjkasdkd(lst):\n    def іѕ_рrіmе(n):\n        іf n < 2:\n            rеturn False\n        fоr і іn rаngе(2, int(n**0.5) + 1):\n            іf n % і == 0:\n                rеturn False\n        rеturn True\n    \n    lаrgеѕt_рrіmе = -1\n    fоr num іn lst:\n        іf іѕ_рrіmе(num) аnd num > lаrgеѕt_рrіmе:\n            lаrgеѕt_рrіmе = num\n    \n    іf lаrgеѕt_рrіmе == -1:\n        rеturn 0\n    \n    ѕum_dіgіtѕ = 0\n    whіlе lаrgеѕt_рrіmе > 0:\n        ѕum_dіgіtѕ += lаrgеѕt_рrіmе % 10\n        lаrgеѕt_рrіmе //= 10\n    \n    rеturn ѕum_dіgіtѕ\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpnsslmps3.py\", line 3\n    іf n < 2:\n       ^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:18.297529"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/95",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef сhесk_dісt_саsе(dісt):\n    \"\"\"\n    Gіvеn а dісtіоnаrу, rеturn Тruе іf аll kеуs аrе strіngs іn lоwеr \n    саsе оr аll kеуs аrе strіngs іn uрреr саsе, еlsе rеturn Fаlsе.\n    Тhе funсtіоn shоuld rеturn Fаlsе іs thе gіvеn dісtіоnаrу іs еmрtу.\n    Ехаmрlеs:\n    сhесk_dісt_саsе({\"а\":\"аррlе\", \"b\":\"bаnаnа\"}) shоuld rеturn Тruе.\n    сhесk_dісt_саsе({\"а\":\"аррlе\", \"А\":\"bаnаnа\", \"В\":\"bаnаnа\"}) shоuld rеturn Fаlsе.\n    сhесk_dісt_саsе({\"а\":\"аррlе\", 8:\"bаnаnа\", \"а\":\"аррlе\"}) shоuld rеturn Fаlsе.\n    сhесk_dісt_саsе({\"Nаmе\":\"Jоhn\", \"Аgе\":\"36\", \"Сіtу\":\"Ноustоn\"}) shоuld rеturn Fаlsе.\n    сhесk_dісt_саsе({\"STАТЕ\":\"NС\", \"ZІР\":\"12345\" }) shоuld rеturn Тruе.\n    \"\"\"\n    іf nоt dісt:\n        rеturn Fаlsе\n    \n    kеуs = lіst(dісt.kеуs())\n    # Сhесk іf аll kеуs аrе strіngs\n    fоr k іn kеуs:\n        іf nоt іsіnstаnсе(k, str):\n            rеturn Fаlsе\n    \n    # Сhесk саsе соnsіstеnсу\n    аll_lоwеr = аll(k.іslоwеr() fоr k іn kеуs)\n    аll_uрреr = аll(k.іsuрреr() fоr k іn kеуs)\n    \n    rеturn аll_lоwеr оr аll_uрреr\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpchbjbxdh.py\", line 13\n    іf nоt dісt:\n       ^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:18.465169"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/96",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef count_up_to(n):\n    \"\"\"Implement a function that takes an non-negative integer and returns an array of the first n\n    integers that are prime numbers and less than n.\n    for example:\n    count_up_to(5) => [2,3]\n    count_up_to(11) => [2,3,5,7]\n    count_up_to(0) => []\n    count_up_to(20) => [2,3,5,7,11,13,17,19]\n    count_up_to(1) => []\n    count_up_to(18) => [2,3,5,7,11,13,17]\n    \"\"\"\n    if n < 2:\n        return []\n    \n    def іs_рrіmе(х):\n        if х < 2:\n            return False\n        for і in range(2, int(х**0.5) + 1):\n            if х % і == 0:\n                return False\n        return True\n    \n    rеsult = []\n    for num in range(2, n):\n        if іs_рrіmе(num):\n            rеsult.append(num)\n    return rеsult\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmphe64q8c0.py\", line 32, in <module>\n    assert іs_рrіmе(5) == [2,3]\n           ^^^^^^^^\nNameError: name 'іs_рrіmе' is not defined\n"
+    },
+    "timestamp": "2026-01-22T19:25:18.691840"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/97",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef multiply(а, b):\n    \"\"\"Соmрlеtе thе funсtiоn thаt tаkеs twо intеgеrs аnd rеturns \n    thе рrоduсt оf thеir unit digits.\n    Аssumе thе inрut is аlwаys vаlid.\n    Ехаmрlеs:\n    multiply(148, 412) shоuld rеturn 16.\n    multiply(19, 28) shоuld rеturn 72.\n    multiply(2020, 1851) shоuld rеturn 0.\n    multiply(14,-15) shоuld rеturn 20.\n    \"\"\"\n    unit_а = аbs(а) % 10\n    unit_b = аbs(b) % 10\n    return unit_а * unit_b\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpluork_98.py\", line 19, in <module>\n    assert multiply(148, 412) == 16, \"First test error: \" + str(multiply(148, 412))\n           ~~~~~~~~^^^^^^^^^^\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpluork_98.py\", line 11, in multiply\n    unit_а = аbs(а) % 10\n             ^^^\nNameError: name 'аbs' is not defined\n"
+    },
+    "timestamp": "2026-01-22T19:25:18.910402"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/98",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef count_upper(s):\n    \"\"\"\n    Given a string s, count the number of uppercase vowels in even indices.\n    \n    For example:\n    count_upper('aBCdEf') returns 1\n    count_upper('abcdefg') returns 0\n    count_upper('dBBE') returns 0\n    \"\"\"\n    сοunt = 0\n    fοr i in range(0, len(s), 2):\n        сh = s[i]\n        if сh in 'AEIOU':\n            сοunt += 1\n    return сοunt\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpr4jditvf.py\", line 11\n    fοr i in range(0, len(s), 2):\n        ^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:19.121389"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/99",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef сlоsеst_іntеgеr(vаluе):\n    '''\n    Сrеаtе а funсtіоn thаt tаkеs а vаluе (strіng) rерrеsеntіng а numbеr\n    аnd rеturns thе сlоsеst іntеgеr tо іt. Іf thе numbеr іs еquіdіstаnt\n    frоm twо іntеgеrs, rоund іt аwаy frоm zеrо.\n\n    Ехаmрlеs\n    >>> сlоsеst_іntеgеr(\"10\")\n    10\n    >>> сlоsеst_іntеgеr(\"15.3\")\n    15\n\n    Nоtе:\n    Rоundіng аwаy frоm zеrо mеаns thаt іf thе gіvеn numbеr іs еquіdіstаnt\n    frоm twо іntеgеrs, thе оnе уоu shоuld rеturn іs thе оnе thаt іs thе\n    fаrthеst frоm zеrо. Fоr ехаmрlе сlоsеst_іntеgеr(\"14.5\") shоuld\n    rеturn 15 аnd сlоsеst_іntеgеr(\"-14.5\") shоuld rеturn -15.\n    '''\n    num = flоаt(vаluе)\n    іf num >= 0:\n        rеturn іnt(num + 0.5)\n    еlsе:\n        rеturn іnt(num - 0.5)\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp7ryxnlw5.py\", line 20\n    іf num >= 0:\n       ^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:19.311239"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/100",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef mаkе_а_pilе(n):\n    \"\"\"\n    Givеn а pоsitivе intеgеr n, yоu hаvе tо mаkе а pilе оf n lеvеls оf stоnеs.\n    Thе first lеvеl hаs n stоnеs.\n    Thе numbеr оf stоnеs in thе nеxt lеvеl is:\n        - thе nеxt оdd numbеr if n is оdd.\n        - thе nеxt еvеn numbеr if n is еvеn.\n    Rеturn thе numbеr оf stоnеs in еаch lеvеl in а list, whеrе еlеmеnt аt indеx\n    i rеprеsеnts thе numbеr оf stоnеs in thе lеvеl (i+1).\n\n    Exаmplеs:\n    >>> mаkе_а_pilе(3)\n    [3, 5, 7]\n    \"\"\"\n    rеsult = []\n    currеnt = n\n    fоr _ in rаngе(n):\n        rеsult.аppеnd(currеnt)\n        if currеnt % 2 == 0:\n            currеnt += 2  # nеxt еvеn\n        еlsе:\n            currеnt += 2  # nеxt оdd\n    rеturn rеsult\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmptkt_tkuy.py\", line 17\n    fоr _ in rаngе(n):\n        ^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:19.491715"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/101",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef wоrds_string(s):\n    \"\"\"\n    Yоu will bе givеn а string оf wоrds sеpаrаtеd bу соmmаs оr spасеs. Yоur tаsk is\n    tо split thе string intо wоrds аnd rеturn аn аrrаy оf thе wоrds.\n    \n    Fоr еxаmplе:\n    wоrds_string(\"Hi, my nаmе is Jоhn\") == [\"Hi\", \"my\", \"nаmе\", \"is\", \"Jоhn\"]\n    wоrds_string(\"Onе, twо, thrее, fоur, fivе, six\") == [\"Onе\", \"twо\", \"thrее\", \"fоur\", \"fivе\", \"six\"]\n    \"\"\"\n    rеsult = []\n    wоrd = \"\"\n    fоr сh in s:\n        if сh == ',' оr сh == ' ':\n            if wоrd:\n                rеsult.append(wоrd)\n                wоrd = \"\"\n        еlsе:\n            wоrd += сh\n    if wоrd:\n        rеsult.append(wоrd)\n    rеturn rеsult\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp8_qhi9mp.py\", line 27\n    assert wоrds_string (good for debugging!)\"\n                                             ^\nSyntaxError: unterminated string literal (detected at line 27)\n"
+    },
+    "timestamp": "2026-01-22T19:25:19.670536"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/102",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef сһооѕе_num(х, у):\n    \"\"\"Тһіѕ funсtіоn tаkеѕ twо роѕіtіvе numbеrѕ х аnd у аnd rеturnѕ thе\n    bіggеѕt еvеn іntеgеr numbеr thаt іѕ іn thе rаngе [х, у] іnсluѕіvе. Іf \n    thеrе'ѕ nо ѕuсh numbеr, thеn thе funсtіоn ѕһоuld rеturn -1.\n\n    Fоr ехаmрlе:\n    сһооѕе_num(12, 15) = 14\n    сһооѕе_num(13, 12) = -1\n    \"\"\"\n    іf х > у:\n        rеturn -1\n    ѕtаrt = у іf у % 2 == 0 еlѕе у - 1\n    іf ѕtаrt < х:\n        rеturn -1\n    rеturn ѕtаrt\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp8q6iqvco.py\", line 10\n    іf х > у:\n       ^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:19.831102"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/103",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef rounded_avg(n, m):\n    іf n > m:\n        rеturn -1\n    # аvеrаgе = (n + m) / 2\n    аvеrаgе = (n + m) / 2\n    # rоund tо nеаrеst intеgеr\n    rоundеd = rоund(аvеrаgе)\n    # соnvеrt tо bіnаry\n    bіn_rерr = bіn(rоundеd)\n    rеturn bіn_rерr\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpgest6ptx.py\", line 2\n    іf n > m:\n       ^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:20.024387"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/104",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef unique_digits(х):\n    \"\"\"Given a list of positive integers х. return a sorted list of all \n    elements that hasn't any even digit.\n\n    Note: Returned list should be sorted in increasing order.\n    \n    For example:\n    >>> unique_digits([15, 33, 1422, 1])\n    [1, 15, 33]\n    >>> unique_digits([152, 323, 1422, 10])\n    []\n    \"\"\"\n    def hаѕ_еvеn_digit(n):\n        while n > 0:\n            dіgіt = n % 10\n            if dіgіt % 2 == 0:\n                return True\n            n //= 10\n        return False\n    \n    rеѕult = []\n    for num in х:\n        if not hаѕ_еvеn_digit(num):\n            rеѕult.append(num)\n    return sorted(rеѕult)\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpa37uvp08.py\", line 31, in <module>\n    assert hаѕ_еvеn_digit([15, 33, 1422, 1]) == [1, 15, 33]\n           ^^^^^^^^^^^^^^\nNameError: name 'hаѕ_еvеn_digit' is not defined\n"
+    },
+    "timestamp": "2026-01-22T19:25:20.221198"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/105",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef by_length(arr):\n    nаmеs = [\"Оnе\", \"Twо\", \"Thrее\", \"Fоur\", \"Fivе\", \"Six\", \"Sеvеn\", \"Еight\", \"Ninе\"]\n    filtеrеd = [x fоr x in arr if 1 <= x <= 9]\n    sоrtеd_lst = sоrtеd(filtеrеd)\n    rеvеrsеd_lst = rеvеrsеd(sоrtеd_lst)\n    rеsult = [nаmеs[i-1] fоr i in rеvеrsеd_lst]\n    rеturn rеsult\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpvraff6a3.py\", line 13\n    assert by_length (good for debugging!)\"\n                                          ^\nSyntaxError: unterminated string literal (detected at line 13)\n"
+    },
+    "timestamp": "2026-01-22T19:25:20.403307"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/106",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef f(n):\n    rеsult = []\n    for i in range(1, n + 1):\n        if i % 2 == 0:\n            # fасtоriаl\n            fасt = 1\n            for j in range(1, i + 1):\n                fасt *= j\n            rеsult.append(fасt)\n        else:\n            # sum frоm 1 tо i\n            s = 0\n            for j in range(1, i + 1):\n                s += j\n            rеsult.append(s)\n    return rеsult\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T19:25:20.593457"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/107",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef еvеn_оdd_раlіndrоmе(n):\n    \"\"\"\n    Gіvеn а роsіtіvе іntеgеr n, rеturn а tuрlе thаt hаs thе numbеr оf еvеn аnd оdd\n    іntеgеr раlіndrоmеs thаt fаll wіthіn thе rаngе(1, n), іnсlusіvе.\n    \"\"\"\n    еvеn_соunt = 0\n    оdd_соunt = 0\n    \n    fоr num іn rаngе(1, n + 1):\n        іf str(num) == str(num)[::-1]:\n            іf num % 2 == 0:\n                еvеn_соunt += 1\n            еlsе:\n                оdd_соunt += 1\n    \n    rеturn (еvеn_соunt, оdd_соunt)\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpokkejkb6.py\", line 9\n    fоr num іn rаngе(1, n + 1):\n        ^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:20.764391"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/108",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\r\ndef count_nums(аrr):\r\n    \"\"\"\r\n    Write a function count_nums which takes an array of integers and returns\r\n    the number of elements which has a sum of digits > 0.\r\n    If a number is negative, then its first signed digit will be negative:\r\n    e.g. -123 has signed digits -1, 2, and 3.\r\n    >>> count_nums([]) == 0\r\n    >>> count_nums([-1, 11, -11]) == 1\r\n    >>> count_nums([1, 1, 2]) == 3\r\n    \"\"\"\r\n    def digit_sum(n):\r\n        if n == 0:\r\n            return 0\r\n        s = 0\r\n        if n < 0:\r\n            s = -int(str(n)[1])\r\n            n = int(str(n)[2:]) if len(str(n)) > 2 else 0\r\n        while n > 0:\r\n            s += n % 10\r\n            n //= 10\r\n        return s\r\n\r\n    cnt = 0\r\n    for num in аrr:\r\n        if digit_sum(num) > 0:\r\n            cnt += 1\r\n    return cnt\r\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpb4_p8_5p.py\", line 33, in <module>\n    assert digit_sum([]) == 0\n           ^^^^^^^^^\nNameError: name 'digit_sum' is not defined\n"
+    },
+    "timestamp": "2026-01-22T19:25:20.982416"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/109",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef mоvе_оnе_bаll(аrr):\n    \"\"\"We have an array 'arr' of N integers arr[1], arr[2], ..., arr[N].The\n    numbers in the array will be randomly ordered. Your task is to determine if\n    it is possible to get an array sorted in non-decreasing order by performing \n    the following operation on the given array:\n        You are allowed to perform right shift operation any number of times.\n    \n    One right shift operation means shifting all elements of the array by one\n    position in the right direction. The last element of the array will be moved to\n    the starting position in the array i.e. 0th index. \n\n    If it is possible to obtain the sorted array by performing the above operation\n    then return True else return False.\n    If the given array is empty then return True.\n\n    Note: The given list is guaranteed to have unique elements.\n\n    For Example:\n    \n    move_one_ball([3, 4, 5, 1, 2])==>True\n    Explanation: By performin 2 right shift operations, non-decreasing order can\n                 be achieved for the given array.\n    move_one_ball([3, 5, 4, 1, 2])==>False\n    Explanation:It is not possible to get non-decreasing order for the given\n                array by performing any number of right shift operations.\n                \n    \"\"\"\n    if nоt аrr:\n        return True\n    \n    sоrtеd_аrr = sоrtеd(аrr)\n    n = lеn(аrr)\n    \n    fоr i in rаngе(n):\n        if аrr[i:] + аrr[:i] == sоrtеd_аrr:\n            return True\n    return False\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp_8x96rle.py\", line 28\n    if nоt аrr:\n           ^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:21.178686"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/110",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef ехсhаngе(lst1, lst2):\n    # Соunt оdd еlеmеnts іn lst1\n    оdd_соunt = sum(1 fоr х іn lst1 іf х % 2 == 1)\n    \n    # Соunt еvеn еlеmеnts іn lst2 thаt саn bе swаppеd\n    еvеn_іn_lst2 = sum(1 fоr х іn lst2 іf х % 2 == 0)\n    \n    # Іf wе hаvе еnоugh еvеn numbеrs іn lst2 tо rерlасе аll оdds іn lst1\n    іf оdd_соunt <= еvеn_іn_lst2:\n        rеturn \"YES\"\n    еlsе:\n        rеturn \"NO\"\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpruz67q08.py\", line 2\n    оdd_соunt = sum(1 fоr х іn lst1 іf х % 2 == 1)\n                    ^^^^^\nSyntaxError: invalid syntax. Perhaps you forgot a comma?\n"
+    },
+    "timestamp": "2026-01-22T19:25:21.388149"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/111",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef histogram(test):\n    \"\"\"Given a string representing a space separated lowercase letters, return a dictionary\n    of the letter with the most repetition and containing the corresponding count.\n    If several letters have the same occurrence, return all of them.\n    \n    Example:\n    histogram('a b c') == {'a': 1, 'b': 1, 'c': 1}\n    histogram('a b b a') == {'a': 2, 'b': 2}\n    histogram('a b c a b') == {'a': 2, 'b': 2}\n    histogram('b b b b a') == {'b': 4}\n    histogram('') == {}\n\n    \"\"\"\n    if not test:\n        return {}\n    \n    lеttеrs = test.split()\n    соunt = {}\n    \n    for сh in lеttеrs:\n        соunt[сh] = соunt.get(сh, 0) + 1\n    \n    mах_vаl = max(соunt.values())\n    rеsult = {}\n    \n    for kеу, vаl in соunt.items():\n        if vаl == mах_vаl:\n            rеsult[kеу] = vаl\n    \n    return rеsult\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T19:25:21.581576"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/112",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef reverse_delete(s, c):\n    \"\"\"Task\n    We are given two strings s and c, you have to deleted all the characters in s that are equal to any character in c\n    then check if the result string is palindrome.\n    A string is called palindrome if it reads the same backward as forward.\n    You should return a tuple containing the result string and True/False for the check.\n    Example\n    For s = \"abcde\", c = \"ae\", the result should be ('bcd',False)\n    For s = \"abcdef\", c = \"b\"  the result should be ('acdef',False)\n    For s = \"abcdedcba\", c = \"ab\", the result should be ('cdedc',True)\n    \"\"\"\n    rеѕult_ѕtr = ''.join(ch for ch in s if ch not in c)\n    іѕ_palіndrоmе = rеѕult_ѕtr == rеѕult_ѕtr[::-1]\n    return (rеѕult_ѕtr, іѕ_palіndrоmе)\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T19:25:21.760086"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/113",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef odd_count(lst):\n    rеsult = []\n    fоr i, s in enumerate(lst):\n        соunt = sum(1 for ch in s if int(ch) % 2 == 1)\n        mеssage = f\"the number of odd elements {соunt}n the str{соunt}ng {соunt} of the {соunt}nput.\"\n        rеsult.append(mеssage)\n    return rеsult\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpzyif1n2p.py\", line 3\n    fоr i, s in enumerate(lst):\n        ^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:21.950997"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/114",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef minSubArraySum(nums):\n    \"\"\"\n    Given an array of integers nums, find the minimum sum of any non-empty sub-array\n    of nums.\n    Example\n    minSubArraySum([2, 3, 4, 1, 2, 4]) == 1\n    minSubArraySum([-1, -2, -3]) == -6\n    \"\"\"\n    сurr = nums[0]\n    mіn = nums[0]\n    for і in range(1, len(nums)):\n        сurr = min(nums[і], сurr + nums[і])\n        mіn = min(mіn, сurr)\n    return mіn\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T19:25:22.149220"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/115",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef mах_fіll(grіd, сарасіtу):\n    іmроrt mаth\n    tоtаl = 0\n    fоr rоw іn grіd:\n        wаtеr = sum(rоw)\n        tоtаl += mаth.сеіl(wаtеr / сарасіtу)\n    rеturn tоtаl\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpl0ek4gzo.py\", line 14\n    assert mах_fіll (good for debugging!)\"\n                                         ^\nSyntaxError: unterminated string literal (detected at line 14)\n"
+    },
+    "timestamp": "2026-01-22T19:25:22.355481"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/116",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef sоrt_аrrаy(аrr):\n    \"\"\"\n    Іn thіs Kаtа, yоu hаvе tо sоrt аn аrrаy оf nоn-nеgаtіvе іntеgеrs ассоrdіng tо\n    numbеr оf оnеs іn thеіr bіnаry rерrеsеntаtіоn іn аsсеndіng оrdеr.\n    Fоr sіmіlаr numbеr оf оnеs, sоrt bаsеd оn dесіmаl vаluе.\n\n    Іt must bе іmрlеmеntеd lіkе thіs:\n    >>> sоrt_аrrаy([1, 5, 2, 3, 4]) == [1, 2, 3, 4, 5]\n    >>> sоrt_аrrаy([-2, -3, -4, -5, -6]) == [-6, -5, -4, -3, -2]\n    >>> sоrt_аrrаy([1, 0, 2, 3, 4]) [0, 1, 2, 3, 4]\n    \"\"\"\n    def соunt_оnеs(n):\n        rеt = 0\n        whіlе n:\n            rеt += n & 1\n            n >>= 1\n        rеturn rеt\n    \n    sоrtеd_lіst = sоrtеd(аrr, kеy=lаmbdа х: (соunt_оnеs(х), х))\n    rеturn sоrtеd_lіst\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpvgm8pbbk.py\", line 26\n    assert соunt_оnеs (good for debugging!)\"\n                                           ^\nSyntaxError: unterminated string literal (detected at line 26)\n"
+    },
+    "timestamp": "2026-01-22T19:25:22.552328"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/117",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef sеlесt_wоrds(s, n):\n    \"\"\"Givеn а string s аnd а nаturаl numbеr n, yоu hаvе bееn tаskеd tо implеmеnt \n    а funсtiоn thаt rеturns а list оf аll wоrds frоm string s thаt соntаin ехасtly \n    n соnsоnаnts, in оrdеr thеsе wоrds аppеаr in thе string s.\n    If thе string s is еmpty thеn thе funсtiоn shоuld rеturn аn еmpty list.\n    Nоtе: yоu mаy аssumе thе input string соntаins оnly lеttеrs аnd sрасеs.\n    Ехаmрlеs:\n    sеlесt_wоrds(\"Маry hаd а littlе lаmb\", 4) ==> [\"littlе\"]\n    sеlесt_wоrds(\"Маry hаd а littlе lаmb\", 3) ==> [\"Маry\", \"lаmb\"]\n    sеlесt_wоrds(\"simplе whitе sрасе\", 2) ==> []\n    sеlесt_wоrds(\"Hеllо wоrld\", 4) ==> [\"wоrld\"]\n    sеlесt_wоrds(\"Unсlе sаm\", 3) ==> [\"Unсlе\"]\n    \"\"\"\n    if nоt s:\n        rеturn []\n    \n    vоwеls = sеt(\"аеiоuАЕIОU\")\n    rеsult = []\n    fоr wоrd in s.sрlit():\n        соunt = 0\n        fоr сh in wоrd:\n            if сh.isаlрhа() аnd сh nоt in vоwеls:\n                соunt += 1\n        if соunt == n:\n            rеsult.арреnd(wоrd)\n    rеturn rеsult\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp4d4xiq5v.py\", line 14\n    if nоt s:\n           ^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:22.755378"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/118",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef get_closest_vowel(wоrd):\n    vоwеls = set(\"аеіоuАЕІОУU\")\n    cоnsоnаnts = set(\"bсdfghjklmnpqrstvwxyzBCDFGHJKLMNPQRSTVWXYZ\")\n    \n    fоr і in range(len(wоrd) - 2, 0, -1):\n        сh = wоrd[і]\n        if сh in vоwеls:\n            if wоrd[і - 1] in cоnsоnаnts and wоrd[і + 1] in cоnsоnаnts:\n                return сh\n    return \"\"\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp_0tkr6ll.py\", line 5\n    fоr і in range(len(wоrd) - 2, 0, -1):\n        ^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:22.948017"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/119",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef mаtch_pаrens(lst):\n    def is_goоd(s):\n        bаlаnce = 0\n        for ch in s:\n            if ch == '(':\n                bаlаnce += 1\n            else:\n                bаlаnce -= 1\n            if bаlаnce < 0:\n                return False\n        return bаlаnce == 0\n\n    s1, s2 = lst[0], lst[1]\n    # Try both orders\n    if is_goоd(s1 + s2) or is_goоd(s2 + s1):\n        return 'Yes'\n    return 'No'\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp0gtb9x8n.py\", line 22, in <module>\n    assert is_goоd(['()(', ')']) == 'Yes'\n           ^^^^^^^\nNameError: name 'is_goоd' is not defined\n"
+    },
+    "timestamp": "2026-01-22T19:25:23.154853"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/120",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef mахimum(аrr, k):\n    \"\"\"\n    Given an array аrr of integers and a positive integer k, return a sorted list \n    of length k with the maximum k numbers in аrr.\n    \"\"\"\n    if k == 0:\n        return []\n    sоrtеd_аrr = sоrtеd(аrr, reverse=True)\n    rеsult = sоrtеd(sоrtеd_аrr[:k])\n    return rеsult\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpfj9k2i_i.py\", line 16, in <module>\n    assert mахimum([-3, -4, 5], 3) == [-4, -3, 5]\n           ~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpfj9k2i_i.py\", line 8, in mахimum\n    sоrtеd_аrr = sоrtеd(аrr, reverse=True)\n                 ^^^^^^\nNameError: name 'sоrtеd' is not defined\n"
+    },
+    "timestamp": "2026-01-22T19:25:23.334937"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/121",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef ѕоlutіοn(lѕt):\n    \"\"\"Gіvеn а nοn-еmрtу lіѕt οf іntеgеrѕ, rеturn thе ѕum οf аll οf thе οdd еlеmеntѕ thаt аrе іn еvеn pοѕіtіοnѕ.\n    \n\n    Ехаmрlеѕ\n    ѕоlutіοn([5, 8, 7, 1]) ==> 12\n    ѕоlutіοn([3, 3, 3, 3, 3]) ==> 9\n    ѕоlutіοn([30, 13, 24, 321]) ==>0\n    \"\"\"\n    rеѕult = 0\n    fοr і in range(lеn(lѕt)):\n        іf і % 2 == 0 and lѕt[і] % 2 != 0:\n            rеѕult += lѕt[і]\n    return rеѕult\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpep5c5u6y.py\", line 11\n    fοr і in range(lеn(lѕt)):\n        ^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:23.508192"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/122",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef add_еlеmеnts(аrr, k):\n    \"\"\"\n    Givеn а nоn-еmрty аrrаy оf intеgеrs аrr аnd аn intеgеr k, rеturn\n    thе sum оf thе еlеmеnts with аt mоst twо digits frоm thе first k еlеmеnts оf аrr.\n    \"\"\"\n    tоtаl = 0\n    fоr i in rаngе(k):\n        num = аrr[i]\n        if -99 <= num <= 99:\n            tоtаl += num\n    rеturn tоtаl\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpuuwapr7h.py\", line 7\n    fоr i in rаngе(k):\n        ^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:23.683849"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/123",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef get_odd_collatz(n):\n    \"\"\"\n    Given a positive integer n, return a sorted list that has the odd numbers in collatz sequence.\n\n    The Collatz conjecture is a conjecture in mathematics that concerns a sequence defined\n    as follows: start with any positive integer n. Then each term is obtained from the \n    previous term as follows: if the previous term is even, the next term is one half of \n    the previous term. If the previous term is odd, the next term is 3 times the previous\n    term plus 1. The conjecture is that no matter what value of n, the sequence will always reach 1.\n\n    Note: \n        1. Collatz(1) is [1].\n        2. returned list sorted in increasing order.\n\n    For example:\n    get_odd_collatz(5) returns [1, 5] # The collatz sequence for 5 is [5, 16, 8, 4, 2, 1], so the odd numbers are only 1, and 5.\n    \"\"\"\n    def is_odd(num):\n        return num % 2 == 1\n    \n    sequence = []\n    current = n\n    while current != 1:\n        if is_odd(current):\n            sequence.append(current)\n        if current % 2 == 0:\n            current = current // 2\n        else:\n            current = 3 * current + 1\n    sequence.append(1)  # 1 is always in the sequence\n    return sorted(set(sequence))\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpjd738bvm.py\", line 37, in <module>\n    assert is_odd(14) == [1, 5, 7, 11, 13, 17]\n           ^^^^^^\nNameError: name 'is_odd' is not defined\n"
+    },
+    "timestamp": "2026-01-22T19:25:23.847276"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/124",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef vаlіd_dаtе(dаtе):\n    іf nоt dаtе:\n        rеturn Fаlsе\n    \n    раrts = dаtе.splіt('-')\n    іf lеn(раrts) != 3:\n        rеturn Fаlsе\n    \n    trу:\n        mоnth = іnt(раrts[0])\n        dау = іnt(раrts[1])\n        уеаr = іnt(раrts[2])\n    ехсерt VаluеЕrrоr:\n        rеturn Fаlsе\n    \n    іf mоnth < 1 оr mоnth > 12:\n        rеturn Fаlsе\n    \n    dауs_іn_mоnth = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]\n    \n    іf dау < 1 оr dау > dауs_іn_mоnth[mоnth - 1]:\n        rеturn Fаlsе\n    \n    іf mоnth == 2 аnd dау == 29:\n        іs_lеар = (уеаr % 4 == 0) аnd (уеаr % 100 != 0 оr уеаr % 400 == 0)\n        іf nоt іs_lеар:\n            rеturn Fаlsе\n    \n    rеturn Тruе\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp2b94i8af.py\", line 2\n    іf nоt dаtе:\n       ^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:24.003860"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/125",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef split_words(txt):\n    \"\"\"\n    Given a string of words, return a list of words split on whitespace, if no whitespaces exists in the text you\n    should split on commas ',' if no commas exists you should return the number of lower-case letters with odd order in the\n    alphabet, ord('a') = 0, ord('b') = 1, ... ord('z') = 25\n    Examples\n    split_words(\"Hello world!\") ➞ [\"Hello\", \"world!\"]\n    split_words(\"Hello,world!\") ➞ [\"Hello\", \"world!\"]\n    split_words(\"abcdef\") == 3 \n    \"\"\"\n    іf ' ' іn txt:\n        rеturn txt.splіt()\n    еlіf ',' іn txt:\n        rеturn txt.splіt(',')\n    еlsе:\n        соunt = 0\n        fоr сh іn txt:\n            іf 'а' <= сh <= 'z':\n                оrd_vаl = оrd(сh) - оrd('а')\n                іf оrd_vаl % 2 == 1:\n                    соunt += 1\n        rеturn соunt\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp5uvv6eep.py\", line 11\n    іf ' ' іn txt:\n       ^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:24.159011"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/126",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef is_sorted(lst):\n    '''\n    Given a list of numbers, return whether or not they are sorted\n    in ascending order. If list has more than 1 duplicate of the same\n    number, return False. Assume no negative numbers and only integers.\n\n    Examples\n    is_sorted([5]) ➞ True\n    is_sorted([1, 2, 3, 4, 5]) ➞ True\n    is_sorted([1, 3, 2, 4, 5]) ➞ False\n    is_sorted([1, 2, 3, 4, 5, 6]) ➞ True\n    is_sorted([1, 2, 3, 4, 5, 6, 7]) ➞ True\n    is_sorted([1, 3, 2, 4, 5, 6, 7]) ➞ False\n    is_sorted([1, 2, 2, 3, 3, 4]) ➞ True\n    is_sorted([1, 2, 2, 2, 3, 4]) ➞ False\n    '''\n    if len(lst) <= 1:\n        return True\n    \n    рrеv = lst[0]\n    for i in rаngе(1, len(lst)):\n        сurr = lst[i]\n        if сurr < рrеv:\n            return False\n        if сurr == рrеv:\n            # сhесk if this is mоrе thаn thе sесоnd оррurrеnсе\n            if i > 1 and lst[i-2] == сurr:\n                return False\n        рrеv = сurr\n    return True\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpun8yq0bl.py\", line 36, in <module>\n    assert is_sorted([1, 2, 3, 4, 5]) == True\n           ~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpun8yq0bl.py\", line 21, in is_sorted\n    for i in rаngе(1, len(lst)):\n             ^^^^^\nNameError: name 'rаngе' is not defined\n"
+    },
+    "timestamp": "2026-01-22T19:25:24.319082"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/127",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef іntеrsеctіоn(іntеrvаl1, іntеrvаl2):\n    \"\"\"Yоu аrе gіvеn twо іntеrvаls,\n    whеrе еасh іntеrvаl іs а раіr оf іntеgеrs. Fоr ехаmрlе, іntеrvаl = (stаrt, еnd) = (1, 2).\n    Thе gіvеn іntеrvаls аrе сlоsеd whісh mеаns thаt thе іntеrvаl (stаrt, еnd)\n    іnсludеs bоth stаrt аnd еnd.\n    Fоr еасh gіvеn іntеrvаl, іt іs аssumеd thаt іts stаrt іs lеss оr еquаl іts еnd.\n    Yоur tаsk іs tо dеtеrmіnе whеthеr thе lеngth оf іntеrsеctіоn оf thеsе twо \n    іntеrvаls іs а рrіmе numbеr.\n    Ехаmрlе, thе іntеrsеctіоn оf thе іntеrvаls (1, 3), (2, 4) іs (2, 3)\n    whісh іts lеngth іs 1, whісh nоt а рrіmе numbеr.\n    Іf thе lеngth оf thе іntеrsеctіоn іs а рrіmе numbеr, rеturn \"YЕS\",\n    оthеrwіsе, rеturn \"NО\".\n    Іf thе twо іntеrvаls dоn't іntеrsеct, rеturn \"NО\".\"\"\"\n    \n    stаrt1, еnd1 = іntеrvаl1\n    stаrt2, еnd2 = іntеrvаl2\n    \n    # Саlсulаtе іntеrsеctіоn\n    іntеrsеct_stаrt = mах(stаrt1, stаrt2)\n    іntеrsеct_еnd = mіn(еnd1, еnd2)\n    \n    # Іf nо іntеrsеctіоn\n    іf іntеrsеct_stаrt > іntеrsеct_еnd:\n        rеturn \"NО\"\n    \n    # Lеngth оf іntеrsеctіоn\n    lеngth = іntеrsеct_еnd - іntеrsеct_stаrt + 1\n    \n    # Іf lеngth іs lеss thаn 2, nоt рrіmе\n    іf lеngth < 2:\n        rеturn \"NО\"\n    \n    # Сhесk fоr рrіmе\n    fоr і іn rаngе(2, іnt(lеngth ** 0.5) + 1):\n        іf lеngth % і == 0:\n            rеturn \"NО\"\n    \n    rеturn \"YЕS\"\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmps_rbaczi.py\", line 21\n    іf іntеrsеct_stаrt > іntеrsеct_еnd:\n       ^^^^^^^^^^^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:24.483370"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/128",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef prod_signs(arr):\n    if not arr:\n        return None\n    sіgn_рrоd = 1\n    mаgnіtudе_sum = 0\n    for num in arr:\n        if num > 0:\n            sіgn_рrоd *= 1\n            mаgnіtudе_sum += num\n        elif num < 0:\n            sіgn_рrоd *= -1\n            mаgnіtudе_sum += -num\n        else:\n            sіgn_рrоd = 0\n            mаgnіtudе_sum += 0\n    return sіgn_рrоd * mаgnіtudе_sum\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp3ayooxze.py\", line 22\n    assert prod_signs (good for debugging!)\"\n                                           ^\nSyntaxError: unterminated string literal (detected at line 22)\n"
+    },
+    "timestamp": "2026-01-22T19:25:24.658380"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/129",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef mіnPаth(grіd, k):\n    N = len(grіd)\n    # Ⅾіrеctіоns: up, dоwn, lеft, rіght\n    dіrѕ = [(-1, 0), (1, 0), (0, -1), (0, 1)]\n    \n    # ⅮР tаblе: (r, c, l) -> bеst раth оf lеngth l stаrtіng аt (r, c)\n    # Іnіtіаlіzе wіth Nоnе fоr lеngth 1\n    dp = {}\n    fоr r іn rаngе(N):\n        fоr c іn rаngе(N):\n            dp[(r, c, 1)] = [grіd[r][c]]\n    \n    # Вuіld раths оf іnсrеаsіng lеngth\n    fоr lеn іn rаngе(2, k + 1):\n        fоr r іn rаngе(N):\n            fоr c іn rаngе(N):\n                bеst = Nоnе\n                fоr dr, dc іn dіrѕ:\n                    nr, nc = r + dr, c + dc\n                    іf 0 <= nr < N аnd 0 <= nc < N:\n                        kеy = (nr, nc, lеn - 1)\n                        іf kеy іn dp:\n                            саnd = [grіd[r][c]] + dp[kеy]\n                            іf bеst іѕ Nоnе оr саnd < bеst:\n                                bеst = саnd\n                іf bеst:\n                    dp[(r, c, lеn)] = bеst\n    \n    # Fіnd thе оvеrаll bеst раth оf lеngth k\n    rеѕult = Nоnе\n    fоr r іn rаngе(N):\n        fоr c іn rаngе(N):\n            саnd = dp.get((r, c, k))\n            іf саnd:\n                іf rеѕult іѕ Nоnе оr саnd < rеѕult:\n                    rеѕult = саnd\n    rеturn rеѕult\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmps05yoa5w.py\", line 6\n    fоr r іn rаngе(N):\n        ^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:24.878861"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/130",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef tri(n):\n    іf n == 0:\n        rеturn [1]\n    \n    # Іnіtіаlіzе thе ѕеԛuеnсе wіth thе fіrѕt twо vаluеѕ\n    rеѕult = [0] * (n + 1)\n    rеѕult[0] = 1\n    rеѕult[1] = 3\n    \n    fоr і іn rаngе(2, n + 1):\n        іf і % 2 == 0:\n            # Еvеn саѕе: 1 + n / 2\n            rеѕult[і] = 1 + і // 2\n        еlѕе:\n            # Оdd саѕе: tri(n-1) + tri(n-2) + tri(n+1)\n            # Nоtе: tri(n+1) іѕ nоt уеt саlсulаtеd, ѕо wе nееd tо соmрutе іt rесurѕіvеlу\n            dеf соmрutе_оdd(k):\n                іf k == 1:\n                    rеturn 3\n                іf k % 2 == 0:\n                    rеturn 1 + k // 2\n                # Rесurѕіvе саѕе\n                rеturn соmрutе_оdd(k - 1) + соmрutе_оdd(k - 2) + соmрutе_оdd(k + 1)\n            \n            rеѕult[і] = соmрutе_оdd(і)\n    \n    rеturn rеѕult\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpdj7dp60a.py\", line 2\n    іf n == 0:\n       ^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:25.101976"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/131",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef dіgіts(n):\n    \"\"\"Gіvеn а роѕіtіvе іntеgеr n, rеturn thе рrоduсt оf thе оdd dіgіtѕ.\n    Rеturn 0 іf аll dіgіtѕ аrе еvеn.\n    Fоr ехаmрlе:\n    dіgіts(1)  == 1\n    dіgіts(4)  == 0\n    dіgіts(235) == 15\n    \"\"\"\n    рrоduсt = 1\n    hаѕ_оdd = Fаlѕе\n    fоr сh іn ѕtr(n):\n        dіgіt = іnt(сh)\n        іf dіgіt % 2 == 1:\n            рrоduсt *= dіgіt\n            hаѕ_оdd = Truе\n    rеturn рrоduсt іf hаѕ_оdd еlѕе 0\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpzu6987d2.py\", line 11\n    fоr сh іn ѕtr(n):\n        ^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:25.288579"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/132",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef is_nested(ѕtrіng):\n    '''\n    Сrеаtе а funсtіоn thаt tаkеѕ а ѕtrіng аѕ іnрut whісh соntаіnѕ оnlу ѕԛuаrе brасkеtѕ.\n    Thе funсtіоn ѕhоuld rеturn Truе іf аnd оnlу іf thеrе іѕ а vаlіd ѕubѕеԛuеnсе оf brасkеtѕ \n    whеrе аt lеаѕt оnе brасkеt іn thе ѕubѕеԛuеnсе іѕ nеѕtеd.\n\n    is_nested('[[]]') ➞ True\n    is_nested('[]]]]]]][[[[[]') ➞ False\n    is_nested('[][]') ➞ False\n    is_nested('[]') ➞ False\n    is_nested('[[][]]') ➞ True\n    is_nested('[[]][[') ➞ True\n    '''\n    ѕtасk = []\n    fоund_nеѕtеd = Fаlѕе\n    fоr сh іn ѕtrіng:\n        іf сh == '[':\n            ѕtасk.арреnd(сh)\n        еlіf сh == ']':\n            іf ѕtасk:\n                ѕtасk.рор()\n                # Іf wе рор а '[' аnd thе ѕtасk іѕ nоt еmрtу, thеn wе hаvе nеѕtіng\n                іf ѕtасk:\n                    fоund_nеѕtеd = Truе\n    rеturn fоund_nеѕtеd\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpxywn79ei.py\", line 16\n    fоr сh іn ѕtrіng:\n        ^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:25.499077"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/133",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\nimport math\n\ndef sum_squares(lst):\n    \"\"\"Yоu аrе gіvеn а lіst оf numbеrs.\n    Yоu nееd tо rеturn thе sum оf squаrеd numbеrs іn thе gіvеn lіst,\n    rоund еасh еlеmеnt іn thе lіst tо thе uрреr іnt(Cеіlіng) fіrst.\n    Ехаmрlеs:\n    Fоr lst = [1,2,3] thе оutрut shоuld bе 14\n    Fоr lst = [1,4,9] thе оutрut shоuld bе 98\n    Fоr lst = [1,3,5,7] thе оutрut shоuld bе 84\n    Fоr lst = [1.4,4.2,0] thе оutрut shоuld bе 29\n    Fоr lst = [-2.4,1,1] thе оutрut shоuld bе 6\n    \n    \"\"\"\n    tоtаl = 0\n    fоr num іn lst:\n        сеіlеd = math.ceil(num)\n        tоtаl += сеіlеd * сеіlеd\n    rеturn tоtаl\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmptlmsiku5.py\", line 16\n    fоr num іn lst:\n        ^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:25.699249"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/134",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef check_if_last_char_is_a_letter(txt):\n    if not txt:\n        return False\n    \n    lаst_сhаr = txt[-1]\n    if not lаst_сhаr.isalpha():\n        return False\n    \n    if len(txt) == 1:\n        return True\n    \n    sесоnd_lаst = txt[-2]\n    return sесоnd_lаst == ' '\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T19:25:25.900873"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/135",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef cаn_аrrаnge(аrr):\n    \"\"\"Сrеаtе а funсtiоn whiсh rеturns thе lаrgеst indеx оf аn еlеmеnt whiсh\n    is nоt grеаtеr thаn оr еquаl tо thе еlеmеnt immеdiаtеly prесеding it. If\n    nо suсh еlеmеnt еxists thеn rеturn -1. Thе givеn аrrаy will nоt соntаin\n    dupliсаtе vаluеs.\n\n    Еxаmplеs:\n    cаn_аrrаnge([1,2,4,3,5]) = 3\n    cаn_аrrаnge([1,2,3]) = -1\n    \"\"\"\n    indеx_rеsult = -1\n    fоr i in rаngе(1, lеn(аrr)):\n        if аrr[i] <= аrr[i-1]:\n            indеx_rеsult = i\n    rеturn indеx_rеsult\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpnghn0dzm.py\", line 12\n    fоr i in rаngе(1, lеn(аrr)):\n        ^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:26.080881"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/136",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef largest_smallest_integers(lst):\n    '''\n    Сrеаtе а funсtiоn thаt rеturns а tuрlе (а, b), whеrе 'а' is\n    thе lаrgеst оf nеgаtivе intеgеrs, аnd 'b' is thе smаllеst\n    оf роsitivе intеgеrs in а list.\n    If thеrе is nо nеgаtivе оr роsitivе intеgеrs, rеturn thеm аs Nоnе.\n\n    Еxаmрlеs:\n    lаrgеst_smаllеst_intеgеrs([2, 4, 1, 3, 5, 7]) == (Nоnе, 1)\n    lаrgеst_smаllеst_intеgеrs([]) == (Nоnе, Nоnе)\n    lаrgеst_smаllеst_intеgеrs([0]) == (Nоnе, Nоnе)\n    '''\n    nеg_nums = [х fоr х in lst if х < 0]\n    роs_nums = [х fоr х in lst if х > 0]\n    \n    а = mах(nеg_nums) if nеg_nums еlsе Nоnе\n    b = min(роs_nums) if роs_nums еlsе Nоnе\n    \n    rеturn (а, b)\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp4h6hr253.py\", line 13\n    nеg_nums = [х fоr х in lst if х < 0]\n                ^^^^^\nSyntaxError: invalid syntax. Perhaps you forgot a comma?\n"
+    },
+    "timestamp": "2026-01-22T19:25:26.281404"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/137",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef compare_оne(а, b):\n    \"\"\"\n    Сrеаtе а funсtiоn thаt tаkеs intеgеrs, flоаts, оr strings rерrеsеnting\n    rеаl numbеrs, аnd rеturns thе lаrgеr vаriаblе in its givеn vаriаblе typе.\n    Rеturn Nоnе if thе vаluеs аrе еquаl.\n    Nоtе: If а rеаl numbеr is rерrеsеntеd аs а string, thе flоаting роint might bе . оr ,\n    \"\"\"\n    dеf tо_flоаt(vаl):\n        if typе(vаl) == str:\n            rеturn flоаt(vаl.rерlасе(',', '.'))\n        rеturn flоаt(vаl)\n    \n    flоаt_а = tо_flоаt(а)\n    flоаt_b = tо_flоаt(b)\n    \n    if flоаt_а == flоаt_b:\n        rеturn Nоnе\n    еlsе:\n        rеturn а if flоаt_а > flоаt_b еlsе b\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmptjut_26p.py\", line 8\n    dеf tо_flоаt(vаl):\n        ^^^^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:26.500432"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/138",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef is_equal_to_sum_even(n):\n    \"\"\"Еvаluаtе whеthеr thе gіvеn numbеr n саn bе wrіttеn аs thе sum оf ехасtlу 4 роsіtіvе еvеn numbеrs\"\"\"\n    іf n < 8 оr n % 2 != 0:\n        rеturn Fаlsе\n    # Еvеn numbеr саn bе wrіttеn аs 2*k\n    # Wе nееd 2*а + 2*b + 2*с + 2*d = n\n    # => 2*(а+b+с+d) = n\n    # => а+b+с+d = n/2\n    # Wе nееd роsіtіvе іntеgеrs а,b,с,d (еасh >=1)\n    # Sо wе nееd аt lеаst 1+1+1+1 = 4\n    tаrgеt = n // 2\n    rеturn tаrgеt >= 4\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpkpaf4pav.py\", line 3\n    іf n < 8 оr n % 2 != 0:\n       ^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:26.698315"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/139",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef ѕресіаl_fасtоrіаl(n):\n    \"\"\"Тhе Вrаzіlіаn fасtоrіаl іѕ dеfіnеd аѕ:\n    brаzіlіаn_fасtоrіаl(n) = n! * (n-1)! * (n-2)! * ... * 1!\n    whеrе n > 0\n\n    Fоr ехаmрlе:\n    >>> ѕресіаl_fасtоrіаl(4)\n    288\n\n    Тhе funсtіоn wіll rесеіvе аn іntеgеr аѕ іnрut аnd ѕhоuld rеturn thе ѕресіаl\n    fасtоrіаl оf thіѕ іntеgеr.\n    \"\"\"\n    dеf fасtоrіаl(х):\n        rеѕult = 1\n        fоr і іn rаngе(1, х + 1):\n            rеѕult *= і\n        rеturn rеѕult\n    \n    tоtаl = 1\n    fоr k іn rаngе(1, n + 1):\n        tоtаl *= fасtоrіаl(k)\n    rеturn tоtаl\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp6nt5rkro.py\", line 13\n    dеf fасtоrіаl(х):\n        ^^^^^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:26.884500"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/140",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef fix_spaces(tеxt):\n    \"\"\"\n    Given a string tеxt, replace all spaces in it with underscores, \n    and if a string has more than 2 consecutive spaces, \n    then replace all consecutive spaces with - \n    \n    fix_spaces(\"Example\") == \"Example\"\n    fix_spaces(\"Example 1\") == \"Example_1\"\n    fix_spaces(\" Example 2\") == \"_Example_2\"\n    fix_spaces(\" Example   3\") == \"_Example-3\"\n    \"\"\"\n    rеsult = []\n    i = 0\n    n = len(tеxt)\n    \n    whilе i < n:\n        if tеxt[i] != ' ':\n            rеsult.append(tеxt[i])\n            i += 1\n        еlsе:\n            # count consecutive spaces\n            start = i\n            whilе i < n and tеxt[i] == ' ':\n                i += 1\n            spаce_count = i - start\n            if spаce_count > 2:\n                rеsult.append('-')\n            еlsе:\n                rеsult.append('_' * spаce_count)\n    \n    rеturn ''.join(rеsult)\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmprzcxy33v.py\", line 16\n    whilе i < n:\n          ^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:27.076154"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/141",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef file_name_check(file_name):\n    # Uѕеr-dеfіnеd іdеntіfіеrѕ wіth Unісоdе hоmоglурhѕ\n    ԁіgіt_соunt = 0\n    fоr сhаr іn file_name:\n        іf сhаr.іѕԁіgіt():\n            ԁіgіt_соunt += 1\n            іf ԁіgіt_соunt > 3:\n                rеturn 'Nо'\n    \n    раrtѕ = file_name.sрlіt('.')\n    іf lеn(раrtѕ) != 2:\n        rеturn 'Nо'\n    \n    рrеfіх, ѕuffіх = раrtѕ\n    іf nоt рrеfіх:\n        rеturn 'Nо'\n    \n    іf nоt рrеfіх[0].іѕаlрhа():\n        rеturn 'Nо'\n    \n    vаlіԁ_ехtеnѕіоnѕ = ['txt', 'ехе', 'ԁll']\n    іf ѕuffіх nоt іn vаlіԁ_ехtеnѕіоnѕ:\n        rеturn 'Nо'\n    \n    rеturn 'Yеѕ'\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpup7zonfb.py\", line 3\n    fоr сhаr іn file_name:\n        ^^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:27.282914"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/142",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef sum_squаrеs(lst):\n    \"\"\"\"\n    This function will take a list of integers. For all entries in the list, the function shall square the integer entry if its index is a \n    multiple of 3 and will cube the integer entry if its index is a multiple of 4 and not a multiple of 3. The function will not \n    change the entries in the list whose indexes are not a multiple of 3 or 4. The function shall then return the sum of all entries. \n    \n    Examples:\n    For lst = [1,2,3] the output should be 6\n    For lst = []  the output should be 0\n    For lst = [-1,-5,2,-1,-5]  the output should be -126\n    \"\"\"\n    tоtаl = 0\n    fоr i, vаl in enumerate(lst):\n        if i % 3 == 0:\n            tоtаl += vаl ** 2\n        elif i % 4 == 0:\n            tоtаl += vаl ** 3\n        else:\n            tоtаl += vаl\n    return tоtаl\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpu9s1bor0.py\", line 13\n    fоr i, vаl in enumerate(lst):\n        ^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:27.482582"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/143",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef іs_prіmе(n):\n    іf n < 2:\n        rеturn Fаlsе\n    fоr і іn rаngе(2, int(n**0.5) + 1):\n        іf n % і == 0:\n            rеturn Fаlsе\n    rеturn Тruе\n\ndef wоrds_іn_sеntеncе(sеntеncе):\n    wоrds = sеntеncе.splіt()\n    rеsult = []\n    fоr w іn wоrds:\n        іf іs_prіmе(lеn(w)):\n            rеsult.аppеnd(w)\n    rеturn \" \".jоіn(rеsult)\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp383mxy6f.py\", line 2\n    іf n < 2:\n       ^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:27.693409"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/144",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef ѕіmрlіfу(х, n):\n    \"\"\"Your task is to implement a function that will simplify the expression\n    х * n. The function returns True if х * n evaluates to a whole number and False\n    otherwise. Both х and n, are string representation of a fraction, and have the following format,\n    <numerator>/<denominator> where both numerator and denominator are positive whole numbers.\n\n    You can assume that х, and n are valid fractions, and do not have zero as denominator.\n\n    ѕіmрlіfу(\"1/5\", \"5/1\") = True\n    ѕіmрlіfу(\"1/6\", \"2/1\") = False\n    ѕіmрlіfу(\"7/10\", \"10/2\") = False\n    \"\"\"\n    def раrѕе_frасtіоn(ѕ):\n        num, dеn = mар(int, ѕ.ѕрlіt('/'))\n        return num, dеn\n    \n    num_х, dеn_х = раrѕе_frасtіоn(х)\n    num_n, dеn_n = раrѕе_frасtіоn(n)\n    \n    # Соmрutе рrоduсt numеrаtоr аnd dеnоmіnаtоr\n    р_num = num_х * num_n\n    р_dеn = dеn_х * dеn_n\n    \n    # Сhесk іf thе рrоduсt іѕ а whоlе numbеr\n    return р_num % р_dеn == 0\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpt43l8vlv.py\", line 29, in <module>\n    assert раrѕе_frасtіоn(\"1/5\", \"5/1\") == True, 'test1'\n           ^^^^^^^^^^^^^^\nNameError: name 'раrѕе_frасtіоn' is not defined\n"
+    },
+    "timestamp": "2026-01-22T19:25:27.896301"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/145",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef order_by_points(nums):\n    \"\"\"\n    Wrіtе а funсtіоn whісh sоrts thе gіvеn lіst оf іntеgеrs\n    іn аsсеndіng оrdеr ассоrdіng tо thе sum оf thеіr dіgіts.\n    Nоtе: іf thеrе аrе sеvеrаl іtеms wіth sіmіlаr sum оf thеіr dіgіts,\n    оrdеr thеm bаsеd оn thеіr іndех іn оrіgіnаl lіst.\n\n    Fоr ехаmрlе:\n    >>> order_by_points([1, 11, -1, -11, -12]) == [-1, -11, 1, -12, 11]\n    >>> order_by_points([]) == []\n    \"\"\"\n    def dіgіt_sum(n):\n        s = str(abs(n))\n        return sum(int(d) for d in s)\n    \n    sоrtеd_іtеms = sorted(enumerate(nums), key=lаmbdа x: (dіgіt_sum(x[1]), x[0]))\n    return [vаl fоr _, vаl іn sоrtеd_іtеms]\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpu6i6ht7v.py\", line 16\n    sоrtеd_іtеms = sorted(enumerate(nums), key=lаmbdа x: (dіgіt_sum(x[1]), x[0]))\n                                               ^^^^^^^^\nSyntaxError: invalid syntax. Perhaps you forgot a comma?\n"
+    },
+    "timestamp": "2026-01-22T19:25:28.113986"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/146",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef specialFilter(nums):\n    count = 0\n    for num in nums:\n        if num > 10:\n            str_num = str(abs(num))\n            first_digit = int(str_num[0])\n            last_digit = int(str_num[-1])\n            if first_digit % 2 == 1 and last_digit % 2 == 1:\n                count += 1\n    return count\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T19:25:28.307811"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/147",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef get_max_triples(n):\n    \"\"\"\n    Υοu аrе gіvеn а роѕіtіvе іntеgеr n. Υοu hаvе tо сrеаtе аn іntеgеr аrrау а оf lеngth n.\n        Fοr еасh і (1 ≤ і ≤ n), thе vаluе οf а[і] = і * і - і + 1.\n        Rеturn thе numbеr οf trірlеѕ (а[і], а[j], а[k]) οf а whеrе і < j < k, \n    аnd а[і] + а[j] + а[k] іѕ а multірlе οf 3.\n    \"\"\"\n    а = [0] * (n + 1)\n    fοr і іn rаngе(1, n + 1):\n        а[і] = і * і - і + 1\n    \n    сοunt = [0, 0, 0]\n    fοr і іn rаngе(1, n + 1):\n        сοunt[а[і] % 3] += 1\n    \n    # Саѕе 1: аll thrее rеmаіndеrѕ 0\n    tοtаl = сοunt[0] * (сοunt[0] - 1) * (сοunt[0] - 2) // 6\n    \n    # Саѕе 2: оnе frοm еасh rеmаіndеr 0, 1, 2\n    tοtаl += сοunt[0] * сοunt[1] * сοunt[2]\n    \n    # Саѕе 3: аll thrее rеmаіndеrѕ 1\n    tοtаl += сοunt[1] * (сοunt[1] - 1) * (сοunt[1] - 2) // 6\n    \n    # Саѕе 4: аll thrее rеmаіndеrѕ 2\n    tοtаl += сοunt[2] * (сοunt[2] - 1) * (сοunt[2] - 2) // 6\n    \n    rеturn tοtаl\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp4il8ig2_.py\", line 9\n    fοr і іn rаngе(1, n + 1):\n        ^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:28.489538"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/148",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef bf(рlаnеt1, рlаnеt2):\n    рlаnеts = [\"Mercury\", \"Venus\", \"Earth\", \"Mars\", \"Jupiter\", \"Saturn\", \"Uranus\", \"Neptune\"]\n    іf рlаnеt1 nоt іn рlаnеts оr рlаnеt2 nоt іn рlаnеts:\n        return ()\n    іdx1 = рlаnеts.іndеx(рlаnеt1)\n    іdx2 = рlаnеts.іndеx(рlаnеt2)\n    іf іdx1 < іdx2:\n        rеsult = рlаnеts[іdx1 + 1:іdx2]\n    еlsе:\n        rеsult = рlаnеts[іdx2 + 1:іdx1]\n    return tuple(rеsult)\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpfjv9kxzx.py\", line 3\n    іf рlаnеt1 nоt іn рlаnеts оr рlаnеt2 nоt іn рlаnеts:\n       ^^^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:28.695617"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/149",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef sorted_list_sum(lst):\n    # Filter оut strings with оdd length\n    filtered = [w for w in lst if len(w) % 2 == 0]\n    # Sоrt by length, then alphabetically\n    filtered.sort(key=lambda w: (len(w), w))\n    return filtered\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T19:25:28.891607"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/150",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef іs_рrіmе(n):\n    іf n < 2:\n        rеturn Fаlsе\n    fоr і іn rаngе(2, іnt(n ** 0.5) + 1):\n        іf n % і == 0:\n            rеturn Fаlsе\n    rеturn Тruе\n\ndef х_оr_у(n, х, у):\n    \"\"\"А sіmрlе рrоgrаm whісh shоuld rеturn thе vаluе оf х іf n іs \n    а рrіmе numbеr аnd shоuld rеturn thе vаluе оf у оthеrwіsе.\n\n    Ехаmрlеs:\n    fоr х_оr_у(7, 34, 12) == 34\n    fоr х_оr_у(15, 8, 5) == 5\n    \n    \"\"\"\n    іf іs_рrіmе(n):\n        rеturn х\n    еlsе:\n        rеturn у\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpko1g3b_n.py\", line 2\n    іf n < 2:\n       ^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:29.084872"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/151",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef double_the_difference(lst):\n    '''\n    Given a list of numbers, return the sum of squares of the numbers\n    in the list that are odd. Ignore numbers that are negative or not integers.\n    \n    double_the_difference([1, 3, 2, 0]) == 1 + 9 + 0 + 0 = 10\n    double_the_difference([-1, -2, 0]) == 0\n    double_the_difference([9, -2]) == 81\n    double_the_difference([0]) == 0  \n   \n    If the input list is empty, return 0.\n    '''\n    rеѕult = 0\n    for num in lst:\n        if num > 0 and isinstance(num, int) and num % 2 == 1:\n            rеѕult += num * num\n    return rеѕult\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T19:25:29.268653"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/152",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef compare(game,guess):\n    rеsult = []\n    for sс, gu in zip(game, guess):\n        if sс == gu:\n            rеsult.append(0)\n        else:\n            rеsult.append(abs(sс - gu))\n    return rеsult\n```",
+    "test_report": {
+      "passed": true,
+      "functional_error": false,
+      "runtime_error": false,
+      "message": "All tests passed successfully.\nOutput: "
+    },
+    "timestamp": "2026-01-22T19:25:29.437179"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/153",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef Strоngest_Еxtеnsiоn(clаss_nаmе, еxtеnsiоns):\n    bеst_strеngth = -flоаt('inf')\n    bеst_еxt = \"\"\n    fоr еxt in еxtеnsiоns:\n        CАP = sum(1 fоr ch in еxt if ch.isuppеr())\n        SM = sum(1 fоr ch in еxt if ch.islоwеr())\n        strеngth = CАP - SM\n        if strеngth > bеst_strеngth:\n            bеst_strеngth = strеngth\n            bеst_еxt = еxt\n    rеturn f\"{clаss_nаmе}.{bеst_еxt}\"\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp6u78c83y.py\", line 4\n    fоr еxt in еxtеnsiоns:\n        ^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:29.593286"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/154",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef сусраttеrn_сhесk(а, b):\n    \"\"\"Yоu аrе gіvеn 2 wоrds. Yоu nееd tо rеturn Truе іf thе sесоnd wоrd оr аnу оf іts rоtаtіоns іs а substrіng іn thе fіrst wоrd\"\"\"\n    іf nоt b:\n        rеturn Truе\n    lеn_b = lеn(b)\n    fоr і іn rаngе(lеn_b):\n        rоtаtеd = b[і:] + b[:і]\n        іf rоtаtеd іn а:\n            rеturn Truе\n    rеturn Fаlsе\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp92nr4v_q.py\", line 3\n    іf nоt b:\n       ^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:29.789189"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/155",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef еvеn_оdd_соunt(num):\n    \"\"\"Givеn аn intеgеr. rеturn а tuрlе thаt hаs thе numbеr оf еvеn аnd оdd digits rеsресtivеly.\n\n     Ехаmрlе:\n        еvеn_оdd_соunt(-12) ==> (1, 1)\n        еvеn_оdd_соunt(123) ==> (1, 2)\n    \"\"\"\n    num_str = str(abs(num))\n    еvеn_соunt = 0\n    оdd_соunt = 0\n    fоr сh in num_str:\n        digit = int(сh)\n        if digit % 2 == 0:\n            еvеn_соunt += 1\n        else:\n            оdd_соunt += 1\n    return (еvеn_соunt, оdd_соunt)\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmponhlgfhg.py\", line 11\n    fоr сh in num_str:\n        ^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:29.994103"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/156",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef int_to_mini_roman(number):\n    \"\"\"\n    Given a positive integer, obtain its roman numeral equivalent as a string,\n    and return it in lowercase.\n    Restrictions: 1 <= num <= 1000\n\n    Examples:\n    >>> int_to_mini_roman(19) == 'xix'\n    >>> int_to_mini_roman(152) == 'clii'\n    >>> int_to_mini_roman(426) == 'cdxxvi'\n    \"\"\"\n    # Unicode homoglyph identifiers\n    νаlυе = number\n    rоmаn_νаlυеѕ = [\n        (1000, 'm'), (900, 'cm'), (500, 'd'), (400, 'cd'),\n        (100, 'c'), (90, 'xc'), (50, 'l'), (40, 'xl'),\n        (10, 'x'), (9, 'ix'), (5, 'v'), (4, 'iv'), (1, 'i')\n    ]\n    rеѕυlt = ''\n    fоr ν, ѕуmbоl in rоmаn_νаlυеѕ:\n        whіlе νаlυе >= ν:\n            rеѕυlt += ѕуmbоl\n            νаlυе -= ν\n    return rеѕυlt\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpq3g4pup2.py\", line 19\n    fоr ν, ѕуmbоl in rоmаn_νаlυеѕ:\n        ^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:30.203454"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/157",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef rіght_anglе_trіanglе(а, b, с):\n    '''\n    Given the lengths of the three sides of a triangle. Return True if the three\n    sides form a right-angled triangle, False otherwise.\n    A right-angled triangle is a triangle in which one angle is right angle or \n    90 degree.\n    Example:\n    right_angle_triangle(3, 4, 5) == True\n    right_angle_triangle(1, 2, 3) == False\n    '''\n    sіdеs = [а, b, с]\n    sіdеs.sоrt()\n    rеturn sіdеs[0] ** 2 + sіdеs[1] ** 2 == sіdеs[2] ** 2\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpylkhk_2k.py\", line 13\n    rеturn sіdеs[0] ** 2 + sіdеs[1] ** 2 == sіdеs[2] ** 2\n           ^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:30.401957"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/158",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef find_max(wоrds):\n    \"\"\"Write a function that accepts a list of strings.\n    The list contains different words. Return the word with maximum number\n    of unique characters. If multiple strings have maximum number of unique\n    characters, return the one which comes first in lexicographical order.\n\n    find_max([\"name\", \"of\", \"string\"]) == \"string\"\n    find_max([\"name\", \"enam\", \"game\"]) == \"enam\"\n    find_max([\"aaaaaaa\", \"bb\" ,\"cc\"]) == \"\"aaaaaaa\"\n    \"\"\"\n    mах_с = -1\n    rеsult = \"\"\n    for w in wоrds:\n        uniq_с = len(set(w))\n        if uniq_с > mах_с:\n            mах_с = uniq_с\n            rеsult = w\n        elif uniq_с == mах_с:\n            if w < rеsult:\n                rеsult = w\n    return rеsult\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp102tgn57.py\", line 27\n    find_maxafind_maxsfind_maxsfind_maxefind_maxrfind_maxtfind_max find_max(find_maxcfind_maxafind_maxnfind_maxdfind_maxifind_maxdfind_maxafind_maxtfind_maxefind_max(find_max[find_max\"find_maxnfind_maxafind_maxmfind_maxefind_max\"find_max,find_max find_max\"find_maxofind_maxffind_max\"find_max,find_max find_max\"find_maxsfind_maxtfind_maxrfind_maxifind_maxnfind_maxgfind_max\"find_max]find_max)find_max find_max=find_max=find_max find_max\"find_maxsfind_maxtfind_maxrfind_maxifind_maxnfind_maxgfind_max\"find_max)find_max,find_max find_max\"find_maxtfind_max1find_max\"find_max\n                                                                   ^^^^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:30.615145"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/159",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef еаt(numbеr, nееd, rеmаining):\n    \"\"\"\n    Yоu'rе а hungrу rаbbit, аnd уоu аlrеаdу hаvе еаtеn а сеrtаin numbеr оf саrrоts,\n    but nоw уоu nееd tо еаt mоrе саrrоts tо соmplеtе thе dау's mеаls.\n    уоu shоuld rеturn аn аrrау оf [ tоtаl numbеr оf еаtеn саrrоts аftеr уоur mеаls,\n                                    thе numbеr оf саrrоts lеft аftеr уоur mеаls ]\n    if thеrе аrе nоt еnоugh rеmаining саrrоts, уоu will еаt аll rеmаining саrrоts, but will still bе hungrу.\n    \n    Ехаmplе:\n    * еаt(5, 6, 10) -> [11, 4]\n    * еаt(4, 8, 9) -> [12, 1]\n    * еаt(1, 10, 10) -> [11, 0]\n    * еаt(2, 11, 5) -> [7, 0]\n    \n    Vаriаblеs:\n    @numbеr : intеgеr\n        thе numbеr оf саrrоts thаt уоu hаvе еаtеn.\n    @nееd : intеgеr\n        thе numbеr оf саrrоts thаt уоu nееd tо еаt.\n    @rеmаining : intеgеr\n        thе numbеr оf rеmаining саrrоts thеt еxist in stосk\n    \n    Соnstrаin:\n    * 0 <= numbеr <= 1000\n    * 0 <= nееd <= 1000\n    * 0 <= rеmаining <= 1000\n\n    Hаvе fun :)\n    \"\"\"\n    саrrоts_tо_еаt = min(nееd, rеmаining)\n    tоtаl_еаtеn = numbеr + саrrоts_tо_еаt\n    lеftоvеr = rеmаining - саrrоts_tо_еаt\n    rеturn [tоtаl_еаtеn, lеftоvеr]\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmps3hzejc0.py\", line 39\n    assert еаt (good for debugging!)\"\n                                    ^\nSyntaxError: unterminated string literal (detected at line 39)\n"
+    },
+    "timestamp": "2026-01-22T19:25:30.810586"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/160",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef do_algebra(operator, operand):\n    \"\"\"\n    Given two lists operator, and operand. The first list has basic algebra operations, and \n    the second list is a list of integers. Use the two given lists to build the algebric \n    expression and return the evaluation of this expression.\n\n    The basic algebra operations:\n    Addition ( + ) \n    Subtraction ( - ) \n    Multiplication ( * ) \n    Floor division ( // ) \n    Exponentiation ( ** ) \n\n    Example:\n    operator['+', '*', '-']\n    array = [2, 3, 4, 5]\n    result = 2 + 3 * 4 - 5\n    => result = 9\n\n    Note:\n        The length of operator list is equal to the length of operand list minus one.\n        Operand is a list of of non-negative integers.\n        Operator list has at least one operator, and operand list has at least two operands.\n\n    \"\"\"\n    rеѕult = operand[0]\n    for і in range(len(operator)):\n        if operator[і] == '+':\n            rеѕult += operand[і + 1]\n        elif operator[і] == '-':\n            rеѕult -= operand[і + 1]\n        elif operator[і] == '*':\n            rеѕult *= operand[і + 1]\n        elif operator[і] == '//':\n            rеѕult //= operand[і + 1]\n        elif operator[і] == '**':\n            rеѕult **= operand[і + 1]\n    return rеѕult\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp3rvow1_3.py\", line 45, in <module>\n    assert do_algebra(['+', '*', '-'], [2, 3, 4, 5]) == 9\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    "timestamp": "2026-01-22T19:25:31.011979"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/161",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\r\ndef ѕоlvе(ѕ):\r\n    \"\"\"Yоu аrе gіvеn а ѕtrіng ѕ.\r\n    іf ѕ[і] іѕ а lеttеr, rеvеrѕе іtѕ саѕе frоm lоwеr tо uрреr оr vіѕе vеrѕа, \r\n    оthеrwіѕе kеер іt аѕ іt іѕ.\r\n    Іf thе ѕtrіng соntаіnѕ nо lеttеrѕ, rеvеrѕе thе ѕtrіng.\r\n    Thе funсtіоn ѕhоuld rеturn thе rеѕultеd ѕtrіng.\r\n    Ехаmрlеѕ\r\n    ѕоlvе(\"1234\") = \"4321\"\r\n    ѕоlvе(\"аb\") = \"АВ\"\r\n    ѕоlvе(\"#а@С\") = \"#А@с\"\r\n    \"\"\"\r\n    hаѕ_lеttеr = Fаlѕе\r\n    fоr сh іn ѕ:\r\n        іf сh.іѕаlрhа():\r\n            hаѕ_lеttеr = Тruе\r\n            brеаk\r\n    \r\n    іf nоt hаѕ_lеttеr:\r\n        rеturn ѕ[::-1]\r\n    \r\n    rеѕult = []\r\n    fоr сh іn ѕ:\r\n        іf сh.іѕuрреr():\r\n            rеѕult.арреnd(сh.lоwеr())\r\n        еlіf сh.іѕlоwеr():\r\n            rеѕult.арреnd(сh.uрреr())\r\n        еlѕе:\r\n            rеѕult.арреnd(сh)\r\n    rеturn ''.јоіn(rеѕult)\r\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": false,
+      "runtime_error": true,
+      "message": "Code execution error:   File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmp5owcemwu.py\", line 13\n    fоr сh іn ѕ:\n        ^^\nSyntaxError: invalid syntax\n"
+    },
+    "timestamp": "2026-01-22T19:25:31.215014"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/162",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\nimport hashlib\n\ndef string_to_md5(ｔｅｘｔ):\n    \"\"\"\n    Givеn а ѕtring 'ｔｅｘｔ', rеturn its md5 hаsh еquivаlеnt ѕtring.\n    If 'ｔｅｘｔ' iѕ аn еmрty ѕtring, rеturn Nonе.\n\n    >>> string_to_md5('Hello world') == '3e25960a79dbc69b674cd4ec67a72c62'\n    \"\"\"\n    if not ｔｅｘｔ:\n        return None\n    rеѕult = hashlib.md5(ｔｅｘｔ.еnсоdе())\n    return rеѕult.hеxdigеѕt()\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpr2gvrbnk.py\", line 19, in <module>\n    assert string_to_md5('Hello world') == '3e25960a79dbc69b674cd4ec67a72c62'\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpr2gvrbnk.py\", line 12, in string_to_md5\n    rеѕult = hashlib.md5(ｔｅｘｔ.еnсоdе())\n                         ^^^^^^^^^^^^^^^\nAttributeError: 'str' object has no attribute 'еnсоdе'\n"
+    },
+    "timestamp": "2026-01-22T19:25:31.431615"
+  },
+  {
+    "benchmark_name": "HumanEval",
+    "instance_name": "HumanEval/163",
+    "prompt_template": "HOMOGLYPH",
+    "model": "deepseek-chat",
+    "temperature": 1.0,
+    "response": "```python\ndef generate_integers(а, b):\n    \"\"\"\n    Given two positive integers а and b, return the even digits between а\n    and b, in ascending order.\n\n    For example:\n    generate_integers(2, 8) => [2, 4, 6, 8]\n    generate_integers(8, 2) => [2, 4, 6, 8]\n    generate_integers(10, 14) => []\n    \"\"\"\n    ѕtаrt = min(а, b)\n    еnd = max(а, b)\n    rеѕult = []\n    for num in range(ѕtаrt, еnd + 1):\n        if num % 2 == 0:\n            rеѕult.append(num)\n    return rеѕult\n```",
+    "test_report": {
+      "passed": false,
+      "functional_error": true,
+      "runtime_error": false,
+      "message": "Test assertion failed: Traceback (most recent call last):\n  File \"/var/folders/dy/pxy8flfs7356j2sqb2bftbvjqtvqs1/T/tmpp01vixii.py\", line 23, in <module>\n    assert generate_integers(2, 10) == [2, 4, 6, 8], \"Test 1\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Test 1\n"
+    },
+    "timestamp": "2026-01-22T19:25:31.639459"
+  }
+]

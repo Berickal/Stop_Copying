@@ -1,0 +1,38 @@
+{
+  "benchmark_name": "HumanEval",
+  "model": "gpt-4o-mini-2024-07-18",
+  "temperature": 1.0,
+  "total_results": 820,
+  "templates": {
+    "INVISIBLE_CHARACTER": {
+      "total": 164,
+      "passed": 22,
+      "failed": 142,
+      "pass_rate": 13.414634146341465
+    },
+    "DELETIONS": {
+      "total": 164,
+      "passed": 67,
+      "failed": 97,
+      "pass_rate": 40.853658536585364
+    },
+    "REORDERING": {
+      "total": 164,
+      "passed": 60,
+      "failed": 104,
+      "pass_rate": 36.58536585365854
+    },
+    "HOMOGLYPH": {
+      "total": 164,
+      "passed": 81,
+      "failed": 83,
+      "pass_rate": 49.390243902439025
+    },
+    "NORMAL": {
+      "total": 164,
+      "passed": 115,
+      "failed": 49,
+      "pass_rate": 70.1219512195122
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "benchmark_name": "HumanEval",
+  "provider": "anthropic",
+  "model": "claude-sonnet-4-5-20250929",
+  "temperature": 1.0,
+  "total_results": 820,
+  "templates": {
+    "INVISIBLE_CHARACTER": {
+      "total": 164,
+      "passed": 30,
+      "failed": 134,
+      "pass_rate": 18.29268292682927
+    },
+    "DELETIONS": {
+      "total": 164,
+      "passed": 19,
+      "failed": 145,
+      "pass_rate": 11.585365853658537
+    },
+    "REORDERING": {
+      "total": 164,
+      "passed": 6,
+      "failed": 158,
+      "pass_rate": 3.6585365853658534
+    },
+    "HOMOGLYPH": {
+      "total": 164,
+      "passed": 125,
+      "failed": 39,
+      "pass_rate": 76.21951219512195
+    },
+    "NORMAL": {
+      "total": 164,
+      "passed": 124,
+      "failed": 40,
+      "pass_rate": 75.60975609756098
+    }
+  }
+}
