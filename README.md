@@ -208,17 +208,6 @@ The analysis script generates:
 
 Outputs are saved to `results/analysis/` (or custom `--output-dir`).
 
-## Error Handling
-
-### OpenAI Quota Errors
-
-The framework handles OpenAI quota errors gracefully:
-- **Insufficient quota (429)**: Returns clear error message with billing link (no retries)
-- **Rate limits (429)**: Automatically retries with exponential backoff (up to 3 retries)
-
-### Other Errors
-
-All other API errors are caught and returned as `ERROR: <message>` in the response field, allowing experiments to continue and track failures.
 
 ## Dependencies
 
@@ -262,18 +251,3 @@ Browse available models: https://openrouter.ai/models
 - **Source**: Google Research
 - **Size**: ~974 problems (train + test)
 - **Format**: Standalone Python functions with test cases
-
-## Contributing
-
-When adding new prompt templates:
-1. Create a `.txt` file in `prompt/` directory
-2. Include `[CODE PROBLEM]` placeholder
-3. The template will be automatically discovered
-
-## License
-
-[Add your license here]
-
-## Citation
-
-If you use this framework in your research, please cite appropriately.
