@@ -45,8 +45,6 @@ export ANTHROPIC_API_KEY=your_anthropic_key
 
 # Google Gemini
 export GEMINI_API_KEY=your_gemini_key
-# OR
-export GOOGLE_API_KEY=your_google_key
 
 # DeepSeek
 export DEEPSEEK_API_KEY=your_deepseek_key

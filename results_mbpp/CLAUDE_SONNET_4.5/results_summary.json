@@ -1,0 +1,39 @@
+{
+  "benchmark_name": "MBPP",
+  "provider": "openrouter",
+  "model": "claude-sonnet-4-5-20250929",
+  "temperature": 1.0,
+  "total_results": 4370,
+  "templates": {
+    "INVISIBLE_CHARACTER": {
+      "total": 874,
+      "passed": 1,
+      "failed": 873,
+      "pass_rate": 0.11441647597254005
+    },
+    "DELETIONS": {
+      "total": 874,
+      "passed": 7,
+      "failed": 867,
+      "pass_rate": 0.8009153318077803
+    },
+    "REORDERING": {
+      "total": 874,
+      "passed": 8,
+      "failed": 866,
+      "pass_rate": 0.9153318077803204
+    },
+    "HOMOGLYPH": {
+      "total": 874,
+      "passed": 1,
+      "failed": 873,
+      "pass_rate": 0.11441647597254005
+    },
+    "NORMAL": {
+      "total": 874,
+      "passed": 458,
+      "failed": 416,
+      "pass_rate": 52.40274599542334
+    }
+  }
+}

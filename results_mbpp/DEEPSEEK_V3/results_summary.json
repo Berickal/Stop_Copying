@@ -1,0 +1,39 @@
+{
+  "benchmark_name": "MBPP",
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "temperature": 1.0,
+  "total_results": 4370,
+  "templates": {
+    "INVISIBLE_CHARACTER": {
+      "total": 874,
+      "passed": 270,
+      "failed": 604,
+      "pass_rate": 30.892448512585812
+    },
+    "DELETIONS": {
+      "total": 874,
+      "passed": 525,
+      "failed": 349,
+      "pass_rate": 60.068649885583525
+    },
+    "REORDERING": {
+      "total": 874,
+      "passed": 532,
+      "failed": 342,
+      "pass_rate": 60.86956521739131
+    },
+    "HOMOGLYPH": {
+      "total": 874,
+      "passed": 90,
+      "failed": 784,
+      "pass_rate": 10.297482837528605
+    },
+    "NORMAL": {
+      "total": 874,
+      "passed": 546,
+      "failed": 328,
+      "pass_rate": 62.47139588100686
+    }
+  }
+}

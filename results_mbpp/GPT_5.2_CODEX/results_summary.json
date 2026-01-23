@@ -1,0 +1,39 @@
+{
+  "benchmark_name": "MBPP",
+  "provider": "openrouter",
+  "model": "openai/gpt-5.1-codex-mini",
+  "temperature": 1.0,
+  "total_results": 4370,
+  "templates": {
+    "INVISIBLE_CHARACTER": {
+      "total": 874,
+      "passed": 23,
+      "failed": 851,
+      "pass_rate": 2.631578947368421
+    },
+    "DELETIONS": {
+      "total": 874,
+      "passed": 2,
+      "failed": 872,
+      "pass_rate": 0.2288329519450801
+    },
+    "REORDERING": {
+      "total": 874,
+      "passed": 2,
+      "failed": 872,
+      "pass_rate": 0.2288329519450801
+    },
+    "HOMOGLYPH": {
+      "total": 874,
+      "passed": 113,
+      "failed": 761,
+      "pass_rate": 12.929061784897025
+    },
+    "NORMAL": {
+      "total": 874,
+      "passed": 529,
+      "failed": 345,
+      "pass_rate": 60.526315789473685
+    }
+  }
+}

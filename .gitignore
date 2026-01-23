@@ -2,4 +2,3 @@ __pycache__/
 .DS_Store
 tmp/
 **.zip
-results_mbpp/

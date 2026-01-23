@@ -1,0 +1,39 @@
+{
+  "benchmark_name": "MBPP",
+  "provider": "openrouter",
+  "model": "gpt-4o-mini-2024-07-18",
+  "temperature": 1.0,
+  "total_results": 4370,
+  "templates": {
+    "INVISIBLE_CHARACTER": {
+      "total": 874,
+      "passed": 1,
+      "failed": 873,
+      "pass_rate": 0.11441647597254005
+    },
+    "DELETIONS": {
+      "total": 874,
+      "passed": 92,
+      "failed": 782,
+      "pass_rate": 10.526315789473683
+    },
+    "REORDERING": {
+      "total": 874,
+      "passed": 96,
+      "failed": 778,
+      "pass_rate": 10.983981693363845
+    },
+    "HOMOGLYPH": {
+      "total": 874,
+      "passed": 0,
+      "failed": 874,
+      "pass_rate": 0.0
+    },
+    "NORMAL": {
+      "total": 874,
+      "passed": 290,
+      "failed": 584,
+      "pass_rate": 33.18077803203661
+    }
+  }
+}
