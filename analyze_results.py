@@ -137,7 +137,6 @@ def plot_pass_rate_by_model(
     ax.set_xticklabels(models, rotation=45, ha="right")
     ax.set_ylabel("Pass@1")
     ax.set_xlabel("Model")
-    ax.set_title("MBPP Pass@1 results by model (grouped by prompt template)")
     ax.legend(loc="upper right", fontsize=8)
     ax.set_ylim(0, 105)
     ax.grid(axis="y", alpha=0.3)
@@ -306,6 +305,9 @@ def main() -> int:
         plot_pass_rate_by_model(records, output_dir / "pass_rate_by_model.png")
         plot_pass_rate_by_template(records, output_dir / "pass_rate_by_template.png")
         plot_heatmap(records, output_dir / "heatmap_model_template.png")
+        plot_pass_rate_by_model(records, output_dir / "pass_rate_by_model.pdf")
+        plot_pass_rate_by_template(records, output_dir / "pass_rate_by_template.pdf")
+        plot_heatmap(records, output_dir / "heatmap_model_template.pdf")
         print(f"Graphs saved to {output_dir.absolute()}")
 
     if not args.no_csv:
