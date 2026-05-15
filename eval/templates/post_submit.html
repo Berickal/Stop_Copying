@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Test results — {{ task_name }}{% endblock %}
+
+{% block content %}
+<div class="page-narrow card">
+  <h1 class="card-title">Autocheck</h1>
+  <p class="card-subtitle">{{ task_name }} — your solution was saved. Results on the task examples:</p>
+  <pre class="code-block">{{ report }}</pre>
+  <a href="{{ continue_url }}" class="btn btn-primary">Continue →</a>
+</div>
+{% endblock %}

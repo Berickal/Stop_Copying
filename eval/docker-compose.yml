@@ -1,0 +1,55 @@
+# Run from repository root:
+#   docker compose -f src/eval/docker-compose.yml up --build
+#
+# Or from this directory (src/eval):
+#   docker compose up --build
+services:
+  eval:
+    build:
+      context: ..
+      dockerfile: eval/Dockerfile
+    ports:
+      - "${PORT:-5050}:5050"
+    environment:
+      FLASK_HOST: "0.0.0.0"
+      PORT: "5050"
+      OPENAI_API_KEY: ${OPENAI_API_KEY:?Set OPENAI_API_KEY in your environment or in a .env file next to this compose file}
+      # Omit entirely to use app default; set a long random value in production.
+      SECRET_KEY: ${SECRET_KEY:-XXXXXXXX}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-XXXXX}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-5.2}
+
+
+def compact_ranges(nums: list[int]) -> str:
+    """
+    Given a sorted list of unique integers, return a compact string
+    representation of consecutive ranges.
+    Consecutive numbers should be written as "start-end".
+    Single numbers should be written alone.
+    The input may be empty and may contain negative numbers.
+    """
+    if not nums:
+        return ""
+
+    parts: list[str] = []
+    start = nums[0]
+    prev = nums[0]
+
+    for num in nums[1:]:
+        if num == prev + 1:
+            prev = num
+            continue
+
+        if start == prev:
+            parts.append(str(start))
+        else:
+            parts.append(f"{start}-{prev}")
+
+        start = prev = num
+
+    if start == prev:
+        parts.append(str(start))
+    else:
+        parts.append(f"{start}-{prev}")
+
+    return ",".join(parts)

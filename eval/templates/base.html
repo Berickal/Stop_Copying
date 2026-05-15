@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}AI-Assisted Programming Study{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="header-title">AI-Assisted Programming Study</span>
+      {% if session.get('participant_id') %}
+      <span class="header-meta">
+        Pseudo: <strong>{{ session.participant_id }}</strong>
+        &nbsp;·&nbsp;
+        Group: <strong>{{ session.study_group }}</strong>
+      </span>
+      {% endif %}
+    </div>
+  </header>
+
+  <main class="main-content">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

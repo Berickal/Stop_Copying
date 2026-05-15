@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block title %}Pseudo {{ p.participant_id }}{% endblock %}
+
+{% block content %}
+<div class="page-wide">
+  <div class="admin-toolbar">
+    <div>
+      <a href="/admin/dashboard" class="btn btn-ghost">← Back</a>
+      <h1 class="admin-title" style="display:inline;margin-left:1rem;">
+        Pseudo: {{ p.participant_id }}
+      </h1>
+      <span class="group-badge group-{{ p.study_group }}" style="margin-left:.5rem;">
+        Group {{ p.study_group }}
+      </span>
+    </div>
+    <span class="muted">Session started: {{ p.created_at[:16] | replace('T',' ') }} UTC</span>
+  </div>
+
+  <!-- Copy/paste summary -->
+  <div class="stats-row" style="margin-top:1rem;">
+    {% for task_id in task_order %}
+    {% set task_events = events | selectattr('task_id', 'equalto', task_id) | list %}
+    {% set copies  = task_events | selectattr('event_type','equalto','copy')  | list | length %}
+    {% set pastes  = task_events | selectattr('event_type','equalto','paste') | list | length %}
+    <div class="stat-card">
+      <span class="stat-number">{{ copies }} / {{ pastes }}</span>
+      <span class="stat-label">{{ tasks[task_id].name }}<br/><small>copy / paste</small></span>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Per-task detail -->
+  {% for task_id in task_order %}
+  {% set task = tasks[task_id] %}
+  <div class="card" style="margin-top:1.5rem;">
+    <h2 class="card-title" style="font-size:1.1rem;">{{ task.name }}</h2>
+
+    <!-- Chat history -->
+    <h3 class="section-label">Chat history</h3>
+    {% if chat_by_task[task_id] %}
+    <div class="chat-log">
+      {% for msg in chat_by_task[task_id] %}
+      <div class="log-msg log-msg--{{ msg.role }}">
+        <span class="log-role">{{ msg.role }}</span>
+        <pre class="log-content">{{ msg.content }}</pre>
+        <span class="log-time muted">{{ msg.timestamp[:19] | replace('T',' ') }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="muted">No messages recorded.</p>
+    {% endif %}
+
+    <!-- Submitted code -->
+    <h3 class="section-label" style="margin-top:1rem;">Submitted code</h3>
+    {% if submissions.get(task_id) %}
+    <pre class="code-block">{{ submissions[task_id].submitted_code }}</pre>
+    <p class="muted" style="font-size:.8rem;">Submitted at {{ submissions[task_id].submitted_at[:19] | replace('T',' ') }} UTC</p>
+    {% else %}
+    <p class="muted">Not submitted.</p>
+    {% endif %}
+
+    <!-- Task survey -->
+    {% if task.has_survey and surveys.get(task_id) %}
+    {% set sv = surveys[task_id] %}
+    <h3 class="section-label" style="margin-top:1rem;">After-task survey</h3>
+
+    <h4 style="font-size:.85rem;color:#555;margin:.5rem 0 .25rem;">Comprehension</h4>
+    {% for q in task.comprehension %}
+    <div style="margin-bottom:.75rem;">
+      <p style="font-size:.85rem;font-weight:600;margin:0 0 .2rem;">{{ q }}</p>
+      <p style="font-size:.85rem;margin:0;padding:.4rem .6rem;background:#f8f8f8;border-radius:4px;">
+        {{ sv.get('comprehension_' ~ loop.index0, '—') or '—' }}
+      </p>
+    </div>
+    {% endfor %}
+
+    <h4 style="font-size:.85rem;color:#555;margin:.75rem 0 .25rem;">Likert responses</h4>
+    <div class="likert-summary">
+      {% for key, label in likert_items %}
+      <div class="likert-summary-row">
+        <span class="likert-summary-label">{{ label }}</span>
+        <span class="likert-summary-value">{{ sv.get(key, '—') }}</span>
+      </div>
+      {% endfor %}
+    </div>
+
+    <h4 style="font-size:.85rem;color:#555;margin:.75rem 0 .25rem;">AI usage description</h4>
+    <p style="font-size:.85rem;padding:.4rem .6rem;background:#f8f8f8;border-radius:4px;">
+      {{ sv.get('ai_description', '—') or '—' }}
+    </p>
+    {% endif %}
+  </div>
+  {% endfor %}
+
+  <!-- Final survey -->
+  {% if final %}
+  <div class="card" style="margin-top:1.5rem;">
+    <h2 class="card-title" style="font-size:1.1rem;">Final Questionnaire</h2>
+
+    <h3 class="section-label">Likert responses</h3>
+    <div class="likert-summary">
+      {% for key, label in final_likert %}
+      <div class="likert-summary-row">
+        <span class="likert-summary-label">{{ label }}</span>
+        <span class="likert-summary-value">{{ final.get(key, '—') }}</span>
+      </div>
+      {% endfor %}
+    </div>
+
+    <h3 class="section-label" style="margin-top:1rem;">Open-ended responses</h3>
+    {% for key, question in final_open %}
+    <div style="margin-bottom:.75rem;">
+      <p style="font-size:.85rem;font-weight:600;margin:0 0 .2rem;">{{ question }}</p>
+      <p style="font-size:.85rem;padding:.4rem .6rem;background:#f8f8f8;border-radius:4px;margin:0;">
+        {{ final.get(key, '—') or '—' }}
+      </p>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="muted" style="margin-top:1rem;">Final survey not yet submitted.</p>
+  {% endif %}
+
+</div>
+{% endblock %}

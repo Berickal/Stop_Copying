@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Study Complete{% endblock %}
+
+{% block content %}
+<div class="page-narrow">
+  <div class="card card-center">
+    <div class="complete-icon">✓</div>
+    <h1 class="card-title">Thank you for participating!</h1>
+    <p class="card-subtitle">Pseudo: <strong>{{ participant_id }}</strong></p>
+
+    <div class="info-block">
+      <h2>Debrief</h2>
+      <p>This study investigates how students use AI-generated code and whether different assistant modes affect direct copy-paste behavior, editing behavior, and code understanding.</p>
+      <p>Some sessions included assistant outputs designed to encourage careful review or reconstruction before execution. The purpose is not to trick or grade participants, but to study whether controlled friction at the point of code transfer changes how learners engage with AI-generated code.</p>
+      <p>The broader research goal is to inform the design of AI coding assistants that support learning, comprehension, and responsible reuse of generated code.</p>
+    </div>
+
+    <p class="hint-text">You may close this window. If you have questions about the study or wish to withdraw your data, please contact the research team.</p>
+  </div>
+</div>
+{% endblock %}
